@@ -3,20 +3,20 @@
   "test_suite": [
     {
       "_comment": "エントリ1: YMEngine で OPNA + OPM をリアルタイム再生",
-      "engine":      "YMEngine.dll",
+      "engine":      "YMFMEngine.dll",
       "sample_rate": 48000,
       "patches":     ["patches/opna.json", "patches/opm.json"]
     },
     {
       "_comment": "エントリ2: NukedEngine で OPL2 + OPL3 を WAV エクスポート",
-      "engine":      "NukedEngine.dll",
+      "engine":      "NukedEngineApi.dll",
       "sample_rate": 44100,
       "output_wav":  "out/nuked_opl_44100.wav",
       "patches":     ["patches/opl2.json", "patches/opl3.json"]
     },
     {
       "_comment": "エントリ3: YMEngine で OPNA を WAV エクスポート (48000Hz)",
-      "engine":      "YMEngine.dll",
+      "engine":      "YMFMEngine.dll",
       "sample_rate": 48000,
       "output_wav":  "out/ymengine_opna_48000.wav",
       "patches":     ["patches/opna.json"]
@@ -29,6 +29,15 @@
     {
       "_comment": "エントリ5: 全フィールド省略 → CLI オプションをそのまま使用してリアルタイム再生",
       "patches": ["patches/all.json"]
+    },
+    {
+      "_comment": "エントリ6: FitomEmuIF プラグイン経由で OPM を WAV エクスポート。fmemuif_profile.json に YMFMEngine の OPM (3579545 Hz) を書いておく",
+      "plugin":      "FitomEmuIF.dll",
+      "profile":     "fmemuif_profile.json",
+      "open":        { "OPM": { "type": "FMHWIF", "engine": "YMFMEngine", "chip": "OPM", "index": 0 } },
+      "sample_rate": 48000,
+      "output_wav":  "out/fitomemuif_opm_48000.wav",
+      "patches":     ["patches/opm.json"]
     }
   ]
 }

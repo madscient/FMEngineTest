@@ -2,6 +2,181 @@
 
 開発経緯の記録。現在の仕様は `README.md` と `docs/` 以下の仕様書を参照。
 
+## IHWPlugin のプラグインで鳴らす
+
+目的：同じパッチを、FITOM_X と同じ経路（IHWPlugin）で、エミュレータと実チップの
+両方で鳴らし分けて比べる。
+
+- エミュレータ：FMEngineTest → IHWPlugin → FitomEmuIF → FmEngineApi のエンジン
+- 実チップ：FMEngineTest → IHWPlugin → 実チップのプラグイン → 実チップ
+
+出所：利用者との 2026-11-05 のチャットと、そのチャットで別のリポジトリ（非公開）に
+書かれた出発点の計画。計画の中身はこの節に移した。
+
+### 変更前
+
+**確認済み**（ソースを読んだ。FITOM_X `6557f85`、FitomEmuIF `3d16a0f`、
+DSAemuEngine `46c2fbe`）：
+
+- `src/main.cpp` は FmEngineApi の DLL だけを読む。リアルタイム再生
+  （`playChipsFromFile`）とオフライン描画（`renderToWav`）が、パッチを鳴らす手順を
+  別々に持っていた。リアルタイム再生だけが、パッチの最上位の `note_ms` /
+  `rest_ms` も読んでいた（`docs/patch-format.md` に書いてあるのは `global` の下だけ）
+- `calcTotalMs` はどこからも呼ばれていなかった
+- IHWPlugin の約束（FITOM_X の `plugin_sdk/include/fitom/IHWPlugin.h`）：
+  - `HWPlugin_InitOffline` は `HWPlugin_Init` の代わりに呼ぶ。同じプロセスで両方を
+    呼ぶことはない
+  - チップとクロックはプラグインのプロファイルが持ち、`HWPlugin_Open` の JSON は
+    プロファイルのどれを開くかを選ぶ（FitomEmuIF の README と `HWPlugin_Open`）
+  - `FmEngine_SetGain` に当たる関数は無い。外部メモリ（ROM）を渡す関数も無く、
+    プラグインが自分のプロファイルから読む
+  - オフライン描画では、書き込みの反映を次の 64 の倍数のフレームまで遅らせてよい
+    （`6557f85` で緩めた。その前の `faaf183` は「最初のフレームから反映」）
+- FITOM 本体（`core/src/HWPort.cpp` の `HWPluginInstance::load`）は、必須 12 関数を
+  要求する。部位ゲインの 4 関数とオフライン描画の 2 関数は、それぞれ先頭の関数が
+  あれば残りも要求し、欠けていればロードに失敗させる
+- `src/patches/scc.json` は emu2212 の `SCC_writeReg` の内部の番号
+  （0xC0〜0xC9 周波数等）で書かれていた。今の DSAemuEngine は `0x9800 + reg`
+  （SCC+ は `0xB800 + reg`）で書き、実チップのレジスタ窓の中の位置として扱う。
+  `engines/` にあった DSAemuEngine（`1d11be7`）は `collect_engines` が作るクローンで、
+  古いままだった
+- 注記の音程と値も合っていなかった。emu2212 の周波数は実チップと同じ
+  clock / (32 × (TP + 1)) で、`TP=0x359` は約 130 Hz（注記は 261 Hz）
+
+**確認済み**（今の DSAemuEngine の DLL で描画し、ゼロ交差で音程を測った）：
+今の `scc.json` を当てると、CH.A〜D は無音、CH.E は約 28 Hz の別の音になる。
+DLL は手元のビルド（2026-10-23）で、どのコミットからビルドしたかは確かめていない。
+
+### 決めたこと（利用者と決めた）
+
+FMEngineTest の側に IHWPlugin の層を作る。前提：FITOM_X から見て、FitomEmuIF・
+実チップのプラグイン・SoundFont のプラグインが同じ層に並び、FMEngineTest は
+FitomEmuIF の代わりになるものであること。
+
+1. **テストスイートの欄**：エントリに `plugin`（DLL）・`profile`・`open`（チップ名 →
+   `HWPlugin_Open` の JSON）を置く。`engine` と `plugin` は 1 つのエントリでは排他。
+   1 つのスイートには混ぜられる。パッチのファイルは変えない
+2. **クロック**：`HWPlugin_GetClock` がパッチの `clock` と違うチップはスキップする。
+   違うクロックで鳴らしたものは比べられないため
+3. **`gain`**：プラグインの経路では掛けず、一行表示する。部位ゲインは意味が違う
+4. **`Init` と `InitOffline` の排他**：エントリごとに DLL を外す今の作りのまま進める。
+   FitomEmuIF で、リアルタイム→オフラインの順に通るかを測る（下の確認で通った）。
+   前提：DLL を外せばプラグインの状態が消えること。消えないプラグインが出たら、
+   エントリごとに子プロセスで動かす形に替える（出力の受け渡しまで含めて中程度の手間）
+5. **FitomSf2IF**：範囲に入れない。生の MIDI バイト列を受け取る作りで、レジスタを
+   書くパッチに乗らない
+6. **`scc.json`**：実チップの配置で書き直し、SCC+ の `sccp.json` を足す。古いエンジン用の
+   パッチは残さない（`engines/` のクローンは `collect_engines` で入れ替わる）
+7. **IHWPlugin.h の写し**：FITOM_X `6557f85` の `plugin_sdk/include/fitom/IHWPlugin.h` を
+   `third_party/fitom/IHWPlugin.h` にバイト単位で写す（blob `db40f20`）。`include/` は
+   FmEngineApi の正本の置き場なので分ける
+8. **CLI のオプション**：足さない。プラグインはテストスイートからだけ指定する
+
+やり直しの値段：欄の名前（1）を変えるのは、`src/main.cpp` の `parseTestSuite`、
+`docs/patch-format.md`、`src/patches/test_suite_example.json`、README の 4 か所。
+2・3 は `HWPluginTarget::addChip` の数行。
+
+### 見送った案
+
+- 実チップのプラグインのリポジトリに、FmEngineApi を実装して中で IHWPlugin を叩く
+  中間の DLL を作る案。理由：FITOM_X が通らない経路を一枚挟んだ所を試すことになる。
+  実チップは音を返せないので `FmEngine_Generate` が無音を返すことになり、FmEngineApi の
+  約束に反する。IHWPlugin の層なら、オフライン描画の関数の有無で描画できるかを判断できる
+
+### 利用者と明示的には決めていないこと
+
+- パッチを鳴らす手順を `playPatches` の 1 つにまとめた。音の長さは関数で渡し、
+  リアルタイム再生では眠り、オフライン描画ではその長さだけ描画する。このため、
+  リアルタイム再生も最上位の `note_ms` / `rest_ms` を読まなくなった（文書どおり）。
+  同梱のパッチに最上位の `note_ms` / `rest_ms` を持つものは無い（`src/patches/` の
+  24 ファイルを JSON として読んで確かめた）
+- `calcTotalMs` を消した
+- プラグインの必須と任意の分け方を、FITOM 本体のロードに揃えた。FITOM が読めない
+  プラグインを、このツールだけが読めてしまわないようにするため。部位ゲインは呼ばない
+- `output_wav` のエントリで、プラグインが `HWPlugin_InitOffline` を出していなければ、
+  無音の WAV を作らずにエントリをスキップする。終わりの行に `skipped` の数を足した
+  （`Done. (N entries, F failed, S skipped)`）。終了コードは失敗の数だけで決まる
+- リアルタイム再生では、最後の書き込みの後、`HWPlugin_Close` の前に 100 ms 待つ。
+  実チップのプラグインは書き込みを貯めてから送るため。100 は実測していない
+- `port` が 255 を超える書き込みは、IHWPlugin のアドレスに入らないので、警告して飛ばす
+- `plugin` のあるエントリに `engine` がある、`plugin` の無いエントリに `profile` か
+  `open` がある、`open` がオブジェクトでない、のどれかは、警告してエントリを飛ばす
+  （`patches` が無いエントリと同じ扱い）
+- `plugin` のあるエントリには CLI `-e` を効かせない。`device` も使わない
+- 必須シンボルが見つからないとき、開いた DLL を閉じるようにした（前は開いたまま）
+- `scc.json` と `sccp.json` は生成した。音程は C4・D4・E4・G4・A4 で、TP は
+  clock / (32 × f) − 1 を丸めた値。SCC+ の CH.E だけ鋸歯状波にして、5ch 目の波形が
+  独立していることを音で見分けられるようにした。`all.json` に `SCCP` を足した
+
+### 目についた不整合の直し（利用者の許可：「目についたところは直してよい」）
+
+- README の `git clone` の URL が `your-org` のままだった
+- README とテストスイートの例が、実在しない DLL の名前（`YMEngine.dll`、
+  `NukedEngine.dll`）を使っていた。YMEngine は `YMFMEngine.dll`、NukedEngine は
+  `NukedEngineApi.dll` を作る（各リポジトリの `CMakeLists.txt` の `add_library`）
+- README の出力例を、今の出力に合わせた（エントリの見出しの行、チップの表示名）
+- README の見出し「FmEngineApi 互換エミュレータ」を「互換エンジン」にした。
+  SCCIBridgeEngine は旧 SCCI.dll を 64bit から使うためのブリッジ（GitHub の説明）で、
+  エミュレータではない
+- `docs/patch-format.md`：パッチの `sample_rate` の説明（「現在は参照のみ」→ 読まない）、
+  「従来通り」、パスがカレントディレクトリ基準であることを書いた
+- `src/main.cpp` の先頭の使い方の説明を消し、README と仕様書を指した。中身が文書と
+  重複していた
+
+見て、直していないもの：作業ツリーに追跡外の `extern/`（`nlohmann_json`、`rtaudio`）が
+ある。vcpkg へ移した `a65ad3e` の前の残りに見えるが、確かめていない。ほかのパッチの
+注記と値が合っているかは見ていない。
+
+### 確認
+
+**確認済み**：
+
+- `src/main.cpp` を MSVC（Visual Studio 18 2026、x64、Release）でビルドできる。
+  警告は `fopen` の C4996 の 2 件で、書き換えていない行
+- 変更前（`ca502c5`）と変更後の exe で `patches/all.json` を WAV に書き出し、バイト
+  単位で比べた。DBOPLEngine.dll、FmEngineApi.dll、NukedEngineApi.dll、
+  SAASoundEngine.dll、YMFMEngine.dll の 5 本が一致する（48000 Hz と 44100 Hz を
+  交互に使った）。ログの違いは終わりの行だけ。FmGenEngineApi.dll は、変更前の exe
+  どうしでも実行ごとに出力が違う（59 万バイトが違った）ので、比較から外した。
+  DLL は手元のビルドで、どのコミットからビルドしたかは確かめていない
+- 呼び出しを記録する偽のプラグイン（リポジトリには入れていない）で：
+  - 同じスイートでリアルタイム→オフラインと並べると、`HWPlugin_Init` →
+    `HWPlugin_Shutdown` → `HWPlugin_InitOffline` の順に呼ばれ、2 回目の初期化の時点で
+    プラグインの中は未初期化に戻っている
+  - `port` 1 の `reg` 0x10 は、アドレス `0x0110` で届く。`port` 300 は警告して飛ばす
+  - クロックが違うチップは `HWPlugin_Open` の後に `HWPlugin_Close` され、スキップ
+    される。`open` に無いチップはスキップされる
+  - オフライン描画で、書き込みは音の長さから計算したフレーム（480、720、1200、全
+    1440。10 ms と 5 ms、48000 Hz）から反映される（`HWPlugin_Render` が最後に書いた
+    値を出す作りにして、WAV の値の変わり目を数えた）
+  - 対照：`HWPlugin_Render` だけ欠いた変種、必須の `HWPlugin_Reset` を欠いた変種、
+    `HWPlugin_GetPartCount` だけを出す変種は、読み込みで落ちる。
+    `HWPlugin_InitOffline` の無い変種は、`output_wav` のエントリだけがスキップになり、
+    リアルタイムのエントリは走る
+  - 書けない欄の組み合わせ 3 通りは、警告してエントリを飛ばす
+- FitomEmuIF（`3d16a0f` をこの作業でビルドしたもの）で：
+  - リアルタイム（鍵盤を押さないパッチ）→オフラインの順に、同じプロセスで通る。
+    FitomEmuIF は二重の初期化を `HW_ERR_OPEN_FAILED` で拒む作りなので、状態が残って
+    いればオフラインのエントリは落ちる
+  - `patches/opm.json` を、FitomEmuIF 経由と YMFMEngine.dll 直接とで WAV に書き出すと、
+    768,000 サンプルすべて一致する（RMS 18,965。無音ではない）
+- 新しい `scc.json` と `sccp.json` を DSAemuEngine の DLL で描画すると、5 音とも
+  計算した音程（261.4、293.6、330.0、392.5、440.4 Hz）から 0.3 Hz 以内で鳴る。
+  `sccp.json` の CH.E だけ RMS が違う（1105。ほかは 1909）ので、5ch 目は別の波形で鳴る
+- `third_party/fitom/IHWPlugin.h` の `git hash-object` は FITOM_X `6557f85` の blob と
+  一致する。`6557f85` は FITOM_X の `origin/main` にある
+
+- FmEngineApi の経路のリアルタイム再生：変更前と変更後の exe で、YMFMEngine.dll と
+  `patches/opm.json` を既定の出力デバイスに流した。ストリームが開き、どちらも約
+  8.4 秒（8 音 × 1 秒）で終わる。ログの違いは終わりの行だけ。出た音の中身は
+  確かめていない
+
+**未検証**：
+
+- 実チップのプラグインは走らせていない。リアルタイム再生の終わりの 100 ms で
+  足りるかも分からない
+- Linux / macOS でのビルド
+
 ## FmEngine_GetNativeRate を廃止する
 
 利用者の指摘：`FmEngine_GetNativeRate` は、何を返すかがあいまいで、

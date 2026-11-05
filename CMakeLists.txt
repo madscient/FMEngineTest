@@ -40,6 +40,7 @@ add_executable(FMEngineTest src/main.cpp)
 
 target_include_directories(FMEngineTest PRIVATE
     ${CMAKE_SOURCE_DIR}/include
+    ${CMAKE_SOURCE_DIR}/third_party
 )
 
 target_link_libraries(FMEngineTest PRIVATE

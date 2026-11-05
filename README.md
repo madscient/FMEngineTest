@@ -1,7 +1,8 @@
 # FMEngineTest
 
 **FmEngineApi** に準拠した FM 音源エンジンの汎用テストツールです。  
-エンジン DLL を実行時に動的ロードするため、YMEngine 以外の実装でも `-e` オプションで切り替えて動作します。
+エンジン DLL を実行時に動的ロードするため、YMEngine 以外の実装でも `-e` オプションで切り替えて動作します。  
+[FITOM_X](https://github.com/madscient/FITOM_X) の IHWPlugin を実装したプラグイン（エミュレータや実チップのインターフェース）でも、同じパッチを鳴らせます。
 
 FmEngineApi の仕様は [`docs/FmEngineApi.md`](docs/FmEngineApi.md)、C ヘッダは [`include/FmEngineApi.h`](include/FmEngineApi.h) にあります。  
 互換エンジンやアプリケーションを作るときは、このヘッダを写して使ってください。
@@ -19,6 +20,8 @@ FMEngineTest/
 │   └── patch-format.md      ← パッチ / テストスイート JSON フォーマット仕様
 ├── include/
 │   └── FmEngineApi.h        ← FmEngineApi C ヘッダ (正本)
+├── third_party/
+│   └── fitom/IHWPlugin.h    ← FITOM_X の IHWPlugin C ヘッダの写し
 ├── scripts/
 │   ├── collect_engines.bat   ← 互換エンジン DLL を収集するスクリプト (Windows)
 │   └── collect_engines.sh    ← 互換エンジン DLL を収集するスクリプト (Linux/macOS)
@@ -35,7 +38,7 @@ FMEngineTest/
 ## セットアップ
 
 ```bash
-git clone https://github.com/your-org/FMEngineTest
+git clone https://github.com/madscient/FMEngineTest
 cd FMEngineTest
 ```
 
@@ -69,7 +72,7 @@ Linux では ALSA で出力します。
 
 ## エンジン DLL の準備
 
-[FmEngineApi 互換エミュレータ](#fmengineapi互換エミュレータ) をビルドまたはダウンロードし、  
+[FmEngineApi 互換エンジン](#fmengineapi-互換エンジン) をビルドまたはダウンロードし、  
 実行ファイルと同じディレクトリに配置してください。
 
 `scripts/collect_engines.bat` (Windows) または `scripts/collect_engines.sh` (Linux/macOS) を使うと、  
@@ -95,7 +98,7 @@ FMEngineTest [-e <dllpath>] [-r <rate>] [-d <device>] [file.json ...]
 FMEngineTest
 
 # 別エンジンを指定
-FMEngineTest -e NukedEngine.dll patches/opm.json
+FMEngineTest -e NukedEngineApi.dll patches/opm.json
 
 # サンプルレートとデバイスを指定
 FMEngineTest -e FmEngineApi.dll -r 44100 -d "Realtek" patches/opna.json
@@ -117,6 +120,13 @@ FMEngineTest my_export_suite.json
 ```
 FMEngineTest
 
+----------------------------------------
+Engine      : FmEngineApi.dll
+Sample rate : 48000 Hz
+Device      : (default)
+Patches     :
+  patches/all.json
+----------------------------------------
 Loading engine: FmEngineApi.dll
 Engine loaded.
 
@@ -133,9 +143,17 @@ Using device id=1
 Opening stream (device=1, rate=48000, frames=512)...
 Stream started (bufferFrames=512)
 
-[OPL2] chip_id=0
-  CH0 261Hz ...
+[OPL (YM3526)] chip_id=0
+  CH0 CH0 261Hz block=3 fnum=0x2B0
 ```
+
+チップの表示名（`OPL (YM3526)` の部分）は、エンジンが `FmEngine_GetChipName` で返す文字列です。
+
+### IHWPlugin のプラグインで鳴らす
+
+テストスイートのエントリに `plugin`、`profile`、`open` を書くと、エンジンの代わりにプラグインの DLL で鳴らします。
+FITOM_X と同じ経路で、エミュレータのプラグインと実チップのプラグインを鳴らし分けて比べられます。
+書き方は [`docs/patch-format.md`](docs/patch-format.md) の「プラグインで鳴らす」を参照してください。
 
 ### ROM ファイル (ADPCM)
 
@@ -171,7 +189,7 @@ bash scripts/collect_engines.sh build/bin
 
 スクリプト内の `ENGINES` リストを編集することで、ビルド対象を増減できます。
 
-## FmEngineApi互換エミュレータ
+## FmEngineApi 互換エンジン
 
 - [madscient/YMEngine](https://github.com/madscient/YMEngine)
 - [madscient/NukedEngine](https://github.com/madscient/NukedEngine)

@@ -62,6 +62,9 @@
     "SCC": {
       "$ref": "scc.json"
     },
+    "SCCP": {
+      "$ref": "sccp.json"
+    },
     "SAA": {
       "$ref": "saa.json"
     }
