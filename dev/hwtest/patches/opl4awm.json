@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "FitomHwIF の実機の試験用。mkawm.py で作った。OPL4 の AWM を、内蔵の波形 ROM（YRW801）の音色で鳴らす。",
+    "実機の試験用。mkawm.py で作った。OPL4 の AWM を、内蔵の波形 ROM（YRW801）の音色で鳴らす。",
     "波形番号と校正値は FITOM_X a12e1b3 の config/profiles/opl4awm_yrw801_gm.samplezonebank.json、レジスタの値の式と書き込みの並びは FITOM_X の core/src/OPL4.cpp。",
     "音程の注記は MIDI のノートの平均律の周波数（校正値が合っていれば鳴る音程）。"
   ],

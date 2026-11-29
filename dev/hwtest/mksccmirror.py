@@ -62,7 +62,7 @@ def patch(chip):
                          "key_on": on, "key_off": off})
         expect.append({"label": label, "mirrored_hz": round(yes, 2), "not_mirrored_hz": round(no, 2) if no else None})
     return {
-        "_comment": [f"FitomHwIF の実機の試験用。mksccmirror.py で作る。9890h-989Fh が 9880h-988Fh のミラーかを見る",
+        "_comment": [f"実機の試験用。mksccmirror.py で作る。9890h-989Fh が 9880h-988Fh のミラーかを見る",
                      "CH.A だけを鳴らす。B-E は音量 0、有効は区間ごとに書く"],
         "_sccmirror": expect,
         "sample_rate": 48000,

@@ -1,5 +1,5 @@
 # Writes N bytes to the Y8950 ADPCM RAM through the MGA and reads them back one command at a time.
-# The usage and what was found with it are in README.md and ../plan.md (Japanese). ASCII only: Windows
+# The usage and what was found with it are in README.md and plan.md (Japanese). ASCII only: Windows
 # PowerShell 5.1 reads a file without a BOM in the ANSI code page.
 #
 #   powershell -ExecutionPolicy Bypass -File adpcmrb.ps1 -Image <y8950adpcm.bin> [-Port COM3] [-Slot 1]

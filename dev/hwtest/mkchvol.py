@@ -77,7 +77,7 @@ def patch(chip):
         channels.append(segment(label, ch, which, fnum))
         expect.append({"label": label, "kind": kind, "ch": ch, "hz": round(f, 2)})
     return {
-        "_comment": ["FitomHwIF の実機の試験用。mkchvol.py で作る。OPL2 の 9 チャンネルの音量が揃っているかを見る",
+        "_comment": ["実機の試験用。mkchvol.py で作る。OPL2 の 9 チャンネルの音量が揃っているかを見る",
                      "各チャンネルのキャリアだけとモジュレータだけを、同じ音程で鳴らす。試す区間の前に CH0 の基準を挟む"],
         "_chvol": expect,
         "sample_rate": 48000,

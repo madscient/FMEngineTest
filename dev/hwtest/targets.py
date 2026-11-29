@@ -18,7 +18,7 @@ TARGETS = {
     'SCCEX':  ('sccex',  'scc',  ['DSAemuEngine']),
     'OPM4M':  ('opm4m',  'opm',  ['YMFMEngine', 'NukedEngineApi', 'FmGenEngine']),
     'OPNB':   ('opnb',   'opnb', ['YMFMEngine', 'FmGenEngine']),
-    # 元のパッチが None のものは FMEngineTest に無く、このリポジトリの道具で作る（OPL4AWM は mkawm.py）
+    # 元のパッチが None のものは src/patches/ に無く、この置き場の道具で作る（OPL4AWM は mkawm.py）
     'OPL4AWM': ('opl4awm', None, ['YMFMEngine']),
     'Y8950ADPCM': ('y8950adpcm', None, ['DSAemuEngine', 'YMFMEngine']),  # mkadpcm.py
     # SCC の 9890h-989Fh が 9880h-988Fh のミラーかを見る（mksccmirror.py。判定は sccmirror.py）。

@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "FitomHwIF の実機の試験用。mkopz.py で作る。OPZ の倍率（MUL・FINE・DT2）と固定周波数（FXR・FXF・FINE）で鳴る周波数を見る",
+    "実機の試験用。mkopz.py で作る。OPZ の倍率（MUL・FINE・DT2）と固定周波数（FXR・FXF・FINE）で鳴る周波数を見る",
     "CH0 の C2 だけを正弦波で鳴らす。見込みは YM2414-LLE の読みと Undocumented Sound Chips の式の 2 つ（_opzfreq）"
   ],
   "_opzfreq": [

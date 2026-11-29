@@ -6,6 +6,9 @@ AI 向けの作業メモ。人間向けの文書は `README.md`、`docs/FmEngine
 ## 文書の置き場所
 
 - `docs/CHANGELOG.md` — 開発経緯。方針の前提、見送った案、確認結果を書く
+- `dev/hwtest/README.md` — 実チップを鳴らしてエミュレータの対照と比べる手順（道具は同じディレクトリ）
+- `dev/hwtest/plan.md` — その道具の決めたこと・未決事項・経緯。新しい測定の記録はここに書く。
+  2026-11-30 より前の記録は FitomHwIF（非公開）の `dev/plan.md` にあり、出所はこの文書の「過去の記録」
 - `docs/FmEngineApi.md` — FmEngineApi の仕様（互換エンジンすべてが従う側）
 - `include/FmEngineApi.h` — FmEngineApi のヘッダの正本。互換エンジンと
   アプリケーションはこれを写して使う。特定のエンジンの挙動は書かない

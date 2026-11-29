@@ -6,6 +6,10 @@
     py mkhw.py RUN_DIR --port COMn --interface SPFM_LIGHT --module NAME [--chip CHIP] [--module-clock HZ]
                [--light-slot 0] [--test NAME] [--repos DIR]
 
+fitom_hw.dll とカタログ（msxgca_cartridges.json・rebirth_modules.json・chip_waits.json）は FitomHwIF のリポジトリから取る。
+--plugin-repo で場所を書く（省くと --repos の下の FitomHwIF。--repos を省くと、このリポジトリの隣）。DLL は
+--plugin-dir（省くと --plugin-repo の build/Release）。FMEngineTest.exe は、このリポジトリの build/bin/Release から取る。
+
 SPFM_LIGHT（SPFM Light の台）は、スロットに挿したモジュールを rebirth_modules.json の name で書く（--module）。差し替えて
 載せたチップは --chip（定義の alternatives のどれか）、オシレータが定義の clock と違うときは --module-clock。プロファイルの
 slots[] に module・chip・module_clock を書く。装置のクロックは、モジュールのクロックをチップの clock_divider で割った値。
@@ -53,7 +57,7 @@ from targets import TARGETS, HW_PATCH_CHIP, HW_MEMORY, patch_chip
 import notes
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+FMT = HERE.parents[1]
 
 # 電源を入れてから音が出口に届くまでの間を、プラグインは待たない。先頭の空き (lead) を延ばして吸収する。
 # FM-PAC は約 1.5 秒、FS-CA1 は約 2.2 秒 (この間は約 49dB 絞られる。書き込みは届く)
@@ -178,14 +182,17 @@ def main():
     ap.add_argument('--repos', default=str(HERE.parents[2]))
     ap.add_argument('--lead-ms', type=int, default=None,
                     help='パッチの先頭の空き (lead、ch 99) の長さ [ms]。省略時は LEAD_MS、無ければパッチのまま')
-    ap.add_argument('--plugin-dir', default=str(ROOT / 'build' / 'Release'))
+    ap.add_argument('--plugin-repo', help='FitomHwIF のリポジトリ。省略時は --repos の下の FitomHwIF')
+    ap.add_argument('--plugin-dir', help='fitom_hw.dll のあるディレクトリ。省略時は --plugin-repo の build/Release')
     ap.add_argument('--no-slot-detect', action='store_true',
                     help='RUN_DIR に写したカートリッジ定義で、このカートリッジの slot_detect を false にする（SCHK を送らない）')
     ap.add_argument('--pcm-catalog', help='像を RAM に書く試験（targets.py の HW_MEMORY）の PCM カタログ')
     ap.add_argument('--allow-stale', action='store_true',
                     help='入力より古い実行物があっても止めない（警告を出し、binaries.txt に書く）')
     a = ap.parse_args()
-    run, plugin_dir, repos = Path(a.run_dir), Path(a.plugin_dir), Path(a.repos)
+    run, repos = Path(a.run_dir), Path(a.repos)
+    hwif = Path(a.plugin_repo) if a.plugin_repo else repos / 'FitomHwIF'
+    plugin_dir = Path(a.plugin_dir) if a.plugin_dir else hwif / 'build' / 'Release'
 
     cart = None
     if a.interface != 'SPFM_LIGHT' and (a.module or a.module_clock):
@@ -235,13 +242,12 @@ def main():
     if len(chips) != 1:
         sys.exit(f'鳴らすチップは 1 回に 1 つ（{", ".join(chip_name(c) for c in chips) or "無い"}）。--chip で選ぶ')
 
-    fmt = repos / 'FMEngineTest'
-    fmt_bin = fmt / 'build' / 'bin' / 'Release'
-    stale = [r for r in (check_fresh(plugin_dir / 'fitom_hw.dll', ROOT, INPUTS['fitom_hw.dll']),
-                         check_fresh(fmt_bin / 'FMEngineTest.exe', fmt, INPUTS['FMEngineTest.exe'])) if r]
+    fmt_bin = FMT / 'build' / 'bin' / 'Release'
+    stale = [r for r in (check_fresh(plugin_dir / 'fitom_hw.dll', hwif, INPUTS['fitom_hw.dll']),
+                         check_fresh(fmt_bin / 'FMEngineTest.exe', FMT, INPUTS['FMEngineTest.exe'])) if r]
     for f in CATALOGS:
-        if (plugin_dir / f).read_bytes() != (ROOT / f).read_bytes():
-            stale.append(f'{plugin_dir / f} がリポジトリの {f} と違う。このリポジトリを Release で組み直す')
+        if (plugin_dir / f).read_bytes() != (hwif / f).read_bytes():
+            stale.append(f'{plugin_dir / f} が {hwif.name} の {f} と違う。{hwif.name} を Release で組み直す')
     for s in stale:
         print(('警告：' if a.allow_stale else '') + s, file=sys.stderr)
     if stale and not a.allow_stale:
@@ -252,10 +258,10 @@ def main():
     for f in sorted(plugin_dir.glob('*.dll')):
         shutil.copy2(f, run / f.name)
         own = f.name == 'fitom_hw.dll'
-        record.append(provenance(f.name, f, ROOT if own else None, INPUTS['fitom_hw.dll']))
+        record.append(provenance(f.name, f, hwif if own else None, INPUTS['fitom_hw.dll']))
     for f in CATALOGS:
         shutil.copy2(plugin_dir / f, run / f)
-        record.append(provenance(f, plugin_dir / f, ROOT, [f]))
+        record.append(provenance(f, plugin_dir / f, hwif, [f]))
     if a.no_slot_detect:
         # 挿入の検出 (SCHK) に答えないカートリッジを試すため。プリセットは変えず、RUN_DIR の写しだけを変える
         dj = json.loads((run / 'msxgca_cartridges.json').read_text(encoding='utf-8'))
@@ -266,7 +272,7 @@ def main():
     for f in ('FMEngineTest.exe', 'rtaudio.dll'):
         shutil.copy2(fmt_bin / f, run / f)
         own = f == 'FMEngineTest.exe'
-        record.append(provenance(f, fmt_bin / f, fmt if own else None, INPUTS['FMEngineTest.exe']))
+        record.append(provenance(f, fmt_bin / f, FMT if own else None, INPUTS['FMEngineTest.exe']))
     rec = repos / RECORDER[0] / RECORDER[1]
     if rec.is_file():
         record.append(provenance(f'{rec.name}（写さない）', rec, repos / RECORDER[0], [RECORDER[1]]))

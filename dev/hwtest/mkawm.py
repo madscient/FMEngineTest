@@ -2,7 +2,7 @@
 
     py mkawm.py FITOM_X_DIR
 
-FMEngineTest に AWM のパッチが無いので、このリポジトリで作る。音色は内蔵の波形 ROM（YRW801）のもので、
+src/patches/ に AWM のパッチが無いので、この道具で作る。音色は内蔵の波形 ROM（YRW801）のもので、
 波形番号と音程・音量の校正値は FITOM_X の config/profiles/opl4awm_yrw801_gm.samplezonebank.json から取る
 （ALSA の sound/drivers/opl4/yrw801.c の写し）。音程と音量のレジスタの値は、FITOM_X の core/src/OPL4.cpp
 （COPL4AWM の getFnumber・updateVolExp・updatePanpot・updateKey）と同じ式で作る。
@@ -96,7 +96,7 @@ def main():
         })
     out = {
         '_comment': [
-            'FitomHwIF の実機の試験用。mkawm.py で作った。OPL4 の AWM を、内蔵の波形 ROM（YRW801）の音色で鳴らす。',
+            '実機の試験用。mkawm.py で作った。OPL4 の AWM を、内蔵の波形 ROM（YRW801）の音色で鳴らす。',
             f'波形番号と校正値は FITOM_X {rev} の {ZONES}、レジスタの値の式と書き込みの並びは FITOM_X の core/src/OPL4.cpp。',
             '音程の注記は MIDI のノートの平均律の周波数（校正値が合っていれば鳴る音程）。',
         ],

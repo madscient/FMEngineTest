@@ -159,7 +159,7 @@ def patch(chip):
                          "note_ms": note, "rest_ms": rest})
         expect.append({"label": label, "group": group, "name": name, "hz": round(f, 2), "method": method})
     return {
-        "_comment": ["FitomHwIF の実機の試験用。mkopz.py で作る。OPZ のキーオンの方式・左右の出力・打ち直しのダンプを見る",
+        "_comment": ["実機の試験用。mkopz.py で作る。OPZ のキーオンの方式・左右の出力・打ち直しのダンプを見る",
                      "CH0 の C2 だけを正弦波で鳴らす。区間の頭で前の音を止めて、オペレータを書き直す（D の B の区間を除く）"],
         "_opzkey": expect,
         "sample_rate": 48000,
@@ -249,7 +249,7 @@ def freq_patch():
                        "hz": round(lle, 3), "lle_hz": round(lle, 3), "page_hz": round(page, 3)})
     chip_init, chip_what = chip_init_regs('OPZ')
     return {
-        "_comment": ["FitomHwIF の実機の試験用。mkopz.py で作る。OPZ の倍率（MUL・FINE・DT2）と固定周波数（FXR・FXF・FINE）で鳴る周波数を見る",
+        "_comment": ["実機の試験用。mkopz.py で作る。OPZ の倍率（MUL・FINE・DT2）と固定周波数（FXR・FXF・FINE）で鳴る周波数を見る",
                      "CH0 の C2 だけを正弦波で鳴らす。見込みは YM2414-LLE の読みと Undocumented Sound Chips の式の 2 つ（_opzfreq）"],
         "_opzfreq": expect,
         "sample_rate": 48000,

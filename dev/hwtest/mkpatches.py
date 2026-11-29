@@ -1,8 +1,8 @@
-"""FMEngineTest のパッチから、実機の試験用のパッチを patches/ に作る。
+"""このリポジトリの src/patches/ のパッチから、実機の試験用のパッチを patches/ に作る。
 
-    py mkpatches.py FMENGINETEST_DIR
+    py mkpatches.py
 
-FMENGINETEST_DIR は FMEngineTest のリポジトリ。src/patches/ から読む。
+出所には、src/patches/ を最後に変えたコミットを書く（HEAD は道具の変更でも進むので使わない）。
 元のパッチからの変更は次のものだけ（OPN_FIX・FAST_RELEASE の試験には、targets.py のそれぞれに書いたものも）：
   - 頭に LEAD_MS の、何も書かない区間を足す。YMFM の OPL4 で、チップの初期化と同じ時刻に書いた
     最初の音が鳴らない（エンジン直でも同じ）。実機でも、初期化の直後に音を書かずに済む
@@ -19,14 +19,14 @@ from pathlib import Path
 from targets import TARGETS, SOURCE_CHIP, CLOCK, RELABEL, OPN_FIX, FAST_RELEASE, LEAD_MS, patch_chip
 
 sys.stdout.reconfigure(encoding='utf-8')
-src = Path(sys.argv[1])
 here = Path(__file__).resolve().parent
-rev = subprocess.run(['git', '-C', str(src), 'rev-parse', '--short', 'HEAD'],
+src = here.parents[1]
+rev = subprocess.run(['git', '-C', str(src), 'log', '-1', '--format=%h', '--', 'src/patches'],
                      capture_output=True, text=True, check=True).stdout.strip()
 dirty = subprocess.run(['git', '-C', str(src), 'status', '--porcelain', '--', 'src/patches'],
                        capture_output=True, text=True, check=True).stdout.strip()
-if dirty:
-    sys.exit('FMEngineTest の src/patches に未コミットの変更がある。出所を書けないので止める')
+if dirty or not rev:
+    sys.exit('src/patches に未コミットの変更がある（またはコミットが無い）。出所を書けないので止める')
 (here / 'patches').mkdir(exist_ok=True)
 for chip, (name, orig, _) in TARGETS.items():
     if orig is None:
@@ -96,7 +96,7 @@ for chip, (name, orig, _) in TARGETS.items():
     lead = {'ch': 99, '_comment': 'lead (silence)', 'init': [], 'key_on': [], 'key_off': [],
             'note_ms': LEAD_MS, 'rest_ms': 0}
     c['channels'] = [lead] + c['channels']
-    out = {'_comment': [f'FitomHwIF の実機の試験用。FMEngineTest {rev} の src/patches/{orig}.json から mkpatches.py で作った。'] + changes}
+    out = {'_comment': [f'実機の試験用。{rev} の src/patches/{orig}.json から mkpatches.py で作った。'] + changes}
     out.update(j)
     (here / 'patches' / f'{name}.json').write_text(
         json.dumps(out, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')

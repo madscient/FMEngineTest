@@ -4,7 +4,7 @@
 
 RUN_DIR は作業用のディレクトリ（描画した WAV もここに残る。リポジトリの外に置く）。
 --repos は FMEngineTest・FitomEmuIF と各エンジンのリポジトリが並ぶディレクトリ。省略すると、
-このリポジトリの隣を見る。各リポジトリは Release で組んでおく。
+このリポジトリ（FMEngineTest）を置いたディレクトリを見る。各リポジトリは Release で組んでおく。
 --pcm-catalog は PCM のカタログ（FITOM の pcm_image_catalog.json の形）。メモリの像が要る試験（targets.py の
 MEMORY）の描画に渡す。像はリポジトリに置かないので、control/binaries.txt には像の sha256 だけを書く。
 

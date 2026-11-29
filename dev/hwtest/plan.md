@@ -1,0 +1,134 @@
+# 実チップの試験：決めたこと・未決事項・経緯
+
+この文書は、`dev/hwtest/` の道具で決めたこと、見送った案、未決事項、経緯を持つ。手順は `README.md`。
+読者は、実機の試験をする開発者と AI。新しい測定の記録は、この文書に書く。
+
+## 確度
+
+- **確認済み** — 動かして確かめた。何でどう確かめたかを添える
+- **未検証** — 作ったが、動かして確かめていない
+- **推測** — 根拠を一行添える
+
+## 過去の記録
+
+2026-11-30 より前の決めたこと・見つけたこと・経緯は、FitomHwIF（非公開）の `dev/plan.md`（`7afb26c`）の
+「MSXGCA の実機の試験」「SPFM の仕様との照合」「RE1・RE4・SPFM Light のモジュール定義」「OPZ（YM2414）の実チップの試験」にある。
+道具の作りについてそこで決めたことは、この文書で変えるまで続く。そこの未決事項のうち、この道具で続けるものは下の「未決事項」に
+写した（文は写しで、2026-11-30 には測り直していない）。
+
+## 決めたこと
+
+1. **道具は FMEngineTest の `dev/hwtest/` に置く**（利用者、2026-11-30）。FitomHwIF の `dev/hwtest/` の追跡ファイル 131 本を、
+   手を入れずに写してから（`40a85ed`）直した。git の履歴は FitomHwIF に残る。移す理由（利用者、2026-11-17）：道具が、
+   FitomHwIF のプラグインの確かめの外の測定（エミュレータのコアの振る舞いを実チップで確かめるもの）に使われるようになった。
+   FMEngineTest は、同じパッチを実チップのプラグインとエミュレータのプラグインで鳴らす要の位置にあり、元のパッチ（`src/patches/`）も
+   ここにある。道具と手順は公開してよい（利用者、2026-11-17）。「エミュレータのコアの振る舞い」は、記録の言葉では emu2212 の
+   SCC のミラー、jtopl の EG とチャンネルの音量。
+   置き場の名前を元と同じにしたので、過去の記録に出てくるパス（`dev/hwtest/mkhw.py` など）は、このリポジトリの中を指す。隣の
+   リポジトリを指す既定のパス（`Path(__file__).resolve().parents[2]` の下）は、深さが同じなので変わらない。
+   前提：FMEngineTest が公開・MIT のままであること。変える値段：`.gitignore`、`CLAUDE.md`、`README.md`（このリポジトリの）、
+   `dev/hwtest/README.md` の手順の例、この文書
+2. **新しい測定の記録はこの文書に書く**（利用者、2026-11-30）。`docs/CHANGELOG.md` は FmEngineApi とアプリケーションの経緯のまま
+   にする
+3. **`dev/hwtest/README.md` は過去の記録を指さず、手順が依っている事実を写す。過去の記録の出所は、この文書の「過去の記録」の
+   1 か所に書く**（利用者、2026-11-30）。FitomHwIF の名前は、FITOM_X の公開のヘッダ（`IHWPlugin.h`）にも出ている
+4. **`mkhw.py` は、FitomHwIF のリポジトリの場所を `--plugin-repo` で受ける**（省くと `--repos` の下の `FitomHwIF`）。
+   `fitom_hw.dll` は `--plugin-dir`（省くと `--plugin-repo` の `build/Release`）。`FMEngineTest.exe` は、このリポジトリの
+   `build/bin/Release` から取る。カタログ（`msxgca_cartridges.json`・`rebirth_modules.json`・`chip_waits.json`）と DLL の古さの
+   検査は、`--plugin-repo` のものと比べる
+5. **試験用のパッチの出所の文から「FitomHwIF の」を外し、`mkpatches.py` の出所は `src/patches/` を最後に変えたコミットにする**
+   （2026-11-30。道具の中のことなので私が決めた）。理由：同じリポジトリでは、HEAD が道具の変更でも進み、出所の文が意味なく
+   変わる。`mkpatches.py` は引数を取らず、このリポジトリの `src/patches/` から作る
+6. **openMSX_Y8960 の `doc/fork/y8960/level/` は、今回は移さない**（利用者、2026-11-30）。FitomHwIF の記録（「MSXGCA の実機の試験」の
+   決めたことの 18）では移す対象に入れていた。中を見ると（2026-11-30。確認済み：`git ls-files` と import の行を読んだ）、69 本
+   （直下 23 本、`rhythm-ws/` 46 本）。直下には openMSX_Y8960 自身の較正用の道具がある（`tones.tcl` は openMSX の中で走り、
+   `tone-levels.py` は openMSX_Y8960 の `share/extensions/HRA_Y8960.xml` を読む）。`rhythm-ws/` は実チップの測定だが、GPL の
+   コードを含む `rhymodel.py`（残す）を、直接（8 本）か間接（`anacyws.py`）に import する道具が 9 本ある。そのうち 5 本が
+   import する `anaws.py` を、残りの道具の 9 本も import する。openMSX_Y8960 の文書は `level/` を 128 か所指す。次に、69 本を「較正用・実チップの測定・GPL に絡むもの」に分けた表を作り、
+   移すものを利用者が決める。openMSX_Y8960 の側（消す、文書を直す）は、そのリポジトリのセッションが行う
+
+### 見送った案
+
+- **過去の決めたことを、この文書に全部写す案。** FitomHwIF の記録はプラグインの確かめとチップの測定が混ざっていて、読み分ける
+  手間が大きい（同じ記録の決めたことの 18 でも見送った）。公開の範囲に入れる前に読み直す量も大きい。出所を示すだけにした
+- **置き場を `tools/hwtest/` か `scripts/hwtest/` にする案。** 過去の記録のパスが通らなくなる（利用者が `dev/hwtest/` を選んだ）
+- **測定の記録を `docs/CHANGELOG.md` に書く案。** FmEngineApi の経緯と測定の記録が混ざる（利用者が新しい文書を選んだ）
+- **openMSX_Y8960 の `level/` を、記録どおり今回一緒に移す案。** 上の 6
+
+## 未決事項
+
+### チップの測定と道具
+
+- **OPZ の 20h の bit7 の左右。** SPFM Light の `RE1-YM2151` に YM2414 を載せたモジュールでは、20h の bit7 の音が録音の L に出る。
+  同じ台・同じ経路で、YM2151 の bit7 は R に出る（データシートどおり）。YM2414-LLE の描画と Nuked-OPM では、bit7 の語は同じ SH に
+  出るので、モジュールの配線で反対の側に出る、と読める。利用者の情報（OPZ の SH1/SH2 は OPM と逆）とは食い違う。
+  TX81Z の回路図から導くと、20h の bit7 = 1 が OUT I、0 が OUT II（推測：
+  模型の SH の名前と回路図からの導出。TX81Z では鳴らしていない）。決め手の候補：`RE1-YM2151` の YM3012 の CH1（9 番）がどちらの
+  端子に行くか、TX81Z の OUTPUT ASSIGN の I・II と資料の L・R の対応
+- **OPZ の次の試験の候補**（まだ作っていない）：00h〜07h、波形（40h〜5Fh の裏）、EG のシフト・リバーブ（C0h〜DFh の裏）、第 2 の
+  LFO、ノイズ、30h の bit1-0 の音程の量、EG の割り込み。固定周波数・FINE・DT2 は `OPZFREQ` で測った
+- **OPL2EX の打楽器が対照より低い理由。** Y8960 の OPL2EX と YM3812 を同じ対照（OPL2EX）で測ると、BD は両方とも同じだけ低い
+  （Y8960 の問題ではない）。SD・CY・HH は Y8960 が YM3812 より 1.2・2.8・4.5dB 低く、低さが音の高さの順に並ぶ。Y8960 の出口の
+  ローパスという利用者の見立てと形が合う（推測：録音の経路が違う。Y8960 は自分の出力、YM3812 は台の出力）。決め手は、2 つの
+  録音の高域を `bands.py` で並べること
+- **`control.py --out` は、エンジンの DLL がそのリポジトリの HEAD より古くても止まらない。** `binaries.txt` には HEAD が書かれる
+  （`mkhw.py` の古さの検査に当たるものが無い）。対照を `control/` に足すときは、組み直してから描く
+- **雑音の床を取る区間を、`SPON` の後の空白に限るか（`notes.py`）。** 今は最初の音の直前 3 秒で、電源の待ちが 0 だと床が `SPON`
+  の前の値になって楽観的になる。直しても `control/` の CSV には影響しない（対照は録音ではない）が、`checkjudge.py` の模型
+  （`SPON` の前後の違いを持たない）と README の説明に及ぶ
+- **録音の道具の置き場。** 録音は openMSX_Y8960 の `doc/fork/y8960/level/tones-mga.ps1` の `-RecordOnly` で録ってきた。
+  `level/` の分類（決めたことの 6）で決める
+
+### 元のパッチ（`src/patches/`）について見つけたこと
+
+試験用のパッチは、どれも `mkpatches.py` か専用の道具で避けてある。元のパッチは直していない。
+
+- `opna.json` のクロック（7987200 Hz）が、MSXGCA の Makoto の定義（8000000 Hz）と違う。試験用は 8000000 Hz にしてある
+- `opl4.json` の初期化の 104h = 07h は、bank0 の 3 組だけを 4OP にする。注記では bank1 の CH9〜11 も 4OP だが、2OP で鳴る。
+  YMFM では、初期化と同じ時刻に書いた CH0 がほぼ無音になる（試験用は頭に 200ms 空ける）
+- `y8950.json` のリズムで、BD の init が SD・HH の音程を決める ch7（A7h/B7h）と、TT・CY の音程を決める ch8（A8h/B8h）を 0 にして
+  いる。実機（`MSE+FS-CA1`）でも SD・TT・CY が鳴らなかった。このためという見立ては推測（レジスタの読み。値を変えて鳴らしていない）
+- OPNA の FM、OPL4、Y8950 は、`rest_ms`（200ms）の間に 20dB 下がらず、余韻が次の区間に残る
+- OPN 系（`opn.json`・`opn2.json`・`opna.json`・`opnb.json`）の FM の音色は SL/RR が 11h（RR = 1）で、キーオフの後も音がほとんど
+  下がらない。試験用の `OPN_8M`・`OPN_4M`・`OPN2_8M` は RR を 15 にしてある
+- `opn.json` の SSG の注記の周波数は、「クロック / (32 × TP)」の半分。試験用の `OPN_8M`・`OPN_4M` は書き直してある
+- `opz.json` は OPN のレジスタの形（A0h・A4h の F-Number、28h のキーオン、port 0/1）で書かれていて、OPZ のレジスタではない。
+  OPZ の試験のパッチは `mkopz.py` で作る
+
+### プラグインの側で開いていて、ここの道具で調べるもの
+
+直すのはプラグイン（FitomHwIF）の側。記録は「過去の記録」の出所にある。
+
+- **Y8950 の ADPCM の像が再生で化ける**（`MSE+AudioWave`）。音程が注記の 1.15〜1.45 倍になる。読み戻しで、抜けは RAM に書く側で
+  起きる。保留中。再開は、`MSE+FS-CA1` で `adpcmrb.ps1` の読み戻しから
+- **SPFM Light の `RE1-Y8950` の ADPCM が鳴らない。** 保留中
+- **実チップの Y8950 で、プラグインの ADPCM の転送の手順が通るか**
+- **`MSE+SCC` の SCC に、電源を入れた後の待ちが要るか。** 接触を `sccprobe.ps1` で確かめてから、プリセットの定義のまま 1 回鳴らす
+- **Y8960 のミキサーの 1〜127 の曲線。** 記録の中では測っていない。作者の回答に無く、openMSX_Y8960 は「値 / 128」と仮定して
+  いる。測るなら、この道具の新しい試験になる
+- **OPNA と OPN3L の分周を揃える方向**（利用者の方向）。`RE1-YM2608` と `RE1-YMF288M+` を同じ試験 `OPNA` で録って比べる
+
+## 経緯
+
+- 2026-11-30：FitomHwIF から移した（利用者の依頼。FitomHwIF のセッションと分担し、こちらが置いて直し、向こうが消す）。
+  確認済み：
+  - 写し：`40a85ed` の `dev/hwtest/` の 131 本の blob が、FitomHwIF `7afb26c` のものと同じ（`git ls-files -s` を diff で。両方の
+    セッションで別々に見た）
+  - 試験用のパッチ 28 本を生成側（`mkpatches.py`・`mkawm.py`・`mkchvol.py`・`mkopz.py`・`mksccmirror.py`・`mkadpcm.py`）で作り直し、
+    JSON の本体と `_comment` の 2 行目以降が同じで、生の行の違いが 1 行目の 1 行だけであることを見た。`mkawm.py` には、
+    `opl4awm.json` の出所と同じ FITOM_X `a12e1b3` を一時の場所に取り出して渡した
+  - `mkhw.py`：元の場所（FitomHwIF `7afb26c`）と新しい場所で、同じ引数の 6 通り（`MSE+FM-PAC`、その `--no-slot-detect`、`Y8960` の
+    `SCCEXMIRROR`、塔の `OPNA`、Light の `RE1-YM2151` の `OPZKEY`、`RE1-YM2203`）を走らせた（ポートには何も送らない）。作業用の
+    ディレクトリは、パッチの `_comment` の 1 行目のほかはバイトで同じ（プロファイル、スイート、`binaries.txt`、写した DLL と
+    カタログ）。画面の出力の違いは作業用のディレクトリの名前だけ。`--plugin-repo` に FitomHwIF でない場所を渡すと、カタログが
+    無いと言って止まる
+  - `control.py --only OPLL --out`：元と新しい場所で、出力（CSV・包絡・`binaries.txt`）が同じ。同じ描画に回した `checkalign.py`・
+    `checkjudge.py`（`--only OPLL`）の出力も同じ。`checkjudge.py` は NG 0。`checkalign.py` は外れ 2（YMFMEngine と NukedEngineApi の
+    各 1 区間）で、元の場所でも同じなので、移したことによるものではない。このマシンの実行物は `control/binaries.txt` のものと
+    違う（下）ので、`control/` の値とは比べていない
+  - `opzref/timeline.py`：`opzkey.json` の時刻表が、元と新しい場所で同じ
+  - 実行物：`FMEngineTest.exe` sha256 `26c2aa429123ec09`、`fitom_hw.dll` `896c546db4f908ab`、`FitomEmuIF.dll` `3f3fcf0ecff31e1b`、
+    `YMFMEngine.dll` `af2acba966f484b8`、`NukedEngineApi.dll` `9412dfcd3fc0a6cb`、`DSAemuEngine.dll` `340cebec94d6945e`
+  - 走らせていないもの：実機、録音を通す道具（`notes.py`・`compare.py`・`listen.py`・`bands.py`・`recorder.py`・`sccmirror.py`・
+    `chvol.py`・`opzkey.py`・`opzfreq.py`）、`opzref/` の C と C++ の道具、PowerShell の道具（`adpcmrb.ps1`・`sccprobe.ps1`）。
+    走らせていない道具は、コメントのほかは変えていない（変えたコードは `mkhw.py`・`mkpatches.py` と、生成の道具の出所の文）

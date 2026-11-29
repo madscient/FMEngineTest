@@ -15,6 +15,8 @@ FMEngineTest/
 ├── vcpkg.json                ← 依存ライブラリの一覧 (vcpkg マニフェスト)
 ├── cmake/
 │   └── CheckApiSymbols.cmake ← ヘッダと仕様書のシンボル一覧の突き合わせ
+├── dev/
+│   └── hwtest/               ← 実チップを鳴らしてエミュレータの対照と比べる道具と手順 (README.md)
 ├── docs/
 │   ├── FmEngineApi.md       ← FmEngineApi C インターフェース仕様
 │   └── patch-format.md      ← パッチ / テストスイート JSON フォーマット仕様

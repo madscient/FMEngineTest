@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "FitomHwIF の実機の試験用。mkadpcm.py で作った。Y8950 の ADPCM を、ADPCM の RAM に書いた正弦波の像で鳴らす。",
+    "実機の試験用。mkadpcm.py で作った。Y8950 の ADPCM を、ADPCM の RAM に書いた正弦波の像で鳴らす。",
     "像は mkadpcm.py --image で作る（8192 バイト、sha256 313352c457a56e8f）。カタログのキー ADPCM-B。",
     "レジスタの値と書き込みの並びは FITOM_X の core/src/ADPCM_new.cpp の CYmDelta。",
     "音程の注記は Delta-N から計算した周波数（3579545 / 72 × Delta-N / 65536 / 32）。"

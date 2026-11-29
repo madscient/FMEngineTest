@@ -70,3 +70,7 @@ Testing/
 
 # engine repositories cloned by scripts/collect_engines.*
 /engines/
+
+# real-chip test tools: Python caches, and the listening WAVs written by dev/hwtest/listen.py
+__pycache__/
+/dev/hwtest/control_wav/

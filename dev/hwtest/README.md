@@ -1,8 +1,8 @@
-# MSXGCA の実機の試験：対照と測り方
+# 実チップの試験：対照と測り方
 
-この文書は、MSXGCA に挿したカートリッジを FMEngineTest で鳴らし、エミュレータで鳴らした対照と比べる手順を持つ。
-読者は、実機の試験をする開発者と AI。決めたことの理由、見つけたこと、経緯は `../plan.md` の
-「MSXGCA の実機の試験」に書く。
+この文書は、実チップ（MSXGCA に挿したカートリッジ、SPFM FM の塔、SPFM Light の台に挿したモジュール）を FMEngineTest と
+FitomHwIF のプラグイン（`fitom_hw.dll`）で鳴らし、エミュレータで鳴らした対照と比べる手順を持つ。
+読者は、実機の試験をする開発者と AI。決めたことの理由、見つけたこと、経緯は `plan.md` に書く。
 
 ## 確度
 
@@ -11,12 +11,10 @@
 - **推測** — 根拠を一行添える
 
 この手順を実機と本物の録音で通したのは、MSE 単体の OPLL、`MSE+FM-PAC` の OPLL、`MSE+FS-CA1` と `MSE+AudioWave` の Y8950 の FM 部、
-直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM
-（`../plan.md` の「MSXGCA の実機の試験」の経緯）と、SPFM FM の塔
-（3000000 bps の版）の OPNA・OPM（OPM4M）・OPNB（`../plan.md` の「SPFM の仕様との照合」の経緯）と、SPFM Light の台の
-`RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）（`../plan.md` の「RE1・RE4・SPFM Light の
-モジュール定義」の経緯）と、SPFM Light の台の `RE1-YM2151` の YM2151 と YM2414 の `OPMKEY`・`OPZKEY`（`../plan.md` の
-「OPZ（YM2414）の実チップの試験」の経緯）だけ。ほかのカートリッジとチップは、対照の描画と、
+直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM と、SPFM FM の塔
+（3000000 bps の版）の OPNA・OPM（OPM4M）・OPNB と、SPFM Light の台の
+`RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）と、SPFM Light の台の `RE1-YM2151` の
+YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ` だけ（記録は `plan.md` の「過去の記録」から辿る）。ほかのカートリッジとチップは、対照の描画と、
 録音機の模型（`recsim.py`）で作った WAV での判定までしか確かめていない（**未検証**）。
 
 ## 何と何を比べるか
@@ -80,7 +78,8 @@ Python は numpy の入った 3.x で走らせる（scipy は要らない）。
 
 ## カートリッジとパッチ
 
-Y8960 以外は、MSX SOUND ENHANCER（MSE）のパススルースロットに挿して鳴らす（`../plan.md` の決めたことの 11）。
+MGA は音声出力を持たず、±12V を出さず、スロットに正確な 3.579545MHz を出せない（利用者の情報）。そのため、
+Y8960 以外は、MSX SOUND ENHANCER（MSE）のパススルースロットに挿して鳴らす。
 MSE には外部電源をつなぎ、クロックは自前を選ぶ。録音は MSE の出力から取る。Y8960 は MGA に直接挿せる
 （MGA の電源で足りれば。足りなければ MSE 経由の定義で鳴らす）。Y8960 は音をスロットに戻さないので、どちらの構成でも
 録音は Y8960 の出力から取る。MoonSound（互換の MSXBlaster も）は +12V を使うので、12V の無い MGA には直接挿せない。
@@ -110,7 +109,7 @@ MSE には外部電源をつなぎ、クロックは自前を選ぶ。録音は 
 
 MSE の PSG（`MSE/SSG`）のパッチは無い。
 
-AudioWave は FS-CA1 の互換機（`../plan.md` の「MSXGCA 対応」の決めたことの 21・22）。MGA に直接挿すと音が出ないので、
+AudioWave は FS-CA1 の互換機（利用者の情報）。MGA に直接挿すと、初期化は通るが音が出ないので、
 `MSE+AudioWave` で鳴らす。録音は AudioWave のライン出力から取る（MSE の OPLL と SSG はそこに出ない。利用者の情報）。
 この取り口では音が R にだけ入り、Y8950 はモノラルなので、`compare.py` の定位（`pan`）の印は読まない。
 I/O を開く手順（FS-CA1 と同じ、メモリの 7FFFh に 01h）と挿入の検出（`SCHK`）は実機で通った。クロック（自前の
@@ -120,8 +119,8 @@ I/O を開く手順（FS-CA1 と同じ、メモリの 7FFFh に 01h）と挿入�
 Y8950 は FM 部（`Y8950`）と ADPCM（`Y8950ADPCM`）の 2 つの試験を持つので、`mkhw.py` で `--test` を書いて選ぶ（書かないと止まる）。
 ADPCM の試験は、プラグインが `HWPlugin_Init` で ADPCM の RAM に書く像が要る。`py mkadpcm.py --image <DIR>` で像とカタログを
 リポジトリの外に作り、`mkhw.py` に `--pcm-catalog <DIR>/y8950adpcm_catalog.json` を付ける（`control.py`・`listen.py` の
-`--pcm-catalog` にも同じものを渡す）。`MSE+AudioWave` では、再生した音程が注記より 15〜45% 高く化けた（`../plan.md` の
-「MSXGCA の実機の試験」の未決事項）。`control/` に ADPCM の対照はまだ無い（`control.py --out` で描いたものを `compare.py --control` で使った）。
+`--pcm-catalog` にも同じものを渡す）。`MSE+AudioWave` では、再生した音程が注記より 15〜45% 高く化けた（`plan.md` の未決事項
+「Y8950 の ADPCM の像が再生で化ける」）。`control/` に ADPCM の対照はまだ無い（`control.py --out` で描いたものを `compare.py --control` で使った）。
 
 SPFM FM の塔（`--interface SPFM_TOWER`）は、カートリッジの代わりにチップを選ぶ。録音は塔の LINE OUT から取る。
 
@@ -134,9 +133,9 @@ SPFM FM の塔（`--interface SPFM_TOWER`）は、カートリッジの代わり
 SPFM Light の台（`--interface SPFM_LIGHT`）は、スロットに挿したモジュールを `--module` で書く（`rebirth_modules.json` の
 name）。録音は台の音声出力から取る（利用者の情報。端子を間違えると、録音の頭から 50・60Hz 系の大きな雑音だけが入る）。
 台の出力には音量のつまみがあり、飽和しない位置に合わせてから録る。実機で通したのは `RE1-YM2608`（OPNA）と `RE1-YM3812_3526`（YM3812）と
-`RE1-Y8950`（Y8950 の FM 部）（`../plan.md` の「RE1・RE4・SPFM Light のモジュール定義」の経緯の 2026-11-12・2026-11-14）と、
-`RE1-YM2151` の YM2151 と YM2414 の `OPMKEY`・`OPZKEY`（`../plan.md` の「OPZ（YM2414）の実チップの試験」の経緯）だけ。
-`RE1-Y8950` の ADPCM は鳴らなかった（同じ節の未決事項）。ほかのモジュールは未検証。音が出ないときは、モジュールに
+`RE1-Y8950`（Y8950 の FM 部）と、
+`RE1-YM2151` の YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ` だけ。
+`RE1-Y8950` の ADPCM は鳴らなかった（`plan.md` の未決事項）。ほかのモジュールは未検証。音が出ないときは、モジュールに
 オシレータが載っているかも見る（OPNA のモジュールに載っていなかったことがある）。
 台は開くたびにリセットのコマンドを送る（`SPFMLight::initSequence`）ので、チップは毎回リセットの後の状態から鳴る。
 逆に、FMEngineTest が終わってもチップは止まらず、最後の状態のまま鳴り続ける（MGA のように電源を切らない）。`y8950.json` の HH は
@@ -145,8 +144,8 @@ name）。録音は台の音声出力から取る（利用者の情報。端子�
 （像の転送をしないよう `pcm_catalog` を外したプロファイルで開く）。`FMEngineTest.exe suite_reset_SPFM_LIGHT_Y8950.json` のように走らせる。
 作業用のディレクトリの `chip_waits.json` の写しで待ちを変えるときは、範囲を重ねない。重ねると読み込みが断り、`HWPlugin_Init` が
 −4 で止まる。既にある範囲を分けて書く（例：00h〜1Ah を 00h〜0Eh・0Fh・10h〜1Ah に）。
-台が開けないとき（`HWPlugin_Init` が -2）は、塔を開いたときの経緯（`../plan.md` の「SPFM の仕様との照合」の決めたことの 7。
-速さと応答が仕様書と違った）を先に読む。台の応答は "LT"、速さは 1500000 bps だけを試している。
+台が開けないとき（`HWPlugin_Init` が -2）は、速さと初期化の応答を疑う。手元の SPFM FM の塔は、仕様書に無い 3000000 bps の版で、
+初期化に仕様書に無い "T2" を返した（プラグインは塔を、SCCI と同じく 3000000・1500000・625000 bps の順に試して開く）。台の応答は "LT"、速さは 1500000 bps だけを試している。
 
 | モジュール（`--module`） | 載せたチップ（`--chip`） | `--module-clock` | 試験の名前 | 対照のエンジン |
 |---|---|---|---|---|
@@ -184,7 +183,7 @@ name）。録音は台の音声出力から取る（利用者の情報。端子�
 - OPL3 のスネア（SD）とハイハット（HH）は、対照では右に振り切っている（確認済み：対照の `pan_head`。推測：SD と HH は、
   パッチが右に振った CH7 のオペレータを使う）。模型で、
   別の区間の左右を入れ替えた回に SD の定位の印が 1 つ出た（原因は未確認）。SD の定位の印だけでは、実機の不具合と言えない
-- `OPL2`（YM3812）の録音は、`../plan.md` の「MSXGCA の実機の試験」の未決事項「OPL2EX の打楽器が対照より低い理由」の決め手に
+- `OPL2`（YM3812）の録音は、`plan.md` の未決事項「OPL2EX の打楽器が対照より低い理由」の決め手に
   なる。`opl2.json` と `opl2ex.json` は、チップ名のほかは同じ（確認済み：中身を比べた）。YM3812 の録音を、`OPL2` の対照の
   ほかに OPL2EX の対照でも測り（`notes.py patches/opl2ex.json <録音> --ref control/DSAemuEngine_OPL2EX.env.json`、
   `compare.py OPL2EX <CSV> --all`）、打楽器の 5 音の `rel` を、Y8960 の録音（2026-11-09）の値と並べる（確認済み：エンジンの
@@ -207,18 +206,18 @@ Y8960 のパッチは、元のチップ（OPLL・OPL2・SSG・SCC）のパッチ
 レジスタ（音色バンク・定位・音量）は書かず、リセットの値（元のチップの音色、中央の定位、最大の音量）のまま鳴らす。
 `MSE+Y8960` で Y8960 のチップを選ぶときは、`--chip Y8960/OPLLEX` のように名前で書いてもよい（種類が 1 つしかないので
 `--chip OPLLEX` でも選べる）。Y8960 は書き込んだ版（Config と BIOS）で振る舞いが変わる（`../../../openMSX_Y8960` の
-`doc/fork/y8960/hardware-notes.md` の冒頭の表）ので、録った結果を `../plan.md` に書くときは版を添える。
+`doc/fork/y8960/hardware-notes.md` の冒頭の表）ので、録った結果を `plan.md` に書くときは版を添える。
 
 MSXBlaster（MoonSound の互換機）は、I/O の番地が MoonSound と同じ（利用者の情報）なので、`MSE+MoonSound` の定義で鳴らす。
 
 ## 対照を作り直す
 
 `control/` の値は、`control/binaries.txt` の版で作ったもの。エンジンや FMEngineTest を更新したとき、
-パッチや `notes.py` の測り方を変えたときに作り直す。FMEngineTest・FitomEmuIF・各エンジンのリポジトリを、
-このリポジトリの隣に置いて Release で組んでおく。
+パッチや `notes.py` の測り方を変えたときに作り直す。このリポジトリを Release で組み、FitomEmuIF・各エンジンの
+リポジトリを、このリポジトリの隣に置いて Release で組んでおく。
 
 ```
-py mkpatches.py ../../../FMEngineTest     # パッチを作り直すときだけ
+py mkpatches.py                           # パッチを作り直すときだけ（src/patches/ から作る）
 py mkawm.py ../../../FITOM_X              # AWM のパッチを作り直すときだけ
 py control.py <作業用のディレクトリ> --pcm-catalog <PCM のカタログ>   # WAV は作業用のディレクトリに残る（リポジトリの外に置く）
 py checkalign.py <同じディレクトリ>        # 位置合わせの精度
@@ -234,20 +233,19 @@ py checkjudge.py <同じディレクトリ>        # 判定。最後の「NG の
 `OPL4AWM` の像（内蔵の波形 ROM、YRW801）で描く。像はリポジトリに置かず、`control/binaries.txt` に sha256 の頭 16 桁だけを書く。
 同じ ROM か確かめるときは、その値と比べる。
 
-描き直すと、FmGenEngine の OPNA と OPNB は、SSG の区間の値が描くたびに少し変わる（原因は未確認。`../plan.md` の
-「MSXGCA の実機の試験」の見つけたことの 10）。`control/` の OPNA は 2026-11-05 に描いたものを置いている。ほかの対照は、
+描き直すと、FmGenEngine の OPNA と OPNB は、SSG の区間の値が描くたびに少し変わる（原因は未確認）。`control/` の OPNA は 2026-11-05 に描いたものを置いている。ほかの対照は、
 同じ版の実行物なら 1 バイトも変わらない。
 
 ## 実機で鳴らす
 
 MGA とカートリッジのあるマシンで行う。**走らせる前に利用者に一声かける。**
 
-1. このリポジトリを Release で組む（`fitom_hw.dll` と隣の `msxgca_cartridges.json`、`ftdi1.dll`、`libusb-1.0.dll`）。
-   FMEngineTest も、隣のリポジトリで Release で組む
+1. FitomHwIF を、このリポジトリの隣で Release で組む（`fitom_hw.dll` と隣の `msxgca_cartridges.json`、`ftdi1.dll`、
+   `libusb-1.0.dll`）。このリポジトリも Release で組む。FitomHwIF を別の場所に置いたときは、`mkhw.py` に `--plugin-repo` で渡す
 2. 録音の経路を決める。録音機の自動の音量調整、雑音の抑制、OS の音の「拡張」は切る（推測：どれも区間ごとに音量を
    変えるので、相対の音量の比較を壊す）。48000 Hz、16bit、ステレオで録る（44100 Hz でも測れる）。
-   録音の道具の候補：`openMSX_Y8960` の `doc/fork/y8960/level/tones-mga.ps1` の `-RecordOnly <秒>`（MGA に触れずに
-   録音だけをする。未検証：この使い方では試していない）
+   録音の道具：`openMSX_Y8960` の `doc/fork/y8960/level/tones-mga.ps1` の `-RecordOnly <秒>`（MGA に触れずに
+   録音だけをする。実機の録音で使っている）
 3. 録音機の無音を測る。つないで、何も鳴らさずに 10 秒録る。MSE の電源は、MGA が `SPON` を送るまで入らない
    （外部電源をつないでいても、外部電源のリレーはスロット電源で駆動される）ので、この録音は MSE の出力を見ていない。
    録音機とケーブルだけの床になる
@@ -281,7 +279,7 @@ MGA とカートリッジのあるマシンで行う。**走らせる前に利�
    `notes.py` のパッチと `compare.py` の引数に使う（塔の OPM は `OPM4M` で、パッチは `patches/opm4m.json`）
 
    作業用のディレクトリの `binaries.txt` に、写した実行物の素性（元のリポジトリと HEAD、入力に未コミットの変更があるか、
-   sha256 の頭 16 桁、更新日時）と、録音の道具（`tones-mga.ps1`）の素性が入る。録った結果を `../plan.md` に書くときは、この
+   sha256 の頭 16 桁、更新日時）と、録音の道具（`tones-mga.ps1`）の素性が入る。録った結果を `plan.md` に書くときは、この
    行を添える。`fitom_hw.dll` か `FMEngineTest.exe` が組むときの入力より古い、または DLL の隣の `msxgca_cartridges.json`・
    `chip_waits.json` がリポジトリのものと違うと止まるので、そのリポジトリを Release で組み直す。組み直しても止まるときは、
    `mkhw.py` の `INPUTS` に、その実行物を組み直させないファイルが入っている（`--allow-stale` で通して `INPUTS` を直す）
@@ -298,7 +296,7 @@ MGA とカートリッジのあるマシンで行う。**走らせる前に利�
    Y8960 の `init`（9000h に 3Fh。SCC の窓を出す）は lead では守れないので、プリセットの `power_on_wait_ms`（1000）で、`SPON` と
    `SRST` の間と、`SRST` と `init` の間にプラグインが待つ（`SPON` の直後の `SRST` は効かない）。`SCCEX` だけが鳴らなければ、まず作業用のディレクトリの `msxgca_cartridges.json` のこの値を見る。
    OPM はミキサーの値（リセットで最大）のままだと録音が飽和する（直挿し、録音機の利得を変えない条件で）。作業用のディレクトリの
-   定義の `init` に 7FFDh = 20h を足して下げる（`../plan.md` の経緯）。手順 7 の `notes.py` には
+   定義の `init` に 7FFDh = 20h を足して下げる。手順 7 の `notes.py` には
    元のパッチ（`patches/opll.json`）を渡してよい。位置合わせは対照の包絡との相互相関で決まり、lead の長さの違いを吸収する
    （確認済み：lead が 200ms のパッチで、録音側の頭の空きが 3 秒の録音 1 回を測り、位置が合った）
 6. 録る。録音を始めてから **1 秒以上待って**（雑音の床をここで取る）、作業用のディレクトリで
@@ -377,7 +375,7 @@ S1 より前に入るため。`--ref` に対照の WAV か包絡を渡すと、�
 ときは、`sccprobe.ps1` で ROM と SCC の窓を読み戻す。パススルーのカートリッジの端子の接触が悪いと、`SCHK` が `0000` になり、
 ROM の頭（4000h）が `FF` で読める（2026-11-16 に 1 回。挿し直すと `0010` と `41 42` になった）。
 
-確かめたこと（2026-11-16。`../plan.md` の経緯）：
+確かめたこと（2026-11-16）：
 - 実機（Konami SCC と Y8960 の SCC、各 3 回）：S2-S5 がすべて `MIRRORED`。S1 の音程で合わせても、`--ref` で合わせても同じ
 - 鳴らなかった実機の録音 3 本（電源の音と、電源の後の床だけ）：どれも「判定は使わない」。`--ref` で合わせても同じ
 - 判別力：鳴らなかった録音に DSAemuEngine の `SCC`（ミラーを持たない）の描画を足した WAV と、描画そのもの（`--offline`）は、
@@ -419,7 +417,7 @@ dev ≥ 1.0dB で `HIGHER`、その間は `unclear`、S/N 30dB 未満は `?`。�
 jtopl の master のチャンネルごとの音量の段（`hdl/jtopl_acc.v`。注記では CH1 −3dB、CH2・CH3 −2dB）が注記どおりに掛かれば、
 CAR CH1〜CH3 が `LOWER` になる。
 
-確かめたこと（2026-11-17。`../plan.md` の経緯）：
+確かめたこと（2026-11-17）：
 - DSAemuEngine の描画（`--offline`）：OPL2・OPL2EX とも、18 区間すべて `equal`（dev 0.00dB）
 - 判別力：描画の CAR CH1 を −3dB、CAR CH2・CH3 を −2dB にした WAV で、その 3 区間だけが `LOWER`。`recsim.py`（既定値）で 3 回ずつ
   録った WAV を目印で合わせると、揃った方は全部 `equal`（|dev| の最大 0.06dB）、段を掛けた方は同じ 3 区間だけが `LOWER`
@@ -430,7 +428,7 @@ CAR CH1〜CH3 が `LOWER` になる。
 
 OPZ（YM2414）のキーオンの方式、左右の出力、リリースの途中で打ち直したときの落ち込み（ダンプ）を見る。資料（ymfm、sr4、
 oykenkyu、Undocumented Sound Chips、YM2414-LLE）がここで食い違う。同じ書き込みを本物の YM2151 でも鳴らし（`OPMKEY`）、判定の
-道具と録音の経路の確かめにする。資料の食い違いと結果は `../plan.md` の「OPZ（YM2414）の実チップの試験」。
+道具と録音の経路の確かめにする。資料の食い違いと結果の記録は、`plan.md` の「過去の記録」から辿る。
 
 どの区間も CH0 の C2 だけを正弦波で鳴らす。区間の群（値は `mkopz.py`、区間の並びはパッチの `_opzkey`）：
 
@@ -457,12 +455,12 @@ py opzkey.py patches\opmkey.json <録音.wav> [<録音2.wav> ...]
 1 件の時間を求めて時刻表を直し、区間ごとにその音程が鳴り始める位置で追い直す（リアルタイム再生では、区間の頭の書き込みの時間
 だけ遅れが積もる）。`control/` に対照は無い（判定は対照と比べない。YMFMEngine は ymfm の OPZ の出力の片側しか出さない）。
 
-確かめたこと（2026-11-29。`../plan.md` の経緯）：
+確かめたこと（2026-11-29）：
 - 判別力：ymfm の OPZ の描画は模型 `ymfm` と、YM2414-LLE の描画は模型 `lle` と、ymfm の OPM の描画は模型 `opm` と、35 区間すべてで
   合う。`ymfm` と `lle` は 32 区間で見込みが違う
 - 実機の OPM（3 回）：模型 `opm`（データシート）と 35 区間すべてで合い、打ち直しは continuous
 - 実機の OPZ（3 回）：区間ごとの記号は 3 回とも同じ。キーオン（K）と打ち直し（D）は `lle` と合い、`ymfm` と違う。出力（P）は、
-  L と R を入れ替えると `lle` と合う（`../plan.md` の未決事項）
+  L と R を入れ替えると `lle` と合う（`plan.md` の未決事項「OPZ の 20h の bit7 の左右」）
 - 鳴らない録音（台の別の端子から録ったもの）は、「最初の目印（MARK1）の音が見つからない」と出して判定を使わない
 
 判定の道具や模型を変えたら、描画で確かめ直す。`opzref/` の道具を組み（各ファイルの頭。YMEngine と YM2414-LLE をこのリポジトリの
@@ -495,7 +493,7 @@ py opzfreq.py patches\opzfreq.json <録音.wav> [<録音2.wav> ...]
 `opzfreq.py` は区間ごとに、測った周波数、2 つの見込みとの比、判定（`LLE`・`page`・`both`・`neither`。許容は ±0.1%）を出す。
 チップと録音機のクロックの比は MARK1・MARK2 で取って見込みに掛ける。位置合わせは `opzkey.py` と同じ。
 
-確かめたこと（2026-11-29。`../plan.md` の経緯）：
+確かめたこと（2026-11-29）：
 - 判別力：YM2414-LLE の描画は、21 区間すべてで LLE の見込みに合う（16 区間は LLE だけ、5 区間は両方の見込みが同じ値）。
   ymfm の描画は、MUL = 0・FINE = 8 と FXF = 0・FINE = 8 の 2 区間だけ `neither`
 - 実機の OPZ（3 回）：21 区間すべてで LLE の見込みに合い、判定は 3 回とも同じ
@@ -541,5 +539,7 @@ py bands.py --control control_wav/DSAemuEngine_OPLL.wav take1.wav take2.wav take
 
 ## 実機を使うときの注意
 
-`../../CLAUDE.md` の「実機 (MGA)」に従う。要点：走らせる前に一声かける。break を送らない。MGA 以外のポートに送らない。
-試験のプロファイルには `port` を必ず書く。
+- 実機で走らせる前、ポートに何かを送る前に、利用者に一声かける
+- MGA に break を送らない。MGA の試作機が応答しなくなったことがある
+- MGA 以外のシリアルポートには送らない（`fitom_hw.dll` は、VID:PID が MGA のポートだけを開く）
+- 試験のプロファイルには `port` を必ず書く。省くと、プラグインが VID:PID で MGA を探して電源を入れにいく

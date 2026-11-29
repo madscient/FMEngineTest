@@ -101,7 +101,7 @@ def patch(img):
     sha = hashlib.sha256(img).hexdigest()[:16]
     return {
         '_comment': [
-            'FitomHwIF の実機の試験用。mkadpcm.py で作った。Y8950 の ADPCM を、ADPCM の RAM に書いた正弦波の像で鳴らす。',
+            '実機の試験用。mkadpcm.py で作った。Y8950 の ADPCM を、ADPCM の RAM に書いた正弦波の像で鳴らす。',
             f'像は mkadpcm.py --image で作る（{len(img)} バイト、sha256 {sha}）。カタログのキー ADPCM-B。',
             'レジスタの値と書き込みの並びは FITOM_X の core/src/ADPCM_new.cpp の CYmDelta。',
             f'音程の注記は Delta-N から計算した周波数（{CLOCK} / 72 × Delta-N / 65536 / {PERIOD}）。',

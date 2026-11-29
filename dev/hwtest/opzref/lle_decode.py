@@ -1,8 +1,8 @@
 """lle_render の記録を WAV にする。py lle_decode.py BIN OUT.wav
 SH1・SH2 の立ち下がりで、直前の 13 ビット（古い方から仮数の bit0..9、指数の bit0..2）を取り、(仮数 − 512) << 指数。
 右は SH1、左は SH2。LLE では 20h の bit7 で選ばれる側（ro）の語が SH1 に出る（描画の P11・P12 で確かめた）ので、
-opzkey.py の模型 lle（bit7 が R）と同じ向きにする。実機の端子の左右とは限らない（../../plan.md の「OPZ（YM2414）の実チップの
-試験」の未決事項）。"""
+opzkey.py の模型 lle（bit7 が R）と同じ向きにする。実機の端子の左右とは限らない（../plan.md の未決事項
+「OPZ の 20h の bit7 の左右」）。"""
 import sys, wave
 import numpy as np
 
