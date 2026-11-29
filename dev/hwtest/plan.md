@@ -41,13 +41,21 @@
 5. **試験用のパッチの出所の文から「FitomHwIF の」を外し、`mkpatches.py` の出所は `src/patches/` を最後に変えたコミットにする**
    （2026-11-30。道具の中のことなので私が決めた）。理由：同じリポジトリでは、HEAD が道具の変更でも進み、出所の文が意味なく
    変わる。`mkpatches.py` は引数を取らず、このリポジトリの `src/patches/` から作る
-6. **openMSX_Y8960 の `doc/fork/y8960/level/` は、今回は移さない**（利用者、2026-11-30）。FitomHwIF の記録（「MSXGCA の実機の試験」の
-   決めたことの 18）では移す対象に入れていた。中を見ると（2026-11-30。確認済み：`git ls-files` と import の行を読んだ）、69 本
-   （直下 23 本、`rhythm-ws/` 46 本）。直下には openMSX_Y8960 自身の較正用の道具がある（`tones.tcl` は openMSX の中で走り、
-   `tone-levels.py` は openMSX_Y8960 の `share/extensions/HRA_Y8960.xml` を読む）。`rhythm-ws/` は実チップの測定だが、GPL の
-   コードを含む `rhymodel.py`（残す）を、直接（8 本）か間接（`anacyws.py`）に import する道具が 9 本ある。そのうち 5 本が
-   import する `anaws.py` を、残りの道具の 9 本も import する。openMSX_Y8960 の文書は `level/` を 128 か所指す。次に、69 本を「較正用・実チップの測定・GPL に絡むもの」に分けた表を作り、
-   移すものを利用者が決める。openMSX_Y8960 の側（消す、文書を直す）は、そのリポジトリのセッションが行う
+6. **openMSX_Y8960 の `doc/fork/y8960/level/` は移さない。openMSX_Y8960 の側で、`dev/hwtest` を指す所をこのリポジトリに向け直す**
+   （利用者、2026-11-30）。FitomHwIF の記録（「MSXGCA の実機の試験」の決めたことの 18）では移す対象に入れていたのを覆す。
+   中を見ると（2026-11-30。確認済み：`git ls-files` と各ファイルの頭と import の行を読んだ。中身の動きは追っていない）、69 本
+   （直下 23 本、`rhythm-ws/` 46 本）は次のとおり：
+   - openMSX と実機を同じ音列で比べる較正（10 本。`tones.txt`・`tones.tcl`・`tone-levels.py` など）。openMSX_Y8960 自身の確かめ。
+     `tones.tcl` は openMSX の中で走り、`tone-levels.py` は openMSX_Y8960 の `share/extensions/HRA_Y8960.xml` を読む
+   - 録音と再生（2 本。`tones-mga.ps1`・`rhythm-ws/take.ps1`）。較正も、このリポジトリの実機の録音も使う
+   - カートリッジを 1 命令ずつ叩く探査（5 本）、汎用の解析の小道具（6 本）、回路の計算（1 本）
+   - `rhythm-ws/` のリズムの測定（35 本）。実チップの測定で、`mkhw.py` が作業用のディレクトリに書いたパッチを書き換える
+   - GPL のコードを含む `rhymodel.py` と、それを直接（8 本）か間接（`anacyws.py`）に import する 9 本（10 本）。そのうち 5 本が
+     import する `anaws.py` を、リズムの測定の 9 本も import する
+   理由：較正は openMSX_Y8960 自身の確かめで、録音の道具はその較正も使う。リズムの測定は GPL に絡むものと `anaws.py` を
+   共有していて、分けると片方に写しが要る。openMSX_Y8960 の文書は `level/` を 128 か所指す。前提：`level/` の道具が、
+   このリポジトリの `dev/hwtest` を隣のリポジトリとして使う形のままでよいこと。録音の道具は、`mkhw.py` が openMSX_Y8960 の
+   `doc/fork/y8960/level/tones-mga.ps1` を隣のリポジトリとして指す（素性だけを書き、写さない）
 
 ### 見送った案
 
@@ -55,7 +63,9 @@
   手間が大きい（同じ記録の決めたことの 18 でも見送った）。公開の範囲に入れる前に読み直す量も大きい。出所を示すだけにした
 - **置き場を `tools/hwtest/` か `scripts/hwtest/` にする案。** 過去の記録のパスが通らなくなる（利用者が `dev/hwtest/` を選んだ）
 - **測定の記録を `docs/CHANGELOG.md` に書く案。** FmEngineApi の経緯と測定の記録が混ざる（利用者が新しい文書を選んだ）
-- **openMSX_Y8960 の `level/` を、記録どおり今回一緒に移す案。** 上の 6
+- **openMSX_Y8960 の `level/` を、記録どおり一緒に移す案。** 上の 6
+- **`adpcmrb.ps1`・`sccprobe.ps1` の `-Port` の既定値（`COM3`）を外し、必須の引数にする案。** 利用者が今のままでよいとした
+  （2026-11-30）
 
 ## 未決事項
 
@@ -79,7 +89,7 @@
   の前の値になって楽観的になる。直しても `control/` の CSV には影響しない（対照は録音ではない）が、`checkjudge.py` の模型
   （`SPON` の前後の違いを持たない）と README の説明に及ぶ
 - **録音の道具の置き場。** 録音は openMSX_Y8960 の `doc/fork/y8960/level/tones-mga.ps1` の `-RecordOnly` で録ってきた。
-  `level/` の分類（決めたことの 6）で決める
+  → 決めた（2026-11-30）：openMSX_Y8960 に置いたまま、隣のリポジトリとして使う（決めたことの 6）
 
 ### 元のパッチ（`src/patches/`）について見つけたこと
 
