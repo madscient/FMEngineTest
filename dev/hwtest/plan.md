@@ -31,7 +31,9 @@
 2. **新しい測定の記録はこの文書に書く**（利用者、2026-11-30）。`docs/CHANGELOG.md` は FmEngineApi とアプリケーションの経緯のまま
    にする
 3. **`dev/hwtest/README.md` は過去の記録を指さず、手順が依っている事実を写す。過去の記録の出所は、この文書の「過去の記録」の
-   1 か所に書く**（利用者、2026-11-30）。FitomHwIF の名前は、FITOM_X の公開のヘッダ（`IHWPlugin.h`）にも出ている
+   1 か所に書く**（利用者、2026-11-30）。FitomHwIF は非公開だが、名前は公開の文書に出してよい（利用者、2026-11-30。FitomHwIF の
+   セッションで答えたもの。FitomHwIF `7492d51` の `dev/plan.md` の「公開の予定」）。名前は FITOM_X の公開のヘッダ（`IHWPlugin.h`）
+   にも出ている
 4. **`mkhw.py` は、FitomHwIF のリポジトリの場所を `--plugin-repo` で受ける**（省くと `--repos` の下の `FitomHwIF`）。
    `fitom_hw.dll` は `--plugin-dir`（省くと `--plugin-repo` の `build/Release`）。`FMEngineTest.exe` は、このリポジトリの
    `build/bin/Release` から取る。カタログ（`msxgca_cartridges.json`・`rebirth_modules.json`・`chip_waits.json`）と DLL の古さの
