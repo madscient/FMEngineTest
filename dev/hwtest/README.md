@@ -55,6 +55,8 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` だけ（記�
 | `mkopz.py` | `patches/opzkey.json`（OPZ）と `patches/opmkey.json`（OPM の対照）を作る。OPZ のキーオンの方式・左右の出力・打ち直しの落ち込みを見る試験。周波数の試験の `patches/opzfreq.json` と `patches/opzfine.json` も作る |
 | `opzkey.py` | OPZ の試験を、鳴らした WAV から測り、仮説ごとの見込みと並べる（`compare.py` の代わり。下の「OPZ のキーオン・出力・打ち直しの試験」） |
 | `opzfreq.py` | OPZ の周波数の試験を、鳴らした WAV から測り、2 つの見込みと比べる（`compare.py` の代わり。下の「OPZ の周波数の試験」と「OPZ の FINE の項の回り込みの試験」） |
+| `mkssgeg.py` | `patches/opnassgeg.json`（OPNA）を作る。SSG-EG の反転して保持するモードと、鳴っている途中の書き換えを見る試験 |
+| `ssgeg.py` | OPNA の SSG-EG の試験を、鳴らした WAV から測り、2 つの見込みと比べる（`compare.py` の代わり。下の「OPNA の SSG-EG の試験」） |
 | `opzref/` | OPZ の試験の判定を描画で確かめる道具。ymfm を直接回すもの（`opzrender.cpp`）と、YM2414-LLE を回して SO・SH1・SH2 を WAV に解くもの（`lle_render.c`・`lle_decode.py`）、パッチを書き込みの時刻表にするもの（`timeline.py`）。組み方は各ファイルの頭 |
 | `sccprobe.ps1` | MGA に 1 命令ずつ送り、Konami SCC のカートリッジの ROM の頭と SCC の窓（波形の RAM）を読み戻す。カートリッジに読み書きが届いているかを見る。実機に送るので、走らせる前に利用者に一声かける |
 | `mkadpcm.py` | `patches/y8950adpcm.json`（Y8950 の ADPCM）を作る。`--image DIR` で、ADPCM の RAM に書く像（正弦波）とカタログを DIR に書く（像はリポジトリに置かない） |
@@ -127,6 +129,7 @@ SPFM FM の塔（`--interface SPFM_TOWER`）は、カートリッジの代わり
 | チップ（`--chip`） | 試験の名前 | パッチ | 対照のエンジン |
 |---|---|---|---|
 | OPNA | `OPNA` | `opna.json`（8000000 Hz） | YMFMEngine、FmGenEngine |
+| OPNA（SSG-EG の試験。`--test OPNASSGEG`。下の「OPNA の SSG-EG の試験」） | `OPNASSGEG` | `opnassgeg.json`（8000000 Hz） | YMFMEngine |
 | OPM | `OPM4M` | `opm4m.json`（4000000 Hz） | YMFMEngine、NukedEngineApi、FmGenEngine |
 | OPNB | `OPNB` | `opnb.json`（FM 4 音と SSG 3 音。ADPCM は鳴らさない） | YMFMEngine、FmGenEngine |
 
@@ -524,6 +527,45 @@ py opzfreq.py patches\opzfine.json <録音.wav> [<録音2.wav> ...]
   全区間で 0.01Hz まで同じ
 - 実機の OPZ（3 回）：回り込む 4 区間すべてで LLE の見込みに合い（比 1.0000）、対照の 3 区間は `both`。判定は 3 回とも同じ。
   実チップも FINE の項を 20 ビットで回り込ませる
+
+## OPNA の SSG-EG の試験
+
+SSG-EG の 2 つの振る舞いで、ymfm と Nuked-OPN2 が分かれる所を YM2608 で鳴らす（`patches/opnassgeg.json`。値と区間の作りは
+`mkssgeg.py` の先頭の説明）。どちらも CH1 の S4 だけを鳴らす。
+
+- H（反転して保持するモード、SSG-EG 0Dh）：50ms 鳴らして 20ms 離すのを 100 回。減衰で 0dB まで上った後の保持が、鳴り続けるか
+  消えるかを音符ごとに数える。ymfm は全部鳴り、Nuked-OPN2 は一部が消える（上流の issue 49）
+- W（鳴っている途中の書き換え）：SSG-EG を前の値にしてキーオンし、200ms 後にレジスタだけを書き換えて 300ms 鳴らす。のこぎりの
+  包絡の向きが書き換えで裏返るか（Nuked-OPN2）、変わらないか（ymfm）を見る。4 通りで、最後は書き換えない対照（上流の issue 50）
+
+```powershell
+py mkssgeg.py   # パッチを作り直すときだけ
+py mkhw.py <RUN_DIR> --port COMn --interface SPFM_TOWER --chip OPNA --test OPNASSGEG
+# いつもどおり鳴らして録る。判定は ssgeg.py
+py ssgeg.py patches\opnassgeg.json <録音.wav> [<録音2.wav> ...]
+```
+
+`ssgeg.py` は、H の音符の数と、鳴る・消える・? の数、消えた音符の番号を出す。W は区間ごとに、書き換えの前（A）と後（B）の
+のこぎりの向き（上り・下り・?）と上りの割合、3 つの見込み（A、ymfm の B、Nuked-OPN2 の B）、B の判定（`ymfm`・`nuked`・`both`・
+`neither`）を出す。数え方と閾値は `ssgeg.py` の先頭の説明。
+
+判定の道具を変えたら、描画で確かめ直す。描画は ymfm-fix（このリポジトリの隣に置く）の `doc/fork/tests/` の `ssgeg_eg_cmp`
+（ymfm の ym2612 と Nuked-OPN2 を同じ書き込みで回して WAV を書く）で作る（組み方は ymfm-fix の `doc/fork/tests/README.md`。
+Nuked-OPN2 は LGPL なので、このリポジトリには入れない）。作業用のディレクトリで：
+
+```
+py opzref\timeline.py patches\opnassgeg.json <DIR>\tl.txt
+py <ymfm-fix>\doc\fork\tests\ssgeg\tl2writes.py <DIR>\tl.txt <DIR>\writes.txt
+<DIR>\ssgeg_eg_cmp.exe <DIR>\writes.txt 0 32 - 0 0 <DIR>\r     # r_ymfm.wav と r_nuked.wav を書く。書き込みの間隔は 32 周期
+py ssgeg.py patches\opnassgeg.json <DIR>\r_ymfm.wav <DIR>\r_nuked.wav --offline
+```
+
+確かめたこと（2026-12-06）：
+- 判別力：ymfm（ymfm-fix の `main`、`3d4cca6`）の描画は、H が 100 音符とも鳴り、W1〜W3 が `ymfm`、W4 が `both`。Nuked-OPN2
+  （`335747d`）の描画は、H が 25 音符消え（評価の、上流の issue 49 の vgm では 121 回中 24〜29 回）、W1〜W3 が `nuked`、W4 が `both`。
+  W の上りの割合は、下りで 0.07〜0.11、上りで 0.91〜0.93
+- 描画は YM2612 のもの（Nuked-OPN2 と ymfm の ym2612）で、クロックだけ 8000000 Hz にしている。ymfm は YM2608 と YM2612 の FM を同じ
+  コードで扱う。実チップの YM2608 の SSG-EG が YM2612 と同じかは**推測**（同じ OPN 系の EG という一般的な理解）
 
 ## 耳で聞き比べる
 

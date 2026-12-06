@@ -201,9 +201,12 @@ def timeline(patch, sched, w_ms):
     return out
 
 
-def locate(patch, sched, expect, x, rate, offline):
+def locate(patch, sched, expect, x, rate, offline, retrack=None):
     """区間の名前 -> (key_on の時刻, key_off の時刻)（録音の中の ms）と、書き込み 1 件の時間（ms）。
-    実機の録音では、MARK1 と MARK2 の音程の持続音を探し、その間隔から書き込み 1 件の時間を決める"""
+    実機の録音では、MARK1 と MARK2 の音程の持続音を探し、その間隔から書き込み 1 件の時間を決める。
+    retrack は区間の名前を受けて、音程で追い直すかを返す（省くと、打ち直しの B のほかは追い直す）"""
+    if retrack is None:
+        retrack = lambda n: not (n.startswith('D') and n.endswith('B'))
     names = [next(e['name'] for e in expect if e['label'] == s['label']) if s['ch'] != 99 else None for s in sched]
     i1, i2 = names.index('MARK1'), names.index('MARK2')
     if offline:
@@ -224,15 +227,15 @@ def locate(patch, sched, expect, x, rate, offline):
     shift = first * 1000 / rate - tl[i1][0]
     # 遅れには区間ごとの眠りの誤差と再生の引っかかりも入り、書き込みの数に比例する分だけでは外れる（実機の録音で、
     # D1B で 45ms、OPM の P26 の後で 250ms）。区間の音程が「無い → 有る」に変わる位置で追い直し、立ち上がりで詰める。
-    # 追い直せない区間（鳴らない・音程がずれた）は、直前に追い直せた区間との差で進める。打ち直しの B は追い直さない
-    # （A と同じ音程が鳴り続け、ダンプがあると落ち込んだ後の立ち上がりを拾う。A からの差で進める）
+    # 追い直せない区間（鳴らない・音程がずれた）と retrack が外した区間は、直前に追い直せた区間との差で進める。既定で
+    # 打ち直しの B を外すのは、A と同じ音程が鳴り続け、ダンプがあると落ち込んだ後の立ち上がりを拾うため
     hz = {e['name']: e['hz'] for e in expect}
     out, local = {}, 0.0
     for n, (on, off) in zip(names, tl):
         if not n:
             continue
         est = on + shift + local
-        if not (n.startswith('D') and n.endswith('B')):
+        if retrack(n):
             tp = pitch_onset(x, rate, hz[n], est)
             if tp is not None:
                 o = notes.rise_onset(x, rate, int(tp * rate / 1000))

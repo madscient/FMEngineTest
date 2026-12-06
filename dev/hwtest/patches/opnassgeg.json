@@ -1,0 +1,4247 @@
+{
+  "_comment": [
+    "実機の試験用。mkssgeg.py で作る。OPNA の SSG-EG の、反転して保持するモード（H）と、鳴っている途中の書き換え（W）を見る",
+    "CH1 の S4 だけを ALG 7 で鳴らす。区間の群は _ssgeg、判定は ssgeg.py"
+  ],
+  "_ssgeg": [
+    {
+      "label": "434.9Hz MARK1 plain tone",
+      "group": "MARK",
+      "name": "MARK1",
+      "hz": 434.88
+    },
+    {
+      "label": "330.0Hz H001 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H001",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H002 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H002",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H003 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H003",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H004 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H004",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H005 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H005",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H006 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H006",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H007 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H007",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H008 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H008",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H009 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H009",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H010 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H010",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H011 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H011",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H012 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H012",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H013 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H013",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H014 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H014",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H015 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H015",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H016 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H016",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H017 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H017",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H018 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H018",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H019 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H019",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H020 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H020",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H021 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H021",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H022 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H022",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H023 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H023",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H024 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H024",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H025 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H025",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H026 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H026",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H027 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H027",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H028 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H028",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H029 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H029",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H030 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H030",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H031 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H031",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H032 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H032",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H033 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H033",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H034 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H034",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H035 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H035",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H036 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H036",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H037 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H037",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H038 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H038",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H039 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H039",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H040 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H040",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H041 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H041",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H042 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H042",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H043 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H043",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H044 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H044",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H045 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H045",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H046 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H046",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H047 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H047",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H048 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H048",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H049 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H049",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H050 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H050",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H051 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H051",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H052 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H052",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H053 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H053",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H054 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H054",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H055 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H055",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H056 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H056",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H057 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H057",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H058 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H058",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H059 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H059",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H060 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H060",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H061 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H061",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H062 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H062",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H063 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H063",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H064 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H064",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H065 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H065",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H066 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H066",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H067 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H067",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H068 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H068",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H069 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H069",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H070 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H070",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H071 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H071",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H072 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H072",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H073 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H073",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H074 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H074",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H075 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H075",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H076 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H076",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H077 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H077",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H078 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H078",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H079 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H079",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H080 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H080",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H081 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H081",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H082 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H082",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H083 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H083",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H084 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H084",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H085 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H085",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H086 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H086",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H087 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H087",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H088 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H088",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H089 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H089",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H090 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H090",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H091 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H091",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H092 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H092",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H093 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H093",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H094 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H094",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H095 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H095",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H096 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H096",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H097 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H097",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H098 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H098",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H099 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H099",
+      "hz": 329.97
+    },
+    {
+      "label": "330.0Hz H100 SSG-EG 0Dh",
+      "group": "H",
+      "name": "H100",
+      "hz": 329.97
+    },
+    {
+      "label": "385.1Hz W1A SSG-EG 08h",
+      "group": "W",
+      "name": "W1A",
+      "hz": 385.07,
+      "ssg": 8
+    },
+    {
+      "label": "385.1Hz W1B SSG-EG 08h -> 0Ch",
+      "group": "W",
+      "name": "W1B",
+      "hz": 385.07,
+      "ssg": 12,
+      "before": 8
+    },
+    {
+      "label": "385.1Hz W2A SSG-EG 0Ch",
+      "group": "W",
+      "name": "W2A",
+      "hz": 385.07,
+      "ssg": 12
+    },
+    {
+      "label": "385.1Hz W2B SSG-EG 0Ch -> 08h",
+      "group": "W",
+      "name": "W2B",
+      "hz": 385.07,
+      "ssg": 8,
+      "before": 12
+    },
+    {
+      "label": "385.1Hz W3A SSG-EG 00h",
+      "group": "W",
+      "name": "W3A",
+      "hz": 385.07,
+      "ssg": 0
+    },
+    {
+      "label": "385.1Hz W3B SSG-EG 00h -> 0Ch",
+      "group": "W",
+      "name": "W3B",
+      "hz": 385.07,
+      "ssg": 12,
+      "before": 0
+    },
+    {
+      "label": "385.1Hz W4A SSG-EG 08h",
+      "group": "W",
+      "name": "W4A",
+      "hz": 385.07,
+      "ssg": 8
+    },
+    {
+      "label": "385.1Hz W4B SSG-EG 08h -> 08h",
+      "group": "W",
+      "name": "W4B",
+      "hz": 385.07,
+      "ssg": 8,
+      "before": 8
+    },
+    {
+      "label": "434.9Hz MARK2 plain tone",
+      "group": "MARK",
+      "name": "MARK2",
+      "hz": 434.88
+    }
+  ],
+  "sample_rate": 48000,
+  "global": {
+    "note_ms": 50,
+    "rest_ms": 20
+  },
+  "chips": {
+    "OPNA": {
+      "_comment": "初期化は opna.json と同じ（LFO を止め、タイマーと 3ch の特殊モードを切り、DAC を切り、6 音の FM を許す）",
+      "clock": 8000000,
+      "init": [
+        {
+          "reg": "0x22",
+          "val": "0x00",
+          "port": 0
+        },
+        {
+          "reg": "0x27",
+          "val": "0x00",
+          "port": 0
+        },
+        {
+          "reg": "0x2B",
+          "val": "0x00",
+          "port": 0
+        },
+        {
+          "reg": "0x29",
+          "val": "0x80",
+          "port": 0
+        }
+      ],
+      "channels": [
+        {
+          "ch": 99,
+          "_comment": "lead (silence)",
+          "init": [],
+          "key_on": [],
+          "key_off": [],
+          "note_ms": 200,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "434.9Hz MARK1 plain tone",
+          "init": [
+            {
+              "reg": "0xB0",
+              "val": "0x07",
+              "port": 0
+            },
+            {
+              "reg": "0xB4",
+              "val": "0xC0",
+              "port": 0
+            },
+            {
+              "reg": "0x30",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x40",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x50",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x60",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x70",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x90",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x34",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x44",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x54",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x64",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x74",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x84",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x94",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x38",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x48",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x58",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x78",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x88",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x98",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x4C",
+              "val": "0x10",
+              "port": 0
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x6C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x8C",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0xA4",
+              "val": "0x24",
+              "port": 0
+            },
+            {
+              "reg": "0xA0",
+              "val": "0x02",
+              "port": 0
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 400,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H001 SSG-EG 0Dh",
+          "init": [
+            {
+              "reg": "0xB0",
+              "val": "0x07",
+              "port": 0
+            },
+            {
+              "reg": "0xB4",
+              "val": "0xC0",
+              "port": 0
+            },
+            {
+              "reg": "0x30",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x40",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x50",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x60",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x70",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x90",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x34",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x44",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x54",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x64",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x74",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x84",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x94",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x38",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x48",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x58",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x78",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x88",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x98",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x4C",
+              "val": "0x10",
+              "port": 0
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x6C",
+              "val": "0x19",
+              "port": 0
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x8C",
+              "val": "0xFF",
+              "port": 0
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x0D",
+              "port": 0
+            },
+            {
+              "reg": "0xA4",
+              "val": "0x1E",
+              "port": 0
+            },
+            {
+              "reg": "0xA0",
+              "val": "0x15",
+              "port": 0
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H002 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H003 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H004 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H005 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H006 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H007 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H008 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H009 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H010 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H011 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H012 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H013 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H014 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H015 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H016 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H017 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H018 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H019 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H020 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H021 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H022 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H023 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H024 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H025 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H026 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H027 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H028 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H029 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H030 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H031 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H032 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H033 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H034 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H035 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H036 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H037 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H038 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H039 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H040 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H041 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H042 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H043 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H044 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H045 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H046 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H047 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H048 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H049 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H050 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H051 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H052 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H053 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H054 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H055 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H056 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H057 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H058 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H059 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H060 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H061 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H062 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H063 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H064 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H065 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H066 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H067 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H068 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H069 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H070 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H071 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H072 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H073 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H074 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H075 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H076 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H077 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H078 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H079 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H080 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H081 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H082 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H083 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H084 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H085 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H086 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H087 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H088 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H089 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H090 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H091 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H092 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H093 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H094 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H095 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H096 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H097 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H098 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H099 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "330.0Hz H100 SSG-EG 0Dh",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 50,
+          "rest_ms": 20
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W1A SSG-EG 08h",
+          "init": [
+            {
+              "reg": "0xB0",
+              "val": "0x07",
+              "port": 0
+            },
+            {
+              "reg": "0xB4",
+              "val": "0xC0",
+              "port": 0
+            },
+            {
+              "reg": "0x30",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x40",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x50",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x60",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x70",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x90",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x34",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x44",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x54",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x64",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x74",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x84",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x94",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x38",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x48",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x58",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x78",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x88",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x98",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x4C",
+              "val": "0x10",
+              "port": 0
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x6C",
+              "val": "0x12",
+              "port": 0
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x8C",
+              "val": "0xFF",
+              "port": 0
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x08",
+              "port": 0
+            },
+            {
+              "reg": "0xA4",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0xA0",
+              "val": "0x19",
+              "port": 0
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [],
+          "note_ms": 200,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W1B SSG-EG 08h -> 0Ch",
+          "init": [
+            {
+              "reg": "0x9C",
+              "val": "0x0C",
+              "port": 0
+            }
+          ],
+          "key_on": [],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 300,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W2A SSG-EG 0Ch",
+          "init": [
+            {
+              "reg": "0xB0",
+              "val": "0x07",
+              "port": 0
+            },
+            {
+              "reg": "0xB4",
+              "val": "0xC0",
+              "port": 0
+            },
+            {
+              "reg": "0x30",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x40",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x50",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x60",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x70",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x90",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x34",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x44",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x54",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x64",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x74",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x84",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x94",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x38",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x48",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x58",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x78",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x88",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x98",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x4C",
+              "val": "0x10",
+              "port": 0
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x6C",
+              "val": "0x12",
+              "port": 0
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x8C",
+              "val": "0xFF",
+              "port": 0
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x0C",
+              "port": 0
+            },
+            {
+              "reg": "0xA4",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0xA0",
+              "val": "0x19",
+              "port": 0
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [],
+          "note_ms": 200,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W2B SSG-EG 0Ch -> 08h",
+          "init": [
+            {
+              "reg": "0x9C",
+              "val": "0x08",
+              "port": 0
+            }
+          ],
+          "key_on": [],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 300,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W3A SSG-EG 00h",
+          "init": [
+            {
+              "reg": "0xB0",
+              "val": "0x07",
+              "port": 0
+            },
+            {
+              "reg": "0xB4",
+              "val": "0xC0",
+              "port": 0
+            },
+            {
+              "reg": "0x30",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x40",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x50",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x60",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x70",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x90",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x34",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x44",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x54",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x64",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x74",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x84",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x94",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x38",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x48",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x58",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x78",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x88",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x98",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x4C",
+              "val": "0x10",
+              "port": 0
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x6C",
+              "val": "0x12",
+              "port": 0
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x8C",
+              "val": "0xFF",
+              "port": 0
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0xA4",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0xA0",
+              "val": "0x19",
+              "port": 0
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [],
+          "note_ms": 200,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W3B SSG-EG 00h -> 0Ch",
+          "init": [
+            {
+              "reg": "0x9C",
+              "val": "0x0C",
+              "port": 0
+            }
+          ],
+          "key_on": [],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 300,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W4A SSG-EG 08h",
+          "init": [
+            {
+              "reg": "0xB0",
+              "val": "0x07",
+              "port": 0
+            },
+            {
+              "reg": "0xB4",
+              "val": "0xC0",
+              "port": 0
+            },
+            {
+              "reg": "0x30",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x40",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x50",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x60",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x70",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x90",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x34",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x44",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x54",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x64",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x74",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x84",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x94",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x38",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x48",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x58",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x78",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x88",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x98",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x4C",
+              "val": "0x10",
+              "port": 0
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x6C",
+              "val": "0x12",
+              "port": 0
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x8C",
+              "val": "0xFF",
+              "port": 0
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x08",
+              "port": 0
+            },
+            {
+              "reg": "0xA4",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0xA0",
+              "val": "0x19",
+              "port": 0
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [],
+          "note_ms": 200,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "385.1Hz W4B SSG-EG 08h -> 08h",
+          "init": [
+            {
+              "reg": "0x9C",
+              "val": "0x08",
+              "port": 0
+            }
+          ],
+          "key_on": [],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 300,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 0,
+          "_comment": "434.9Hz MARK2 plain tone",
+          "init": [
+            {
+              "reg": "0xB0",
+              "val": "0x07",
+              "port": 0
+            },
+            {
+              "reg": "0xB4",
+              "val": "0xC0",
+              "port": 0
+            },
+            {
+              "reg": "0x30",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x40",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x50",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x60",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x70",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x90",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x34",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x44",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x54",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x64",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x74",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x84",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x94",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x38",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x48",
+              "val": "0x7F",
+              "port": 0
+            },
+            {
+              "reg": "0x58",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x78",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x88",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x98",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x01",
+              "port": 0
+            },
+            {
+              "reg": "0x4C",
+              "val": "0x10",
+              "port": 0
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x1F",
+              "port": 0
+            },
+            {
+              "reg": "0x6C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0x8C",
+              "val": "0x0F",
+              "port": 0
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x00",
+              "port": 0
+            },
+            {
+              "reg": "0xA4",
+              "val": "0x24",
+              "port": 0
+            },
+            {
+              "reg": "0xA0",
+              "val": "0x02",
+              "port": 0
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x28",
+              "val": "0x80",
+              "port": 0
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x28",
+              "val": "0x00",
+              "port": 0
+            }
+          ],
+          "note_ms": 400,
+          "rest_ms": 200
+        }
+      ]
+    }
+  }
+}

@@ -158,3 +158,14 @@
   実チップも FINE の項を 20 ビットで回り込ませる。録音は 48kHz・16bit、録音機のライン入力。実行物（`binaries.txt`）：
   `fitom_hw.dll` FitomHwIF `986582a` sha256 `896c546db4f908ab`、`FMEngineTest.exe` FMEngineTest `19734c3` `26c2aa429123ec09`、
   `chip_waits.json` `620d861bcaf400a0`、`rebirth_modules.json` `a3e94cf89993dc33`、`tones-mga.ps1` openMSX_Y8960 `70081f2a4` `4be6b328920a1b36`
+- 2026-12-06：試験 `OPNASSGEG`（`patches/opnassgeg.json`、`mkssgeg.py`、判定は `ssgeg.py`）を足した。ymfm-fix の計画の L（上流の
+  issue 49、SSG-EG の反転して保持するモード）を実チップで決めるため。同じ YM2608 で issue 50（鳴っている途中の書き換え）も測る
+  （利用者が両方を選び、機材は SPFM FM の塔の OPNA とした）。区間の作りは ymfm-fix の `doc/fork/upstream-review.md` の issue 49・50 の
+  「実チップ」の設計に沿う（W の DR は、書き換えの後にのこぎりが 8 周ほど入るよう 18 にした）。`opzkey.locate()` に、音程で追い直す
+  区間を選ぶ引数 `retrack` を足した（H は 50ms ごとに同じ音程が続き、追い直すと隣の音符に取り違える）。確認済み：
+  - 判別力：README の「OPNA の SSG-EG の試験」の「確かめたこと」
+  - `opzkey.py` の判定が、`retrack` を足す前と同じ（ymfm の 2 版で描いた `opzkey.json` の WAV で、出力がバイトで同じ）。`opzfreq.py` の
+    OPZFINE の実機の録音の判定も前と同じ
+  - 最初は、ymfm と Nuked-OPN2 の描画で W の上りの割合が 0.33 と 0.67 にしか分かれなかった。標本ごとの差に包絡の細かい揺れが混ざり、
+    のこぎりの下の方では包絡が平らに揺れていた。1ms ごとに平均し、最大から 15dB 以内だけを数える形にして、0.07〜0.11 と 0.91〜0.93 に
+    分かれた

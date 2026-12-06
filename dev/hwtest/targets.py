@@ -38,6 +38,8 @@ TARGETS = {
     'OPZFREQ': ('opzfreq', None, ['YMFMEngine']),
     # OPZ の倍率のモードで、FINE の項が 20 ビットで回り込むかを見る（mkopz.py。判定は opzfreq.py）
     'OPZFINE': ('opzfine', None, ['YMFMEngine']),
+    # OPNA の SSG-EG の、反転して保持するモードと鳴っている途中の書き換えを見る（mkssgeg.py。判定は ssgeg.py）
+    'OPNASSGEG': ('opnassgeg', None, ['YMFMEngine']),
     # RE:Birth のモジュール (RE1・RE4・SPFM Light)
     'OPN_8M':  ('opn_8m',  'opn',  ['YMFMEngine', 'FmGenEngine']),
     'OPN_4M':  ('opn_4m',  'opn',  ['YMFMEngine', 'FmGenEngine']),
@@ -63,6 +65,7 @@ PATCH_CHIP = {
     'OPMKEY': 'OPM',   # OPZKEY の対照。音の試験 (OPM) とパッチを分ける
     'OPZFREQ': 'OPZ',  # OPZ の周波数の試験
     'OPZFINE': 'OPZ',  # OPZ の FINE の項の回り込みの試験
+    'OPNASSGEG': 'OPNA',  # OPNA の SSG-EG の試験
     'OPN_8M': 'OPN',    # RE1-YM2203 のオシレータ (利用者の情報)
     'OPN_4M': 'OPN',    # 同じモジュールのオシレータを 4MHz に替えたとき (替えられる、という利用者の情報)
     'OPN2_8M': 'OPN2',  # RE1-YM2612/3438 と、RE1-YMF288M+ に載せた OPN2L (利用者の情報)
