@@ -2,8 +2,13 @@
 # The usage and what was found with it are in README.md and plan.md (Japanese). ASCII only: Windows
 # PowerShell 5.1 reads a file without a BOM in the ANSI code page.
 #
-#   powershell -ExecutionPolicy Bypass -File adpcmrb.ps1 -Image <y8950adpcm.bin> [-Port COM3] [-Slot 1]
-#              [-Mode slow|script|overlap|poll] [-N 256] [-Reads 3]
+#   powershell -ExecutionPolicy Bypass -File adpcmrb.ps1 (-Image <y8950adpcm.bin> | -Ramp) [-Port COM3] [-Slot 1]
+#              [-Mode slow|script|overlap|poll] [-N 256] [-Reads 3] [-ReadReg08 2]
+#
+# -Ramp writes 00 01 02 ... (the low byte of the address) instead of an image.
+# -ReadReg08 reads back once more with that value in $08 (the writes and the other reads use 00, the
+# 256Kbit DRAM setting) and prints both reads side by side, 16 bytes a row, for the first 128 bytes.
+# With 02 (64Kbit DRAM, A8 not output) it shows how the Y8950 counts addresses past A7 of RAS.
 #
 # slow     one IOWR per byte (about 1 ms apart)
 # script   plugin-like scripts (address, wait 4us, data, wait DataWaitUs), one script at a time
@@ -12,7 +17,9 @@
 #
 # Powers the slot on (SPON) and off (SPOFF). Never sends a break. Only for a port that is an MGA.
 param(
-    [Parameter(Mandatory)] [string]$Image,
+    [string]$Image,
+    [switch]$Ramp,
+    [int]$ReadReg08 = -1,
     [string]$Port = 'COM3',
     [int]$Slot = 1,
     [ValidateSet('slow', 'script', 'overlap', 'poll')] [string]$Mode = 'slow',
@@ -21,7 +28,14 @@ param(
     [int]$DataWaitUs = 4,
     [int]$PowerOnWaitMs = 3000
 )
-$img = [System.IO.File]::ReadAllBytes($Image)
+if ($Ramp) {
+    $img = New-Object byte[] ([Math]::Max($N, 1))
+    for ($i = 0; $i -lt $img.Length; $i++) { $img[$i] = $i -band 0xFF }
+} elseif ($Image) {
+    $img = [System.IO.File]::ReadAllBytes($Image)
+} else {
+    throw 'give -Image <file> or -Ramp'
+}
 $sp = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
 $sp.DtrEnable = $true
 $sp.RtsEnable = $true
@@ -51,16 +65,16 @@ function Reg([int]$r, [int]$v) {
     Cmd ('IOWR,C1,{0:X2}' -f $v) -Quiet
 }
 # the same order as the plugin's loader (include/AdpcmLoader.hpp, loadAdpcmDelta)
-function SetupMem([int]$mode, [int]$stop) {
+function SetupMem([int]$mode, [int]$stop, [int]$reg08 = 0) {
     Reg 0x04 0x00; Reg 0x04 0x80
     Reg 0x07 0x01; Reg 0x07 $mode
-    Reg 0x08 0x00
+    Reg 0x08 $reg08
     Reg 0x09 0x00; Reg 0x0A 0x00
     Reg 0x0B ($stop -band 0xFF); Reg 0x0C ($stop -shr 8)
 }
 function EndMem { Reg 0x07 0x01; Reg 0x07 0x00 }
-function ReadBack([int]$count, [int]$stop) {
-    SetupMem 0x20 $stop
+function ReadBack([int]$count, [int]$stop, [int]$reg08 = 0) {
+    SetupMem 0x20 $stop $reg08
     Cmd 'IOWR,C0,0F' -Quiet
     $vals = New-Object System.Collections.Generic.List[int]
     for ($i = 0; $i -lt $count + 2; $i++) {
@@ -144,11 +158,23 @@ try {
     }
     EndMem
     $first = $null
+    $firstVals = $null
     for ($k = 1; $k -le $Reads; $k++) {
         $g = ReadBack $N $stop
         $line = @($g)[2..($N + 1)] -join ','
-        if ($k -eq 1) { $first = $line } else { "  read back #$k equals #1: " + ($line -eq $first) }
+        if ($k -eq 1) { $first = $line; $firstVals = @($g)[2..($N + 1)] } else { "  read back #$k equals #1: " + ($line -eq $first) }
         if ($k -eq 1) { Report "$Mode (data wait $DataWaitUs us)" $want $g }
+    }
+    if ($ReadReg08 -ge 0) {
+        # ReadBack returns its list as one object; open it only after the assignment
+        $altList = ReadBack $N $stop $ReadReg08
+        $alt = @($altList)
+        $altVals = $alt[2..($N + 1)]
+        ('== read back with reg 08 = {0:X2} (dummy reads {1:X2} {2:X2}) next to read back #1 (reg 08 = 00)' -f $ReadReg08, $alt[0], $alt[1])
+        for ($k = 0; $k -lt [Math]::Min(128, $N); $k += 16) {
+            ('  {0:X4} 00: ' -f $k) + (($firstVals[$k..($k + 15)] | ForEach-Object { if ($_ -lt 0) { '--' } else { '{0:X2}' -f $_ } }) -join ' ')
+            ('       {0:X2}: ' -f $ReadReg08) + (($altVals[$k..($k + 15)] | ForEach-Object { if ($_ -lt 0) { '--' } else { '{0:X2}' -f $_ } }) -join ' ')
+        }
     }
 }
 finally {

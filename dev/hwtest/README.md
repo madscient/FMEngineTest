@@ -60,7 +60,7 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` だけ（記�
 | `opzref/` | OPZ の試験の判定を描画で確かめる道具。ymfm を直接回すもの（`opzrender.cpp`）と、YM2414-LLE を回して SO・SH1・SH2 を WAV に解くもの（`lle_render.c`・`lle_decode.py`）、パッチを書き込みの時刻表にするもの（`timeline.py`）。組み方は各ファイルの頭 |
 | `sccprobe.ps1` | MGA に 1 命令ずつ送り、Konami SCC のカートリッジの ROM の頭と SCC の窓（波形の RAM）を読み戻す。カートリッジに読み書きが届いているかを見る。実機に送るので、走らせる前に利用者に一声かける |
 | `mkadpcm.py` | `patches/y8950adpcm.json`（Y8950 の ADPCM）を作る。`--image DIR` で、ADPCM の RAM に書く像（正弦波）とカタログを DIR に書く（像はリポジトリに置かない） |
-| `adpcmrb.ps1` | MGA に 1 命令ずつ送り、Y8950 の ADPCM の RAM に像の頭を書いて読み戻す（`-Mode` で書き方を選ぶ。`MSE+FS-CA1`・`MSE+AudioWave` の構成で、スロットは `-Slot`）。実機に送るので、走らせる前に利用者に一声かける |
+| `adpcmrb.ps1` | MGA に 1 命令ずつ送り、Y8950 の ADPCM の RAM に像の頭を書いて読み戻す（`-Mode` で書き方を選ぶ。`MSE+FS-CA1`・`MSE+AudioWave` の構成で、スロットは `-Slot`）。`-Ramp` で像の代わりに 00 01 02 … を書く。`-ReadReg08` で、`$08` をその値にしてもう一度読み戻し、`$08` = 00 の読み戻しと頭の 128 バイトを並べる（02 で 64Kbit DRAM の番地の数え方を見る）。実機に送るので、走らせる前に利用者に一声かける |
 | `control.py` | 対照を描画して測り、`control/` に書く |
 | `control/<エンジン>_<チップ>.csv` | 対照の測定値（区間ごと） |
 | `control/<エンジン>_<チップ>.env.json` | 対照の 10ms 枠の包絡。録音の位置合わせに使う |
