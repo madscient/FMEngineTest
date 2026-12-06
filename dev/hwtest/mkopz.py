@@ -4,7 +4,11 @@
 
 patches/opzfreq.json（試験 OPZFREQ）は、倍率のモードの MUL・FINE・DT2 と、固定周波数のモードの FXR・FXF・FINE の
 組み合わせを 1 区間ずつ鳴らす。区間ごとに、YM2414-LLE の読みの周波数と Undocumented Sound Chips の式の周波数を
-"_opzfreq" に書く（判定は opzfreq.py）。以下は OPZKEY・OPMKEY の説明。
+"_opzfreq" に書く（判定は opzfreq.py）。
+
+patches/opzfine.json（試験 OPZFINE）は、倍率のモードで高い KC に大きな FINE を掛けた組み合わせを鳴らし、FINE の項
+（FINE × 周波数）が 20 ビットで回り込むかを見る。見込みは、YM2414-LLE の読み（回り込む）と、回り込まない読みの 2 つ
+（"_opzfreq" の lle_hz・nowrap_hz。判定は opzfreq.py）。以下は OPZKEY・OPMKEY の説明。
 
 patches/opzkey.json（チップ OPZ。SPFM Light の RE1-YM2151 に載せた YM2414 で鳴らす）と、同じ書き込みを OPM で鳴らす
 patches/opmkey.json（チップ OPM。本物の YM2151 を載せた RE1-YM2151 で鳴らす）を書く。OPM は振る舞いがデータシートで
@@ -212,7 +216,7 @@ def freq_predict(kind, a, b, c):
     return CLOCK / 64 * 300 * 2 ** fxr * (m + ft / 16) / 2 ** 20, 2 ** fxr * fxf * 16 + ft
 
 
-def freq_section(kind, a, b, c):
+def freq_section(kind, a, b, c, kc=MARK_KC, kf=0):
     """CH0 の C2 を鳴らす区間の (init, key_on, key_off)。キーオンは 08h と 20h の bit6 の両方（ymfm でも鳴るように）"""
     s = SOUND_OP
     init = [w(0x0A, TX81Z[0]), w(0x15, TX81Z[1]), w(0x08, CH), w(0x20 + CH, 0x87)]
@@ -223,7 +227,7 @@ def freq_section(kind, a, b, c):
     else:
         init += [w(0x40 + s, 0x80 | c), w(0x40 + s, (a << 4) | b), w(0x80 + s, 0x3F), w(0xC0 + s, 0x00)]
     init += [w(0xC0 + s, 0x20), w(0x60 + s, TL), w(0xA0 + s, 0x00), w(0xE0 + s, 0x0F),
-             w(0x38 + CH, 0x00), w(0x38 + CH, 0x84), w(0x28 + CH, MARK_KC), w(0x30 + CH, 0x01)]
+             w(0x38 + CH, 0x00), w(0x38 + CH, 0x84), w(0x28 + CH, kc), w(0x30 + CH, (kf << 2) | 0x01)]
     on = [w(0x08, 0x78 | CH), w(0xE0 + s, 0x0F), w(0x20 + CH, 0xC7)]
     off = [w(0x08, CH), w(0xE0 + s, 0x0F), w(0x20 + CH, 0x87)]
     return init, on, off
@@ -258,14 +262,67 @@ def freq_patch():
     }
 
 
+# ---- FINE の項の回り込みの試験（OPZFINE） -----------------------------------------------------------
+# YM2414-LLE は FINE の項を ((FINE × 周波数) & FFFFFh) >> 4 で出す（opz_lle.c の pg_add2、8f41d04 の 1616 行）。
+# 積が 2^20 を越える高い KC と大きな FINE で、FINE の項が 2^16 の倍数だけ減り、低く鳴る。
+# (KF, MUL, FINE)。KC は 7Eh、DT2 は 0。頭の 3 つは積が 2^20 に届かない対照で、2 つの見込みが同じ値になる
+FINE_WRAP_KC = 0x7E
+FINE_WRAP = [(0, 1, 0), (0, 1, 13), (32, 1, 12), (32, 1, 13), (0, 1, 14), (32, 0, 13), (0, 0, 15)]
+# KC 7Eh の 1 サンプルあたりの位相の増分（2^20 で 1 周）。YM2414-LLE の pg_add と ymfm の増分を MUL 1・FINE 0 で
+# 読んだ値で、両者は同じ（ymfm-fix の doc/fork/tests/opz/pg_cmp.cpp）。KC 4Ah は 8248（439.94Hz）
+FINE_WRAP_BASE = {0: 78464, 32: 80768}
+
+
+def fine_wrap_predict(kf, mul, fine):
+    """(YM2414-LLE の読みの周波数, 回り込まない読みの周波数)。3.579545MHz のとき"""
+    f = FINE_WRAP_BASE[kf]
+    m = f * mul if mul else f >> 1
+    lle = (m + (((f * fine) & 0xFFFFF) >> 4)) & 0xFFFFF
+    nowrap = m + ((f * fine) >> 4)
+    return lle * CLOCK / 64 / 2 ** 20, nowrap * CLOCK / 64 / 2 ** 20
+
+
+def fine_patch():
+    cases = ([('MARK', 'MARK1', None)]
+             + [('W', f"W{i + 1:02d}", p) for i, p in enumerate(FINE_WRAP)]
+             + [('MARK', 'MARK2', None)])
+    channels = [{"ch": 99, "_comment": "lead (silence)", "init": [], "key_on": [], "key_off": [],
+                 "note_ms": 200, "rest_ms": 0}]
+    expect = []
+    for group, name, p in cases:
+        if p is None:
+            kc, kf, mul, fine = MARK_KC, 0, 1, 0
+            lle = nowrap = BASE_HZ
+        else:
+            kc, (kf, mul, fine) = FINE_WRAP_KC, p
+            lle, nowrap = fine_wrap_predict(kf, mul, fine)
+        what = f"ratio KC={kc:02X} KF={kf} MUL={mul} FINE={fine}"
+        label = f"{lle:.1f}Hz {name} {what}"
+        init, on, off = freq_section('ratio', mul, fine, 0, kc=kc, kf=kf)
+        channels.append({"ch": CH, "_comment": label, "init": init, "key_on": on, "key_off": off,
+                         "note_ms": 600, "rest_ms": 200})
+        expect.append({"label": label, "group": group, "name": name, "kind": 'ratio', "params": [mul, fine, 0],
+                       "what": what, "hz": round(lle, 3), "lle_hz": round(lle, 3), "nowrap_hz": round(nowrap, 3)})
+    chip_init, chip_what = chip_init_regs('OPZ')
+    return {
+        "_comment": ["実機の試験用。mkopz.py で作る。OPZ の倍率のモードで、FINE の項（FINE × 周波数）が 20 ビットで回り込むかを見る",
+                     "CH0 の C2 だけを正弦波で鳴らす。見込みは YM2414-LLE の読み（回り込む）と回り込まない読みの 2 つ（_opzfreq）"],
+        "_opzfreq": expect,
+        "sample_rate": 48000,
+        "global": {"note_ms": 600, "rest_ms": 200},
+        "chips": {"OPZ": {"_comment": chip_what, "clock": CLOCK, "init": chip_init, "channels": channels}},
+    }
+
+
 def main():
     for chip, name in (("OPZ", "opzkey"), ("OPM", "opmkey")):
         path = HERE / "patches" / f"{name}.json"
         path.write_text(json.dumps(patch(chip), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print("wrote", path)
-    path = HERE / "patches" / "opzfreq.json"
-    path.write_text(json.dumps(freq_patch(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print("wrote", path)
+    for name, make in (("opzfreq", freq_patch), ("opzfine", fine_patch)):
+        path = HERE / "patches" / f"{name}.json"
+        path.write_text(json.dumps(make(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print("wrote", path)
 
 
 if __name__ == "__main__":

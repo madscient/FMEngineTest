@@ -78,7 +78,7 @@
   模型の SH の名前と回路図からの導出。TX81Z では鳴らしていない）。決め手の候補：`RE1-YM2151` の YM3012 の CH1（9 番）がどちらの
   端子に行くか、TX81Z の OUTPUT ASSIGN の I・II と資料の L・R の対応
 - **OPZ の次の試験の候補**（まだ作っていない）：00h〜07h、波形（40h〜5Fh の裏）、EG のシフト・リバーブ（C0h〜DFh の裏）、第 2 の
-  LFO、ノイズ、30h の bit1-0 の音程の量、EG の割り込み。固定周波数・FINE・DT2 は `OPZFREQ` で測った
+  LFO、ノイズ、30h の bit1-0 の音程の量、EG の割り込み。固定周波数・FINE・DT2 は `OPZFREQ` で、FINE の項の回り込みは `OPZFINE` で測る
 - **OPL2EX の打楽器が対照より低い理由。** Y8960 の OPL2EX と YM3812 を同じ対照（OPL2EX）で測ると、BD は両方とも同じだけ低い
   （Y8960 の問題ではない）。SD・CY・HH は Y8960 が YM3812 より 1.2・2.8・4.5dB 低く、低さが音の高さの順に並ぶ。Y8960 の出口の
   ローパスという利用者の見立てと形が合う（推測：録音の経路が違う。Y8960 は自分の出力、YM3812 は台の出力）。決め手は、2 つの
@@ -144,3 +144,11 @@
   - 走らせていないもの：実機、録音を通す道具（`notes.py`・`compare.py`・`listen.py`・`bands.py`・`recorder.py`・`sccmirror.py`・
     `chvol.py`・`opzkey.py`・`opzfreq.py`）、`opzref/` の C と C++ の道具、PowerShell の道具（`adpcmrb.ps1`・`sccprobe.ps1`）。
     走らせていない道具は、コメントのほかは変えていない（変えたコードは `mkhw.py`・`mkpatches.py` と、生成の道具の出所の文）
+- 2026-12-06：試験 `OPZFINE`（`patches/opzfine.json`）を足した。ymfm-fix の計画（`doc/fork/plan.md` の §1.2 の A4）の、FINE の項の
+  20 ビットの回り込みを実チップで決めるため（利用者が置き場所と名前を選んだ）。`OPZFREQ` は KC 4Ah だけで、回り込む高さを鳴らさない。
+  `OPZFREQ` のパッチと過去の録音の判定を変えないよう、試験を分けた。`opzfreq.py` は、2 つ目の見込みの名前をパッチから決める
+  （`page_hz` があれば `page`、無ければ `nowrap`）ようにした。確認済み：
+  - `mkopz.py` で作り直した `opzkey.json`・`opmkey.json`・`opzfreq.json` が、前とバイトで同じ（`git status` に出ない）
+  - `opzfreq.json` を ymfm（ymfm-fix `99e68a6`）で描いた WAV を、前の `opzfreq.py`（`953d66b`）と今のもので判定し、出力が空白のほかは同じ
+    （26 行。LLE 16、both 5）
+  - `opzfine.json` の判別力：README の「OPZ の FINE の項の回り込みの試験」の「確かめたこと」

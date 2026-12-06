@@ -1,6 +1,7 @@
-"""OPZ の周波数の試験（mkopz.py の patches/opzfreq.json）を、鳴らした WAV から測り、2 つの見込みと比べる。
+"""OPZ の周波数の試験（mkopz.py の patches/opzfreq.json・opzfine.json）を、鳴らした WAV から測り、2 つの見込みと比べる。
 
     py opzfreq.py patches/opzfreq.json WAV [WAV ...] [--offline]
+    py opzfreq.py patches/opzfine.json WAV [WAV ...] [--offline]
 
 区間の位置の決め方は opzkey.py と同じ（MARK1・MARK2 から書き込み 1 件の時間を求め、区間の音程で追い直す）。
 区間ごとに、発音の中ほど（頭 150ms と尻 50ms を除く）のスペクトルで 30Hz〜8kHz の最大のピークの周波数を
@@ -13,6 +14,9 @@
         （FXF = 0 は 0.5）
   page  Undocumented Sound Chips の式。倍率は MUL × (DT2 の倍率 + FINE × FT の刻み)、固定周波数は
         2^FXR × FXF × 16 + FINE
+  nowrap  opzfine.json の 2 つ目の見込み。FINE の項を回り込ませない読み（LLE はこの項を 20 ビットで切ってから
+        >> 4 する）。opzfine.json の LLE の見込みは、KC 7Eh の位相の増分から mkopz.py の fine_wrap_predict() で出す
+2 つ目の見込みは、パッチの "_opzfreq" が page_hz を持てば page、持たなければ nowrap。
 測った周波数が見込みの ±TOL 以内なら合ったとする。両方の見込みが TOL × 2 より近い区間は、どちらとも決めない（both）。
 """
 import argparse, json, sys
@@ -44,6 +48,7 @@ def peak(x, rate, a, b):
 
 def judge_wav(patch, wav, offline):
     expect = json.loads(Path(patch).read_text(encoding='utf-8'))['_opzfreq']
+    alt = 'page' if 'page_hz' in expect[0] else 'nowrap'
     sched = notes.schedule(patch)
     x, rate = notes.read_wav(wav)
     x = notes.highpass(x, rate)
@@ -63,16 +68,16 @@ def judge_wav(patch, wav, offline):
     rows = []
     for e in expect:
         f, snr = meas[e['name']]
-        lle, page = e['lle_hz'] * scale, e['page_hz'] * scale
+        lle, other = e['lle_hz'] * scale, e[alt + '_hz'] * scale
         ok_l = abs(f / lle - 1) <= TOL
-        ok_p = page > 0 and abs(f / page - 1) <= TOL
-        if page > 0 and abs(lle / page - 1) <= 2 * TOL:
+        ok_o = other > 0 and abs(f / other - 1) <= TOL
+        if other > 0 and abs(lle / other - 1) <= 2 * TOL:
             verdict = 'both' if ok_l else 'neither'
         else:
-            verdict = 'LLE' if ok_l else 'page' if ok_p else 'neither'
-        rows.append(dict(name=e['name'], group=e['group'], kind=e['kind'], params=e['params'], f=f, snr=snr,
-                         lle=lle, page=page, verdict=verdict))
-    return rows, None, (w, scale, marks)
+            verdict = 'LLE' if ok_l else alt if ok_o else 'neither'
+        rows.append(dict(name=e['name'], group=e['group'], kind=e['kind'], params=e['params'], what=e.get('what'),
+                         f=f, snr=snr, lle=lle, other=other, verdict=verdict))
+    return rows, None, (w, scale, marks, alt)
 
 
 def main():
@@ -89,18 +94,18 @@ def main():
         if why:
             print(f"  {why}。この録音の判定は使わない")
             continue
-        w, scale, marks = info
+        w, scale, marks, alt = info
         print(f"  クロックの比（MARK1・MARK2）：{marks[0]:.5f}・{marks[1]:.5f}、使った値 {scale:.5f}"
               + ('' if a.offline else f"、書き込み 1 件の時間 {w:.3f}ms"))
-        print(f"  {'区間':6s} {'設定':28s} {'測定Hz':>9s} {'S/N':>5s} {'LLE':>9s} {'比':>7s} {'page':>9s} {'比':>7s}  判定")
+        print(f"  {'区間':6s} {'設定':32s} {'測定Hz':>9s} {'S/N':>5s} {'LLE':>9s} {'比':>7s} {alt:>9s} {'比':>7s}  判定")
         count = {}
         for r in rows:
             p = r['params']
-            what = (f"ratio MUL={p[0]} FINE={p[1]} DT2={p[2]}" if r['kind'] == 'ratio'
-                    else f"fixed FXR={p[0]} FXF={p[1]} FINE={p[2]}")
-            pr = f"{r['f'] / r['page']:7.4f}" if r['page'] > 0 else f"{'-':>7s}"
-            print(f"  {r['name']:6s} {what:28s} {r['f']:9.2f} {r['snr']:5.0f} {r['lle']:9.2f} {r['f'] / r['lle']:7.4f} "
-                  f"{r['page']:9.2f} {pr}  {r['verdict']}")
+            what = r['what'] or (f"ratio MUL={p[0]} FINE={p[1]} DT2={p[2]}" if r['kind'] == 'ratio'
+                                 else f"fixed FXR={p[0]} FXF={p[1]} FINE={p[2]}")
+            pr = f"{r['f'] / r['other']:7.4f}" if r['other'] > 0 else f"{'-':>7s}"
+            print(f"  {r['name']:6s} {what:32s} {r['f']:9.2f} {r['snr']:5.0f} {r['lle']:9.2f} {r['f'] / r['lle']:7.4f} "
+                  f"{r['other']:9.2f} {pr}  {r['verdict']}")
             if r['group'] != 'MARK':
                 count[r['verdict']] = count.get(r['verdict'], 0) + 1
         print("  区間の数（MARK を除く）：" + '、'.join(f"{k} {v}" for k, v in sorted(count.items())))

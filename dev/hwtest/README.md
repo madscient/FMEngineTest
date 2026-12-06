@@ -52,9 +52,9 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ` だけ（記録は `plan.m
 | `sccmirror.py` | SCC のミラーの試験を、鳴らした WAV から判定する（`compare.py` の代わり。下の「SCC のミラーの試験」） |
 | `mkchvol.py` | `patches/opl2chvol.json`（YM3812）と `patches/opl2exchvol.json`（Y8960 の OPL2EX）を作る。9 チャンネルの音量が揃っているかを見る試験 |
 | `chvol.py` | チャンネルの音量の試験を、鳴らした WAV から判定する（`compare.py` の代わり。下の「OPL2 のチャンネルの音量の試験」） |
-| `mkopz.py` | `patches/opzkey.json`（OPZ）と `patches/opmkey.json`（OPM の対照）を作る。OPZ のキーオンの方式・左右の出力・打ち直しの落ち込みを見る試験 |
+| `mkopz.py` | `patches/opzkey.json`（OPZ）と `patches/opmkey.json`（OPM の対照）を作る。OPZ のキーオンの方式・左右の出力・打ち直しの落ち込みを見る試験。周波数の試験の `patches/opzfreq.json` と `patches/opzfine.json` も作る |
 | `opzkey.py` | OPZ の試験を、鳴らした WAV から測り、仮説ごとの見込みと並べる（`compare.py` の代わり。下の「OPZ のキーオン・出力・打ち直しの試験」） |
-| `opzfreq.py` | OPZ の周波数の試験を、鳴らした WAV から測り、2 つの見込みと比べる（`compare.py` の代わり。下の「OPZ の周波数の試験」） |
+| `opzfreq.py` | OPZ の周波数の試験を、鳴らした WAV から測り、2 つの見込みと比べる（`compare.py` の代わり。下の「OPZ の周波数の試験」と「OPZ の FINE の項の回り込みの試験」） |
 | `opzref/` | OPZ の試験の判定を描画で確かめる道具。ymfm を直接回すもの（`opzrender.cpp`）と、YM2414-LLE を回して SO・SH1・SH2 を WAV に解くもの（`lle_render.c`・`lle_decode.py`）、パッチを書き込みの時刻表にするもの（`timeline.py`）。組み方は各ファイルの頭 |
 | `sccprobe.ps1` | MGA に 1 命令ずつ送り、Konami SCC のカートリッジの ROM の頭と SCC の窓（波形の RAM）を読み戻す。カートリッジに読み書きが届いているかを見る。実機に送るので、走らせる前に利用者に一声かける |
 | `mkadpcm.py` | `patches/y8950adpcm.json`（Y8950 の ADPCM）を作る。`--image DIR` で、ADPCM の RAM に書く像（正弦波）とカタログを DIR に書く（像はリポジトリに置かない） |
@@ -164,6 +164,7 @@ name）。録音は台の音声出力から取る（利用者の情報。端子�
 | `RE1-YM2151` | OPM（OPZ の試験の対照。`--test OPMKEY`。下の「OPZ のキーオン・出力・打ち直しの試験」） | | `OPMKEY` | YMFMEngine |
 | 同上（YM2414 に差し替えたもの） | OPZ（`--chip OPZ --test OPZKEY`） | | `OPZKEY` | YMFMEngine |
 | 同上（YM2414 に差し替えたもの） | OPZ（周波数の試験。`--chip OPZ --test OPZFREQ`） | | `OPZFREQ` | YMFMEngine |
+| 同上（YM2414 に差し替えたもの） | OPZ（FINE の項の回り込みの試験。`--chip OPZ --test OPZFINE`） | | `OPZFINE` | YMFMEngine |
 
 - `--module-clock` は、モジュールのオシレータが定義の `clock` と違うときに書く。そのクロックのパッチと対照が無ければ
   `mkhw.py` が止まる（3.579545MHz の OPN の試験は無い）
@@ -497,6 +498,30 @@ py opzfreq.py patches\opzfreq.json <録音.wav> [<録音2.wav> ...]
 - 判別力：YM2414-LLE の描画は、21 区間すべてで LLE の見込みに合う（16 区間は LLE だけ、5 区間は両方の見込みが同じ値）。
   ymfm の描画は、MUL = 0・FINE = 8 と FXF = 0・FINE = 8 の 2 区間だけ `neither`
 - 実機の OPZ（3 回）：21 区間すべてで LLE の見込みに合い、判定は 3 回とも同じ
+
+## OPZ の FINE の項の回り込みの試験
+
+OPZ の倍率のモードで、FINE の項（FINE × 周波数）が 20 ビットで回り込むかを見る（`patches/opzfine.json`。値は `mkopz.py` の
+`FINE_WRAP`・`fine_wrap_predict()`）。YM2414-LLE は FINE の項を `((FINE × 周波数) & FFFFFh) >> 4` で出す（`opz_lle.c` の
+`pg_add2`、`8f41d04` の 1616 行）ので、高い KC で FINE が大きいと積が 2^20 を越え、FINE の項が 2^16 の倍数だけ減って低く鳴る。
+KC 7Eh で、回り込む設定 4 つ（W04〜W07）と、積が 2^20 に届かない対照 3 つ（W01〜W03）を鳴らす。見込みは LLE の読み（回り込む）と
+回り込まない読み（`nowrap`）の 2 つで、対照では同じ値になる。区間の作りは `OPZFREQ` と同じ（CH0 の C2 だけを正弦波で）。
+
+```powershell
+py mkhw.py <RUN_DIR> --port COMn --interface SPFM_LIGHT --module RE1-YM2151 --chip OPZ --test OPZFINE
+# いつもどおり鳴らして録る。判定は opzfreq.py
+py opzfreq.py patches\opzfine.json <録音.wav> [<録音2.wav> ...]
+```
+
+判定は `OPZFREQ` と同じで、2 つ目の見込みの名前が `page` から `nowrap` に替わる。見込みはどれも 8kHz 未満（`opzfreq.py` が
+ピークを探す上限）。
+
+確かめたこと（2026-12-06）：
+- 判別力：YM2414-LLE の描画は、回り込む 4 区間で `LLE`、対照の 3 区間で `both`。ymfm の描画は、回り込む 4 区間で `nowrap`、
+  対照の 3 区間で `both`。ymfm は ymfm-fix の `main`（`99e68a6`）の `src/` で `opzrender.cpp` を組んだ。上流の ymfm（`81aec25`）で
+  組むと、MUL = 0 の FINE の扱いが違うので、W06・W07 が `neither` になる
+- 見込みは、ymfm-fix の `doc/fork/tests/opz/pg_cmp.cpp` が YM2414-LLE の `pg_add` と ymfm の位相の増分から出した周波数と、
+  全区間で 0.01Hz まで同じ
 
 ## 耳で聞き比べる
 
