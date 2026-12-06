@@ -12,7 +12,7 @@ FitomHwIF のプラグイン（`fitom_hw.dll`）で鳴らし、エミュレー�
 
 この手順を実機と本物の録音で通したのは、MSE 単体の OPLL、`MSE+FM-PAC` の OPLL、`MSE+FS-CA1` と `MSE+AudioWave` の Y8950 の FM 部、
 直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM と、SPFM FM の塔
-（3000000 bps の版）の OPNA・OPM（OPM4M）・OPNB と、SPFM Light の台の
+（3000000 bps の版）の OPNA（と `OPNASSGEG`）・OPM（OPM4M）・OPNB と、SPFM Light の台の
 `RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）と、SPFM Light の台の `RE1-YM2151` の
 YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` だけ（記録は `plan.md` の「過去の記録」と「経緯」から辿る）。ほかのカートリッジとチップは、対照の描画と、
 録音機の模型（`recsim.py`）で作った WAV での判定までしか確かめていない（**未検証**）。
@@ -563,9 +563,12 @@ py ssgeg.py patches\opnassgeg.json <DIR>\r_ymfm.wav <DIR>\r_nuked.wav --offline
 確かめたこと（2026-12-06）：
 - 判別力：ymfm（ymfm-fix の `main`、`3d4cca6`）の描画は、H が 100 音符とも鳴り、W1〜W3 が `ymfm`、W4 が `both`。Nuked-OPN2
   （`335747d`）の描画は、H が 25 音符消え（評価の、上流の issue 49 の vgm では 121 回中 24〜29 回）、W1〜W3 が `nuked`、W4 が `both`。
-  W の上りの割合は、下りで 0.07〜0.11、上りで 0.91〜0.93
+  W の上りの割合は、下りで 0.01〜0.07、上りで 0.93〜0.95
 - 描画は YM2612 のもの（Nuked-OPN2 と ymfm の ym2612）で、クロックだけ 8000000 Hz にしている。ymfm は YM2608 と YM2612 の FM を同じ
   コードで扱う。実チップの YM2608 の SSG-EG が YM2612 と同じかは**推測**（同じ OPN 系の EG という一般的な理解）
+- 実機の OPNA（SPFM FM の塔の YM2608、3 回）：H は 3 回とも 100 音符を拾い、消える音符が 32・22・23（どの音符かは回ごとに違う）。
+  W は 3 回とも W1〜W3 が `nuked`、W4 が `both`（上りの割合は、下りで 0.00〜0.08、上りで 0.90〜0.94）。どちらも Nuked-OPN2 の側で、
+  今の ymfm とは違う。塔の書き込みは 1 件 5.2〜5.6ms で、W の A の頭は MARK からの見込みより 150〜670ms 遅れた
 
 ## 耳で聞き比べる
 

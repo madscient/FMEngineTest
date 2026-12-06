@@ -5,10 +5,10 @@
   ],
   "_ssgeg": [
     {
-      "label": "434.9Hz MARK1 plain tone",
+      "label": "190.0Hz MARK1 plain tone",
       "group": "MARK",
       "name": "MARK1",
-      "hz": 434.88
+      "hz": 189.99
     },
     {
       "label": "330.0Hz H001 SSG-EG 0Dh",
@@ -611,70 +611,70 @@
       "hz": 329.97
     },
     {
-      "label": "385.1Hz W1A SSG-EG 08h",
+      "label": "565.0Hz W1A SSG-EG 08h",
       "group": "W",
       "name": "W1A",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 8
     },
     {
-      "label": "385.1Hz W1B SSG-EG 08h -> 0Ch",
+      "label": "565.0Hz W1B SSG-EG 08h -> 0Ch",
       "group": "W",
       "name": "W1B",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 12,
       "before": 8
     },
     {
-      "label": "385.1Hz W2A SSG-EG 0Ch",
+      "label": "565.0Hz W2A SSG-EG 0Ch",
       "group": "W",
       "name": "W2A",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 12
     },
     {
-      "label": "385.1Hz W2B SSG-EG 0Ch -> 08h",
+      "label": "565.0Hz W2B SSG-EG 0Ch -> 08h",
       "group": "W",
       "name": "W2B",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 8,
       "before": 12
     },
     {
-      "label": "385.1Hz W3A SSG-EG 00h",
+      "label": "565.0Hz W3A SSG-EG 00h",
       "group": "W",
       "name": "W3A",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 0
     },
     {
-      "label": "385.1Hz W3B SSG-EG 00h -> 0Ch",
+      "label": "565.0Hz W3B SSG-EG 00h -> 0Ch",
       "group": "W",
       "name": "W3B",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 12,
       "before": 0
     },
     {
-      "label": "385.1Hz W4A SSG-EG 08h",
+      "label": "565.0Hz W4A SSG-EG 08h",
       "group": "W",
       "name": "W4A",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 8
     },
     {
-      "label": "385.1Hz W4B SSG-EG 08h -> 08h",
+      "label": "565.0Hz W4B SSG-EG 08h -> 08h",
       "group": "W",
       "name": "W4B",
-      "hz": 385.07,
+      "hz": 565.0,
       "ssg": 8,
       "before": 8
     },
     {
-      "label": "434.9Hz MARK2 plain tone",
+      "label": "190.0Hz MARK2 plain tone",
       "group": "MARK",
       "name": "MARK2",
-      "hz": 434.88
+      "hz": 189.99
     }
   ],
   "sample_rate": 48000,
@@ -721,7 +721,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "434.9Hz MARK1 plain tone",
+          "_comment": "190.0Hz MARK1 plain tone",
           "init": [
             {
               "reg": "0xB0",
@@ -875,12 +875,12 @@
             },
             {
               "reg": "0xA4",
-              "val": "0x24",
+              "val": "0x17",
               "port": 0
             },
             {
               "reg": "0xA0",
-              "val": "0x02",
+              "val": "0x01",
               "port": 0
             }
           ],
@@ -3260,12 +3260,12 @@
             }
           ],
           "note_ms": 50,
-          "rest_ms": 20
+          "rest_ms": 300
         },
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W1A SSG-EG 08h",
+          "_comment": "565.0Hz W1A SSG-EG 08h",
           "init": [
             {
               "reg": "0xB0",
@@ -3419,12 +3419,12 @@
             },
             {
               "reg": "0xA4",
-              "val": "0x1F",
+              "val": "0x25",
               "port": 0
             },
             {
               "reg": "0xA0",
-              "val": "0x19",
+              "val": "0x35",
               "port": 0
             }
           ],
@@ -3442,7 +3442,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W1B SSG-EG 08h -> 0Ch",
+          "_comment": "565.0Hz W1B SSG-EG 08h -> 0Ch",
           "init": [
             {
               "reg": "0x9C",
@@ -3464,7 +3464,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W2A SSG-EG 0Ch",
+          "_comment": "565.0Hz W2A SSG-EG 0Ch",
           "init": [
             {
               "reg": "0xB0",
@@ -3618,12 +3618,12 @@
             },
             {
               "reg": "0xA4",
-              "val": "0x1F",
+              "val": "0x25",
               "port": 0
             },
             {
               "reg": "0xA0",
-              "val": "0x19",
+              "val": "0x35",
               "port": 0
             }
           ],
@@ -3641,7 +3641,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W2B SSG-EG 0Ch -> 08h",
+          "_comment": "565.0Hz W2B SSG-EG 0Ch -> 08h",
           "init": [
             {
               "reg": "0x9C",
@@ -3663,7 +3663,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W3A SSG-EG 00h",
+          "_comment": "565.0Hz W3A SSG-EG 00h",
           "init": [
             {
               "reg": "0xB0",
@@ -3817,12 +3817,12 @@
             },
             {
               "reg": "0xA4",
-              "val": "0x1F",
+              "val": "0x25",
               "port": 0
             },
             {
               "reg": "0xA0",
-              "val": "0x19",
+              "val": "0x35",
               "port": 0
             }
           ],
@@ -3840,7 +3840,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W3B SSG-EG 00h -> 0Ch",
+          "_comment": "565.0Hz W3B SSG-EG 00h -> 0Ch",
           "init": [
             {
               "reg": "0x9C",
@@ -3862,7 +3862,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W4A SSG-EG 08h",
+          "_comment": "565.0Hz W4A SSG-EG 08h",
           "init": [
             {
               "reg": "0xB0",
@@ -4016,12 +4016,12 @@
             },
             {
               "reg": "0xA4",
-              "val": "0x1F",
+              "val": "0x25",
               "port": 0
             },
             {
               "reg": "0xA0",
-              "val": "0x19",
+              "val": "0x35",
               "port": 0
             }
           ],
@@ -4039,7 +4039,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "385.1Hz W4B SSG-EG 08h -> 08h",
+          "_comment": "565.0Hz W4B SSG-EG 08h -> 08h",
           "init": [
             {
               "reg": "0x9C",
@@ -4061,7 +4061,7 @@
         {
           "ch": 0,
           "port": 0,
-          "_comment": "434.9Hz MARK2 plain tone",
+          "_comment": "190.0Hz MARK2 plain tone",
           "init": [
             {
               "reg": "0xB0",
@@ -4215,12 +4215,12 @@
             },
             {
               "reg": "0xA4",
-              "val": "0x24",
+              "val": "0x17",
               "port": 0
             },
             {
               "reg": "0xA0",
-              "val": "0x02",
+              "val": "0x01",
               "port": 0
             }
           ],

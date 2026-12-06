@@ -4,12 +4,13 @@
 
 どれも CH1 の S4（搬送波）だけを ALG 7 で鳴らす。ほかの 3 つのオペレータは TL 7Fh。区間の群は、パッチの "_ssgeg" に書く。
 
-  MARK  SSG-EG を使わない持続音（435Hz、400ms）。位置合わせの目印。頭と尻に置く
+  MARK  SSG-EG を使わない持続音（190Hz、400ms）。位置合わせの目印。頭と尻に置く
   H     反転して保持するモード（SSG-EG 0Dh）。AR 31・DR 25・SL 15・RR 15・KS 0、ブロック 3 の 330Hz（KSR の足し分 1、減衰の速さ
         51。SSG-EG の 4 倍で増分が 4 と 8 になる）。50ms 鳴らして 20ms 離すのを 100 回。減衰で 0dB まで上った後の保持が、
         鳴り続けるか消えるかを音符ごとに見る（ymfm は保持で減衰量を 200h に揃えるので全部鳴る。Nuked-OPN2 は値を揃えず、
         200h を越えて 204h で止まった音符は消える。上流の issue 49）
-  W     鳴っている途中の SSG-EG の書き換え。DR 18・SL 15・RR 15、ブロック 3 の 385Hz。A で SSG-EG を前の値にしてキーオンし
+  W     鳴っている途中の SSG-EG の書き換え。DR 18・SL 15・RR 15、ブロック 4 の 565Hz（KSR の足し分 2、減衰の速さ 38。
+        のこぎりの 1 周は約 40ms）。A で SSG-EG を前の値にしてキーオンし
         200ms 鳴らし、B で SSG-EG のレジスタだけを後の値に書き換えて 300ms 鳴らしてから離す。のこぎりの包絡の向き（反転なら
         上り、そうでなければ下り）が、書き換えで裏返るか（Nuked-OPN2 は反転を毎標本 bit2 から作り直す）、変わらないか（ymfm は
         反転をキーオンのときだけ決める）を見る（上流の issue 50）。B の区間はキーオンしない
@@ -28,7 +29,12 @@ TL = 0x10
 RATE = CLOCK / 144                       # FM の標本化の速さ（分周 1/6）
 
 H_COUNT, H_NOTE, H_REST = 100, 50, 20
-H_HZ, W_HZ, MARK_HZ = 330, 385, 435      # 50Hz・60Hz の倍音から 1.5% 以上離す
+# 最後の H の後の休み。W の最初の組の頭を探す窓に、H の最後の音符のキーオフの切れ目が入らないようにする
+H_LAST_REST = 300
+# 50Hz・60Hz の倍音から 1.5% 以上離す。互いに 1.6 倍より離し、ssgeg.py が包絡を取る帯域（音程の 1/1.6〜1.6 倍）に
+# ほかの群の音が入らないようにする。入ると、W の頭が H の最後の音符として拾われる。W は高めに置く。帯域が狭いと包絡の
+# 時間の分解能が落ち、のこぎりの跳ねの前後がにじんで向きを数えられる傾きが短くなる
+H_HZ, W_HZ, MARK_HZ = 330, 565, 190
 H_AR, H_DR, H_SLRR = 31, 25, 0xFF
 W_DR, W_SLRR = 18, 0xFF
 # (前の SSG-EG, 後の SSG-EG)。最後は書き換えない対照
@@ -82,15 +88,15 @@ def patch():
         expect.append(dict(label=label, group=group, name=name, hz=round(hz, 2), **extra))
 
     def mark(name):
-        f, hz = freq(MARK_HZ, 4)
+        f, hz = freq(MARK_HZ, 2)
         add('MARK', name, 'plain tone', hz, voice(31, 0, 0x0F, 0x00) + f, KEY_ON, KEY_OFF, 400, 200)
 
     mark('MARK1')
     f, hz = freq(H_HZ, 3)
     for i in range(H_COUNT):
         init = voice(H_AR, H_DR, H_SLRR, 0x0D) + f if i == 0 else []
-        add('H', f"H{i + 1:03d}", 'SSG-EG 0Dh', hz, init, KEY_ON, KEY_OFF, H_NOTE, H_REST)
-    f, hz = freq(W_HZ, 3)
+        add('H', f"H{i + 1:03d}", 'SSG-EG 0Dh', hz, init, KEY_ON, KEY_OFF, H_NOTE, H_LAST_REST if i == H_COUNT - 1 else H_REST)
+    f, hz = freq(W_HZ, 4)
     for i, (a, b) in enumerate(W_CASES):
         n = f"W{i + 1}"
         add('W', n + 'A', f'SSG-EG {a:02X}h', hz, voice(31, W_DR, W_SLRR, a) + f, KEY_ON, [], W_A_MS, 0, ssg=a)
