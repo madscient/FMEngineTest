@@ -152,3 +152,9 @@
   - `opzfreq.json` を ymfm（ymfm-fix `99e68a6`）で描いた WAV を、前の `opzfreq.py`（`953d66b`）と今のもので判定し、出力が空白のほかは同じ
     （26 行。LLE 16、both 5）
   - `opzfine.json` の判別力：README の「OPZ の FINE の項の回り込みの試験」の「確かめたこと」
+- 2026-12-06：`OPZFINE` を SPFM Light の `RE1-YM2151` に載せた YM2414 で 3 回鳴らした（利用者の了承の後）。確認済み（`opzfreq.py`）：
+  回り込む 4 区間（W04〜W07）は 3 回とも LLE の見込みに合い（比 1.0000、S/N 74〜81dB）、回り込まない見込みとは 0.38〜0.55 倍離れた。
+  対照の 3 区間（W01〜W03、4185〜7586Hz）は 3 回とも `both`。チップと録音機のクロックの比は 1.00001〜1.00002。
+  実チップも FINE の項を 20 ビットで回り込ませる。録音は 48kHz・16bit、録音機のライン入力。実行物（`binaries.txt`）：
+  `fitom_hw.dll` FitomHwIF `986582a` sha256 `896c546db4f908ab`、`FMEngineTest.exe` FMEngineTest `19734c3` `26c2aa429123ec09`、
+  `chip_waits.json` `620d861bcaf400a0`、`rebirth_modules.json` `a3e94cf89993dc33`、`tones-mga.ps1` openMSX_Y8960 `70081f2a4` `4be6b328920a1b36`

@@ -14,7 +14,7 @@ FitomHwIF のプラグイン（`fitom_hw.dll`）で鳴らし、エミュレー�
 直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM と、SPFM FM の塔
 （3000000 bps の版）の OPNA・OPM（OPM4M）・OPNB と、SPFM Light の台の
 `RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）と、SPFM Light の台の `RE1-YM2151` の
-YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ` だけ（記録は `plan.md` の「過去の記録」から辿る）。ほかのカートリッジとチップは、対照の描画と、
+YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` だけ（記録は `plan.md` の「過去の記録」と「経緯」から辿る）。ほかのカートリッジとチップは、対照の描画と、
 録音機の模型（`recsim.py`）で作った WAV での判定までしか確かめていない（**未検証**）。
 
 ## 何と何を比べるか
@@ -134,7 +134,7 @@ SPFM Light の台（`--interface SPFM_LIGHT`）は、スロットに挿したモ
 name）。録音は台の音声出力から取る（利用者の情報。端子を間違えると、録音の頭から 50・60Hz 系の大きな雑音だけが入る）。
 台の出力には音量のつまみがあり、飽和しない位置に合わせてから録る。実機で通したのは `RE1-YM2608`（OPNA）と `RE1-YM3812_3526`（YM3812）と
 `RE1-Y8950`（Y8950 の FM 部）と、
-`RE1-YM2151` の YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ` だけ。
+`RE1-YM2151` の YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` だけ。
 `RE1-Y8950` の ADPCM は鳴らなかった（`plan.md` の未決事項）。ほかのモジュールは未検証。音が出ないときは、モジュールに
 オシレータが載っているかも見る（OPNA のモジュールに載っていなかったことがある）。
 台は開くたびにリセットのコマンドを送る（`SPFMLight::initSequence`）ので、チップは毎回リセットの後の状態から鳴る。
@@ -522,6 +522,8 @@ py opzfreq.py patches\opzfine.json <録音.wav> [<録音2.wav> ...]
   組むと、MUL = 0 の FINE の扱いが違うので、W06・W07 が `neither` になる
 - 見込みは、ymfm-fix の `doc/fork/tests/opz/pg_cmp.cpp` が YM2414-LLE の `pg_add` と ymfm の位相の増分から出した周波数と、
   全区間で 0.01Hz まで同じ
+- 実機の OPZ（3 回）：回り込む 4 区間すべてで LLE の見込みに合い（比 1.0000）、対照の 3 区間は `both`。判定は 3 回とも同じ。
+  実チップも FINE の項を 20 ビットで回り込ませる
 
 ## 耳で聞き比べる
 
