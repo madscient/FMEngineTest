@@ -3,11 +3,12 @@
 # PowerShell 5.1 reads a file without a BOM in the ANSI code page.
 #
 #   powershell -ExecutionPolicy Bypass -File adpcmrb.ps1 (-Image <y8950adpcm.bin> | -Ramp) [-Port COM3] [-Slot 1]
-#              [-Mode slow|script|overlap|poll] [-N 256] [-Reads 3] [-ReadReg08 2]
+#              [-Mode slow|script|overlap|poll] [-N 256] [-Reads 3] [-ReadReg08 2 [-ReadStart 0x10]]
 #
 # -Ramp writes 00 01 02 ... (the low byte of the address) instead of an image.
 # -ReadReg08 reads back once more with that value in $08 (the writes and the other reads use 00, the
-# 256Kbit DRAM setting) and prints both reads side by side, 16 bytes a row, for the first 128 bytes.
+# 256Kbit DRAM setting), from start address -ReadStart (register units, default 0) with stop EFF7
+# (the A8 bits clear), and prints both reads side by side, 16 bytes a row.
 # With 02 (64Kbit DRAM, A8 not output) it shows how the Y8950 counts addresses past A7 of RAS.
 #
 # slow     one IOWR per byte (about 1 ms apart)
@@ -20,6 +21,7 @@ param(
     [string]$Image,
     [switch]$Ramp,
     [int]$ReadReg08 = -1,
+    [int]$ReadStart = 0,
     [string]$Port = 'COM3',
     [int]$Slot = 1,
     [ValidateSet('slow', 'script', 'overlap', 'poll')] [string]$Mode = 'slow',
@@ -65,16 +67,16 @@ function Reg([int]$r, [int]$v) {
     Cmd ('IOWR,C1,{0:X2}' -f $v) -Quiet
 }
 # the same order as the plugin's loader (include/AdpcmLoader.hpp, loadAdpcmDelta)
-function SetupMem([int]$mode, [int]$stop, [int]$reg08 = 0) {
+function SetupMem([int]$mode, [int]$stop, [int]$reg08 = 0, [int]$start = 0) {
     Reg 0x04 0x00; Reg 0x04 0x80
     Reg 0x07 0x01; Reg 0x07 $mode
     Reg 0x08 $reg08
-    Reg 0x09 0x00; Reg 0x0A 0x00
+    Reg 0x09 ($start -band 0xFF); Reg 0x0A ($start -shr 8)
     Reg 0x0B ($stop -band 0xFF); Reg 0x0C ($stop -shr 8)
 }
 function EndMem { Reg 0x07 0x01; Reg 0x07 0x00 }
-function ReadBack([int]$count, [int]$stop, [int]$reg08 = 0) {
-    SetupMem 0x20 $stop $reg08
+function ReadBack([int]$count, [int]$stop, [int]$reg08 = 0, [int]$start = 0) {
+    SetupMem 0x20 $stop $reg08 $start
     Cmd 'IOWR,C0,0F' -Quiet
     $vals = New-Object System.Collections.Generic.List[int]
     for ($i = 0; $i -lt $count + 2; $i++) {
@@ -167,11 +169,11 @@ try {
     }
     if ($ReadReg08 -ge 0) {
         # ReadBack returns its list as one object; open it only after the assignment
-        $altList = ReadBack $N $stop $ReadReg08
+        $altList = ReadBack $N 0xEFF7 $ReadReg08 $ReadStart
         $alt = @($altList)
         $altVals = $alt[2..($N + 1)]
-        ('== read back with reg 08 = {0:X2} (dummy reads {1:X2} {2:X2}) next to read back #1 (reg 08 = 00)' -f $ReadReg08, $alt[0], $alt[1])
-        for ($k = 0; $k -lt [Math]::Min(128, $N); $k += 16) {
+        ('== read back with reg 08 = {0:X2} from start {3:X4} (dummy reads {1:X2} {2:X2}) next to read back #1 (reg 08 = 00, start 0000)' -f $ReadReg08, $alt[0], $alt[1], $ReadStart)
+        for ($k = 0; $k -lt $N; $k += 16) {
             ('  {0:X4} 00: ' -f $k) + (($firstVals[$k..($k + 15)] | ForEach-Object { if ($_ -lt 0) { '--' } else { '{0:X2}' -f $_ } }) -join ' ')
             ('       {0:X2}: ' -f $ReadReg08) + (($altVals[$k..($k + 15)] | ForEach-Object { if ($_ -lt 0) { '--' } else { '{0:X2}' -f $_ } }) -join ' ')
         }
