@@ -15,8 +15,8 @@ patches/opmkey.json（チップ OPM。本物の YM2151 を載せた RE1-YM2151 �
 決まっているので、録音の L/R の結線、判定の道具が実機の録音を正しく分けるか、打ち直しでリリースを引き継ぐ側の実例を、
 OPZ と同じ台とアナログの経路で確かめる対照にする。OPM 版は、OPZ にしか無いレジスタ（00h〜07h・0Ah・15h・16h・17h など）を
 書かず、01h（OPM のテストレジスタ）に 00h を書く。
-FMEngineTest の opz.json は OPN のレジスタの形（A0h・A4h の F-Number、28h のキーオン）で書かれていて OPZ には使えないので、
-この道具で作る（mksccmirror.py と同じ扱い）。
+src/patches/opz.json は音階を鳴らすだけで、資料の食い違いを見分ける区間を持たないので、試験のパッチはこの道具で作る
+（mksccmirror.py と同じ扱い）。
 
 資料（上流の ymfm、sr4 の解析、oykenkyu の記事、Undocumented Sound Chips）が食い違う所を、区間ごとに書き方を変えて鳴らす。
 区間の種類と群は、パッチの "_opzkey" に書く。見込みは、opzkey.py が区間の書き込みそのものを仮説ごとの模型に通して出す

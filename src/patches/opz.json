@@ -1,4 +1,10 @@
 {
+  "_comment": [
+    "opm.json と同じ音色と音階を OPZ のレジスタで鳴らす。TL は、all.json でほかのチップの余韻に重なっても音が割れないように 0x08 (-6dB) にする。",
+    "キーオンは 0x08 と 0x20 の bit6 の両方に書く。0x08 だけで鳴る実装 (YM2414 の実チップなど) と、0x20 の bit6 で鳴る実装 (aaronsgiles/ymfm) がある。",
+    "0x08 の後に 0xE0 以降を書き直すのは、0x08 の書き込みで SL/RR をプリセットに戻す実装 (aaronsgiles/ymfm) があるため。",
+    "左右の両方に出すには、0x0A の bit2 と 0x15 の bit0 を 1 にしてから 0x30 の bit0 に 1 を書く。"
+  ],
   "sample_rate": 48000,
   "global": {
     "note_ms": 800,
@@ -6,1020 +12,1776 @@
   },
   "chips": {
     "OPZ": {
-      "_comment": "OPZ (YM2414) 8ch FM (TX81Z)",
+      "_comment": "OPZ (YM2414) 8ch FM, ALG=7 all-carrier, C4-C5",
       "clock": 3579545,
       "init": [
         {
+          "reg": "0x09",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x0A",
+          "val": "0x04"
+        },
+        {
           "reg": "0x0F",
           "val": "0x00"
+        },
+        {
+          "reg": "0x14",
+          "val": "0x70"
+        },
+        {
+          "reg": "0x15",
+          "val": "0x01"
+        },
+        {
+          "reg": "0x16",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x17",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x17",
+          "val": "0x80"
+        },
+        {
+          "reg": "0x18",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x19",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x19",
+          "val": "0x80"
+        },
+        {
+          "reg": "0x1B",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x1C",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x1E",
+          "val": "0x00"
+        },
+        {
+          "reg": "0x00",
+          "val": "0x10"
+        },
+        {
+          "reg": "0x01",
+          "val": "0x10"
+        },
+        {
+          "reg": "0x02",
+          "val": "0x10"
+        },
+        {
+          "reg": "0x03",
+          "val": "0x10"
+        },
+        {
+          "reg": "0x04",
+          "val": "0x10"
+        },
+        {
+          "reg": "0x05",
+          "val": "0x10"
+        },
+        {
+          "reg": "0x06",
+          "val": "0x10"
+        },
+        {
+          "reg": "0x07",
+          "val": "0x10"
         }
       ],
       "channels": [
         {
           "ch": 0,
-          "_comment": "CH1 261Hz port=0 block=3 fnum=0x4C7",
-          "port": 0,
+          "_comment": "CH1 C4 KC=0x3e (261.6Hz)",
           "init": [
             {
-              "reg": "0xb0",
-              "val": "0x34",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x20",
+              "val": "0x87"
+            },
+            {
+              "reg": "0x28",
+              "val": "0x3E"
             },
             {
               "reg": "0x30",
-              "val": "0x71",
-              "port": 0
+              "val": "0x01"
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x38",
+              "val": "0x84"
             },
             {
               "reg": "0x40",
-              "val": "0x23",
-              "port": 0
+              "val": "0x01"
             },
             {
-              "reg": "0x50",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0x40",
+              "val": "0x80"
             },
             {
               "reg": "0x60",
-              "val": "0x05",
-              "port": 0
-            },
-            {
-              "reg": "0x70",
-              "val": "0x02",
-              "port": 0
+              "val": "0x08"
             },
             {
               "reg": "0x80",
-              "val": "0x11",
-              "port": 0
+              "val": "0x1F"
             },
             {
-              "reg": "0x34",
-              "val": "0x0D",
-              "port": 0
+              "reg": "0xA0",
+              "val": "0x00"
             },
             {
-              "reg": "0x44",
-              "val": "0x2D",
-              "port": 0
+              "reg": "0xC0",
+              "val": "0x00"
             },
             {
-              "reg": "0x54",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xC0",
+              "val": "0x20"
             },
             {
-              "reg": "0x64",
-              "val": "0x05",
-              "port": 0
+              "reg": "0xE0",
+              "val": "0x0F"
             },
             {
-              "reg": "0x74",
-              "val": "0x02",
-              "port": 0
+              "reg": "0x48",
+              "val": "0x01"
             },
             {
-              "reg": "0x84",
-              "val": "0x11",
-              "port": 0
+              "reg": "0x48",
+              "val": "0x80"
             },
             {
-              "reg": "0x3c",
-              "val": "0x01",
-              "port": 0
+              "reg": "0x68",
+              "val": "0x08"
             },
             {
-              "reg": "0x4c",
-              "val": "0x00",
-              "port": 0
+              "reg": "0x88",
+              "val": "0x1F"
             },
             {
-              "reg": "0x5c",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xA8",
+              "val": "0x00"
             },
             {
-              "reg": "0x6c",
-              "val": "0x07",
-              "port": 0
+              "reg": "0xC8",
+              "val": "0x00"
             },
             {
-              "reg": "0x7c",
-              "val": "0x02",
-              "port": 0
+              "reg": "0xC8",
+              "val": "0x20"
             },
             {
-              "reg": "0x8c",
-              "val": "0x11",
-              "port": 0
+              "reg": "0xE8",
+              "val": "0x0F"
             },
             {
-              "reg": "0xa4",
-              "val": "0x1c",
-              "port": 0
+              "reg": "0x50",
+              "val": "0x01"
             },
             {
-              "reg": "0xa0",
-              "val": "0xc7",
-              "port": 0
+              "reg": "0x50",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x70",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x90",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD0",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD0",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF0",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x58",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x58",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x78",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x98",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB8",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD8",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD8",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF8",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf0",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x78"
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xE8",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF0",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF8",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x20",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x0",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xE8",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF0",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF8",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x20",
+              "val": "0x87"
             }
           ]
         },
         {
           "ch": 1,
-          "_comment": "CH2 294Hz port=0 block=3 fnum=0x562",
-          "port": 0,
+          "_comment": "CH2 D4 KC=0x41 (293.7Hz)",
           "init": [
             {
-              "reg": "0xb1",
-              "val": "0x34",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x21",
+              "val": "0x87"
+            },
+            {
+              "reg": "0x29",
+              "val": "0x41"
             },
             {
               "reg": "0x31",
-              "val": "0x71",
-              "port": 0
+              "val": "0x01"
+            },
+            {
+              "reg": "0x39",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x39",
+              "val": "0x84"
             },
             {
               "reg": "0x41",
-              "val": "0x23",
-              "port": 0
+              "val": "0x01"
             },
             {
-              "reg": "0x51",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0x41",
+              "val": "0x80"
             },
             {
               "reg": "0x61",
-              "val": "0x05",
-              "port": 0
-            },
-            {
-              "reg": "0x71",
-              "val": "0x02",
-              "port": 0
+              "val": "0x08"
             },
             {
               "reg": "0x81",
-              "val": "0x11",
-              "port": 0
+              "val": "0x1F"
             },
             {
-              "reg": "0x35",
-              "val": "0x0D",
-              "port": 0
+              "reg": "0xA1",
+              "val": "0x00"
             },
             {
-              "reg": "0x45",
-              "val": "0x2D",
-              "port": 0
+              "reg": "0xC1",
+              "val": "0x00"
             },
             {
-              "reg": "0x55",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xC1",
+              "val": "0x20"
             },
             {
-              "reg": "0x65",
-              "val": "0x05",
-              "port": 0
+              "reg": "0xE1",
+              "val": "0x0F"
             },
             {
-              "reg": "0x75",
-              "val": "0x02",
-              "port": 0
+              "reg": "0x49",
+              "val": "0x01"
             },
             {
-              "reg": "0x85",
-              "val": "0x11",
-              "port": 0
+              "reg": "0x49",
+              "val": "0x80"
             },
             {
-              "reg": "0x3d",
-              "val": "0x01",
-              "port": 0
+              "reg": "0x69",
+              "val": "0x08"
             },
             {
-              "reg": "0x4d",
-              "val": "0x00",
-              "port": 0
+              "reg": "0x89",
+              "val": "0x1F"
             },
             {
-              "reg": "0x5d",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xA9",
+              "val": "0x00"
             },
             {
-              "reg": "0x6d",
-              "val": "0x07",
-              "port": 0
+              "reg": "0xC9",
+              "val": "0x00"
             },
             {
-              "reg": "0x7d",
-              "val": "0x02",
-              "port": 0
+              "reg": "0xC9",
+              "val": "0x20"
             },
             {
-              "reg": "0x8d",
-              "val": "0x11",
-              "port": 0
+              "reg": "0xE9",
+              "val": "0x0F"
             },
             {
-              "reg": "0xa5",
-              "val": "0x1d",
-              "port": 0
+              "reg": "0x51",
+              "val": "0x01"
             },
             {
-              "reg": "0xa1",
-              "val": "0x62",
-              "port": 0
+              "reg": "0x51",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x71",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x91",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB1",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD1",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD1",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF1",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x59",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x59",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x79",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x99",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB9",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD9",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD9",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF9",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf1",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x79"
+            },
+            {
+              "reg": "0xE1",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xE9",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF1",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF9",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x21",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x1",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x01"
+            },
+            {
+              "reg": "0xE1",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xE9",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF1",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF9",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x21",
+              "val": "0x87"
             }
           ]
         },
         {
           "ch": 2,
-          "_comment": "CH3 330Hz port=0 block=3 fnum=0x60B",
-          "port": 0,
+          "_comment": "CH3 E4 KC=0x44 (329.6Hz)",
           "init": [
             {
-              "reg": "0xb2",
-              "val": "0x34",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x02"
+            },
+            {
+              "reg": "0x22",
+              "val": "0x87"
+            },
+            {
+              "reg": "0x2A",
+              "val": "0x44"
             },
             {
               "reg": "0x32",
-              "val": "0x71",
-              "port": 0
+              "val": "0x01"
+            },
+            {
+              "reg": "0x3A",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x3A",
+              "val": "0x84"
             },
             {
               "reg": "0x42",
-              "val": "0x23",
-              "port": 0
+              "val": "0x01"
             },
             {
-              "reg": "0x52",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0x42",
+              "val": "0x80"
             },
             {
               "reg": "0x62",
-              "val": "0x05",
-              "port": 0
-            },
-            {
-              "reg": "0x72",
-              "val": "0x02",
-              "port": 0
+              "val": "0x08"
             },
             {
               "reg": "0x82",
-              "val": "0x11",
-              "port": 0
+              "val": "0x1F"
             },
             {
-              "reg": "0x36",
-              "val": "0x0D",
-              "port": 0
+              "reg": "0xA2",
+              "val": "0x00"
             },
             {
-              "reg": "0x46",
-              "val": "0x2D",
-              "port": 0
+              "reg": "0xC2",
+              "val": "0x00"
             },
             {
-              "reg": "0x56",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xC2",
+              "val": "0x20"
             },
             {
-              "reg": "0x66",
-              "val": "0x05",
-              "port": 0
+              "reg": "0xE2",
+              "val": "0x0F"
             },
             {
-              "reg": "0x76",
-              "val": "0x02",
-              "port": 0
+              "reg": "0x4A",
+              "val": "0x01"
             },
             {
-              "reg": "0x86",
-              "val": "0x11",
-              "port": 0
+              "reg": "0x4A",
+              "val": "0x80"
             },
             {
-              "reg": "0x3e",
-              "val": "0x01",
-              "port": 0
+              "reg": "0x6A",
+              "val": "0x08"
             },
             {
-              "reg": "0x4e",
-              "val": "0x00",
-              "port": 0
+              "reg": "0x8A",
+              "val": "0x1F"
             },
             {
-              "reg": "0x5e",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xAA",
+              "val": "0x00"
             },
             {
-              "reg": "0x6e",
-              "val": "0x07",
-              "port": 0
+              "reg": "0xCA",
+              "val": "0x00"
             },
             {
-              "reg": "0x7e",
-              "val": "0x02",
-              "port": 0
+              "reg": "0xCA",
+              "val": "0x20"
             },
             {
-              "reg": "0x8e",
-              "val": "0x11",
-              "port": 0
+              "reg": "0xEA",
+              "val": "0x0F"
             },
             {
-              "reg": "0xa6",
-              "val": "0x1e",
-              "port": 0
+              "reg": "0x52",
+              "val": "0x01"
             },
             {
-              "reg": "0xa2",
-              "val": "0xb",
-              "port": 0
+              "reg": "0x52",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x72",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x92",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB2",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD2",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD2",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF2",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x5A",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x5A",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x7A",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x9A",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xBA",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDA",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDA",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xFA",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf2",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x7A"
+            },
+            {
+              "reg": "0xE2",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEA",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF2",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFA",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x22",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x2",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x02"
+            },
+            {
+              "reg": "0xE2",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEA",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF2",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFA",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x22",
+              "val": "0x87"
             }
           ]
         },
         {
           "ch": 3,
-          "_comment": "CH4 349Hz port=0 block=3 fnum=0x664",
-          "port": 0,
+          "_comment": "CH4 F4 KC=0x45 (349.2Hz)",
           "init": [
             {
-              "reg": "0xb3",
-              "val": "0x34",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x03"
+            },
+            {
+              "reg": "0x23",
+              "val": "0x87"
+            },
+            {
+              "reg": "0x2B",
+              "val": "0x45"
             },
             {
               "reg": "0x33",
-              "val": "0x71",
-              "port": 0
+              "val": "0x01"
+            },
+            {
+              "reg": "0x3B",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x3B",
+              "val": "0x84"
             },
             {
               "reg": "0x43",
-              "val": "0x23",
-              "port": 0
+              "val": "0x01"
             },
             {
-              "reg": "0x53",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0x43",
+              "val": "0x80"
             },
             {
               "reg": "0x63",
-              "val": "0x05",
-              "port": 0
-            },
-            {
-              "reg": "0x73",
-              "val": "0x02",
-              "port": 0
+              "val": "0x08"
             },
             {
               "reg": "0x83",
-              "val": "0x11",
-              "port": 0
+              "val": "0x1F"
             },
             {
-              "reg": "0x37",
-              "val": "0x0D",
-              "port": 0
+              "reg": "0xA3",
+              "val": "0x00"
             },
             {
-              "reg": "0x47",
-              "val": "0x2D",
-              "port": 0
+              "reg": "0xC3",
+              "val": "0x00"
             },
             {
-              "reg": "0x57",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xC3",
+              "val": "0x20"
             },
             {
-              "reg": "0x67",
-              "val": "0x05",
-              "port": 0
+              "reg": "0xE3",
+              "val": "0x0F"
             },
             {
-              "reg": "0x77",
-              "val": "0x02",
-              "port": 0
+              "reg": "0x4B",
+              "val": "0x01"
             },
             {
-              "reg": "0x87",
-              "val": "0x11",
-              "port": 0
+              "reg": "0x4B",
+              "val": "0x80"
             },
             {
-              "reg": "0x3f",
-              "val": "0x01",
-              "port": 0
+              "reg": "0x6B",
+              "val": "0x08"
             },
             {
-              "reg": "0x4f",
-              "val": "0x00",
-              "port": 0
+              "reg": "0x8B",
+              "val": "0x1F"
             },
             {
-              "reg": "0x5f",
-              "val": "0x9F",
-              "port": 0
+              "reg": "0xAB",
+              "val": "0x00"
             },
             {
-              "reg": "0x6f",
-              "val": "0x07",
-              "port": 0
+              "reg": "0xCB",
+              "val": "0x00"
             },
             {
-              "reg": "0x7f",
-              "val": "0x02",
-              "port": 0
+              "reg": "0xCB",
+              "val": "0x20"
             },
             {
-              "reg": "0x8f",
-              "val": "0x11",
-              "port": 0
+              "reg": "0xEB",
+              "val": "0x0F"
             },
             {
-              "reg": "0xa7",
-              "val": "0x1e",
-              "port": 0
+              "reg": "0x53",
+              "val": "0x01"
             },
             {
-              "reg": "0xa3",
-              "val": "0x64",
-              "port": 0
+              "reg": "0x53",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x73",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x93",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB3",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD3",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD3",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF3",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x5B",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x5B",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x7B",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x9B",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xBB",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDB",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDB",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xFB",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf3",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x7B"
+            },
+            {
+              "reg": "0xE3",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEB",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF3",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFB",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x23",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x3",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x03"
+            },
+            {
+              "reg": "0xE3",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEB",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF3",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFB",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x23",
+              "val": "0x87"
             }
           ]
         },
         {
           "ch": 4,
-          "_comment": "CH5 392Hz port=1 block=3 fnum=0x72D",
-          "port": 1,
+          "_comment": "CH5 G4 KC=0x48 (392.0Hz)",
           "init": [
             {
-              "reg": "0xb0",
-              "val": "0x34",
-              "port": 1
+              "reg": "0x08",
+              "val": "0x04"
             },
             {
-              "reg": "0x30",
-              "val": "0x71",
-              "port": 1
+              "reg": "0x24",
+              "val": "0x87"
             },
             {
-              "reg": "0x40",
-              "val": "0x23",
-              "port": 1
-            },
-            {
-              "reg": "0x50",
-              "val": "0x9F",
-              "port": 1
-            },
-            {
-              "reg": "0x60",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x70",
-              "val": "0x02",
-              "port": 1
-            },
-            {
-              "reg": "0x80",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x2C",
+              "val": "0x48"
             },
             {
               "reg": "0x34",
-              "val": "0x0D",
-              "port": 1
+              "val": "0x01"
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x3C",
+              "val": "0x84"
             },
             {
               "reg": "0x44",
-              "val": "0x2D",
-              "port": 1
+              "val": "0x01"
             },
             {
-              "reg": "0x54",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0x44",
+              "val": "0x80"
             },
             {
               "reg": "0x64",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x74",
-              "val": "0x02",
-              "port": 1
+              "val": "0x08"
             },
             {
               "reg": "0x84",
-              "val": "0x11",
-              "port": 1
+              "val": "0x1F"
             },
             {
-              "reg": "0x3c",
-              "val": "0x01",
-              "port": 1
+              "reg": "0xA4",
+              "val": "0x00"
             },
             {
-              "reg": "0x4c",
-              "val": "0x00",
-              "port": 1
+              "reg": "0xC4",
+              "val": "0x00"
             },
             {
-              "reg": "0x5c",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0xC4",
+              "val": "0x20"
             },
             {
-              "reg": "0x6c",
-              "val": "0x07",
-              "port": 1
+              "reg": "0xE4",
+              "val": "0x0F"
             },
             {
-              "reg": "0x7c",
-              "val": "0x02",
-              "port": 1
+              "reg": "0x4C",
+              "val": "0x01"
             },
             {
-              "reg": "0x8c",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x4C",
+              "val": "0x80"
             },
             {
-              "reg": "0xa4",
-              "val": "0x1f",
-              "port": 1
+              "reg": "0x6C",
+              "val": "0x08"
             },
             {
-              "reg": "0xa0",
-              "val": "0x2d",
-              "port": 1
+              "reg": "0x8C",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xAC",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCC",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCC",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xEC",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x54",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x54",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x74",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x94",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB4",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD4",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD4",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF4",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x5C",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x7C",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x9C",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xBC",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDC",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDC",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xFC",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf4",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x7C"
+            },
+            {
+              "reg": "0xE4",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEC",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF4",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFC",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x24",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x4",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x04"
+            },
+            {
+              "reg": "0xE4",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEC",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF4",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFC",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x24",
+              "val": "0x87"
             }
           ]
         },
         {
           "ch": 5,
-          "_comment": "CH6 440Hz port=1 block=4 fnum=0x407",
-          "port": 1,
+          "_comment": "CH6 A4 KC=0x4a (440.0Hz)",
           "init": [
             {
-              "reg": "0xb1",
-              "val": "0x34",
-              "port": 1
+              "reg": "0x08",
+              "val": "0x05"
             },
             {
-              "reg": "0x31",
-              "val": "0x71",
-              "port": 1
+              "reg": "0x25",
+              "val": "0x87"
             },
             {
-              "reg": "0x41",
-              "val": "0x23",
-              "port": 1
-            },
-            {
-              "reg": "0x51",
-              "val": "0x9F",
-              "port": 1
-            },
-            {
-              "reg": "0x61",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x71",
-              "val": "0x02",
-              "port": 1
-            },
-            {
-              "reg": "0x81",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x2D",
+              "val": "0x4A"
             },
             {
               "reg": "0x35",
-              "val": "0x0D",
-              "port": 1
+              "val": "0x01"
+            },
+            {
+              "reg": "0x3D",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x3D",
+              "val": "0x84"
             },
             {
               "reg": "0x45",
-              "val": "0x2D",
-              "port": 1
+              "val": "0x01"
             },
             {
-              "reg": "0x55",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0x45",
+              "val": "0x80"
             },
             {
               "reg": "0x65",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x75",
-              "val": "0x02",
-              "port": 1
+              "val": "0x08"
             },
             {
               "reg": "0x85",
-              "val": "0x11",
-              "port": 1
+              "val": "0x1F"
             },
             {
-              "reg": "0x3d",
-              "val": "0x01",
-              "port": 1
+              "reg": "0xA5",
+              "val": "0x00"
             },
             {
-              "reg": "0x4d",
-              "val": "0x00",
-              "port": 1
+              "reg": "0xC5",
+              "val": "0x00"
             },
             {
-              "reg": "0x5d",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0xC5",
+              "val": "0x20"
             },
             {
-              "reg": "0x6d",
-              "val": "0x07",
-              "port": 1
+              "reg": "0xE5",
+              "val": "0x0F"
             },
             {
-              "reg": "0x7d",
-              "val": "0x02",
-              "port": 1
+              "reg": "0x4D",
+              "val": "0x01"
             },
             {
-              "reg": "0x8d",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x4D",
+              "val": "0x80"
             },
             {
-              "reg": "0xa5",
-              "val": "0x24",
-              "port": 1
+              "reg": "0x6D",
+              "val": "0x08"
             },
             {
-              "reg": "0xa1",
-              "val": "0x7",
-              "port": 1
+              "reg": "0x8D",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xAD",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCD",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCD",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xED",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x55",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x55",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x75",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x95",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB5",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD5",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD5",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF5",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x5D",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x5D",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x7D",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x9D",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xBD",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDD",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDD",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xFD",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf5",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x7D"
+            },
+            {
+              "reg": "0xE5",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xED",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF5",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFD",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x25",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x5",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x05"
+            },
+            {
+              "reg": "0xE5",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xED",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF5",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFD",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x25",
+              "val": "0x87"
             }
           ]
         },
         {
           "ch": 6,
-          "_comment": "CH7 494Hz port=1 block=4 fnum=0x486",
-          "port": 1,
+          "_comment": "CH7 B4 KC=0x4d (493.9Hz)",
           "init": [
             {
-              "reg": "0xb2",
-              "val": "0x34",
-              "port": 1
+              "reg": "0x08",
+              "val": "0x06"
             },
             {
-              "reg": "0x32",
-              "val": "0x71",
-              "port": 1
+              "reg": "0x26",
+              "val": "0x87"
             },
             {
-              "reg": "0x42",
-              "val": "0x23",
-              "port": 1
-            },
-            {
-              "reg": "0x52",
-              "val": "0x9F",
-              "port": 1
-            },
-            {
-              "reg": "0x62",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x72",
-              "val": "0x02",
-              "port": 1
-            },
-            {
-              "reg": "0x82",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x2E",
+              "val": "0x4D"
             },
             {
               "reg": "0x36",
-              "val": "0x0D",
-              "port": 1
+              "val": "0x01"
+            },
+            {
+              "reg": "0x3E",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x3E",
+              "val": "0x84"
             },
             {
               "reg": "0x46",
-              "val": "0x2D",
-              "port": 1
+              "val": "0x01"
             },
             {
-              "reg": "0x56",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0x46",
+              "val": "0x80"
             },
             {
               "reg": "0x66",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x76",
-              "val": "0x02",
-              "port": 1
+              "val": "0x08"
             },
             {
               "reg": "0x86",
-              "val": "0x11",
-              "port": 1
+              "val": "0x1F"
             },
             {
-              "reg": "0x3e",
-              "val": "0x01",
-              "port": 1
+              "reg": "0xA6",
+              "val": "0x00"
             },
             {
-              "reg": "0x4e",
-              "val": "0x00",
-              "port": 1
+              "reg": "0xC6",
+              "val": "0x00"
             },
             {
-              "reg": "0x5e",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0xC6",
+              "val": "0x20"
             },
             {
-              "reg": "0x6e",
-              "val": "0x07",
-              "port": 1
+              "reg": "0xE6",
+              "val": "0x0F"
             },
             {
-              "reg": "0x7e",
-              "val": "0x02",
-              "port": 1
+              "reg": "0x4E",
+              "val": "0x01"
             },
             {
-              "reg": "0x8e",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x4E",
+              "val": "0x80"
             },
             {
-              "reg": "0xa6",
-              "val": "0x24",
-              "port": 1
+              "reg": "0x6E",
+              "val": "0x08"
             },
             {
-              "reg": "0xa2",
-              "val": "0x86",
-              "port": 1
+              "reg": "0x8E",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xAE",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCE",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCE",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xEE",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x56",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x56",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x76",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x96",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB6",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD6",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD6",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF6",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x5E",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x5E",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x7E",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x9E",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xBE",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDE",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDE",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xFE",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf6",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x7E"
+            },
+            {
+              "reg": "0xE6",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEE",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF6",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFE",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x26",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x6",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x06"
+            },
+            {
+              "reg": "0xE6",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEE",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF6",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFE",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x26",
+              "val": "0x87"
             }
           ]
         },
         {
           "ch": 7,
-          "_comment": "CH8 523Hz port=1 block=4 fnum=0x4CA",
-          "port": 1,
+          "_comment": "CH8 C5 KC=0x4e (523.3Hz)",
           "init": [
             {
-              "reg": "0xb3",
-              "val": "0x34",
-              "port": 1
+              "reg": "0x08",
+              "val": "0x07"
             },
             {
-              "reg": "0x33",
-              "val": "0x71",
-              "port": 1
+              "reg": "0x27",
+              "val": "0x87"
             },
             {
-              "reg": "0x43",
-              "val": "0x23",
-              "port": 1
-            },
-            {
-              "reg": "0x53",
-              "val": "0x9F",
-              "port": 1
-            },
-            {
-              "reg": "0x63",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x73",
-              "val": "0x02",
-              "port": 1
-            },
-            {
-              "reg": "0x83",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x2F",
+              "val": "0x4E"
             },
             {
               "reg": "0x37",
-              "val": "0x0D",
-              "port": 1
+              "val": "0x01"
+            },
+            {
+              "reg": "0x3F",
+              "val": "0x00"
+            },
+            {
+              "reg": "0x3F",
+              "val": "0x84"
             },
             {
               "reg": "0x47",
-              "val": "0x2D",
-              "port": 1
+              "val": "0x01"
             },
             {
-              "reg": "0x57",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0x47",
+              "val": "0x80"
             },
             {
               "reg": "0x67",
-              "val": "0x05",
-              "port": 1
-            },
-            {
-              "reg": "0x77",
-              "val": "0x02",
-              "port": 1
+              "val": "0x08"
             },
             {
               "reg": "0x87",
-              "val": "0x11",
-              "port": 1
+              "val": "0x1F"
             },
             {
-              "reg": "0x3f",
-              "val": "0x01",
-              "port": 1
+              "reg": "0xA7",
+              "val": "0x00"
             },
             {
-              "reg": "0x4f",
-              "val": "0x00",
-              "port": 1
+              "reg": "0xC7",
+              "val": "0x00"
             },
             {
-              "reg": "0x5f",
-              "val": "0x9F",
-              "port": 1
+              "reg": "0xC7",
+              "val": "0x20"
             },
             {
-              "reg": "0x6f",
-              "val": "0x07",
-              "port": 1
+              "reg": "0xE7",
+              "val": "0x0F"
             },
             {
-              "reg": "0x7f",
-              "val": "0x02",
-              "port": 1
+              "reg": "0x4F",
+              "val": "0x01"
             },
             {
-              "reg": "0x8f",
-              "val": "0x11",
-              "port": 1
+              "reg": "0x4F",
+              "val": "0x80"
             },
             {
-              "reg": "0xa7",
-              "val": "0x24",
-              "port": 1
+              "reg": "0x6F",
+              "val": "0x08"
             },
             {
-              "reg": "0xa3",
-              "val": "0xca",
-              "port": 1
+              "reg": "0x8F",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xAF",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCF",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xCF",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xEF",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x57",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x57",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x77",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x97",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xB7",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD7",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xD7",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xF7",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x5F",
+              "val": "0x01"
+            },
+            {
+              "reg": "0x5F",
+              "val": "0x80"
+            },
+            {
+              "reg": "0x7F",
+              "val": "0x08"
+            },
+            {
+              "reg": "0x9F",
+              "val": "0x1F"
+            },
+            {
+              "reg": "0xBF",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDF",
+              "val": "0x00"
+            },
+            {
+              "reg": "0xDF",
+              "val": "0x20"
+            },
+            {
+              "reg": "0xFF",
+              "val": "0x0F"
             }
           ],
           "key_on": [
             {
-              "reg": "0x28",
-              "val": "0xf7",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x7F"
+            },
+            {
+              "reg": "0xE7",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEF",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF7",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFF",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x27",
+              "val": "0xC7"
             }
           ],
           "key_off": [
             {
-              "reg": "0x28",
-              "val": "0x7",
-              "port": 0
+              "reg": "0x08",
+              "val": "0x07"
+            },
+            {
+              "reg": "0xE7",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xEF",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xF7",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0xFF",
+              "val": "0x0F"
+            },
+            {
+              "reg": "0x27",
+              "val": "0x87"
             }
           ]
         }

@@ -106,8 +106,6 @@
 - OPN 系（`opn.json`・`opn2.json`・`opna.json`・`opnb.json`）の FM の音色は SL/RR が 11h（RR = 1）で、キーオフの後も音がほとんど
   下がらない。試験用の `OPN_8M`・`OPN_4M`・`OPN2_8M` は RR を 15 にしてある
 - `opn.json` の SSG の注記の周波数は、「クロック / (32 × TP)」の半分。試験用の `OPN_8M`・`OPN_4M` は書き直してある
-- `opz.json` は OPN のレジスタの形（A0h・A4h の F-Number、28h のキーオン、port 0/1）で書かれていて、OPZ のレジスタではない。
-  OPZ の試験のパッチは `mkopz.py` で作る
 
 ### プラグインの側で開いていて、ここの道具で調べるもの
 
