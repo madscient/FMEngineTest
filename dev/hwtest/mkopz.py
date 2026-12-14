@@ -18,7 +18,7 @@ OPZ と同じ台とアナログの経路で確かめる対照にする。OPM 版
 FMEngineTest の opz.json は OPN のレジスタの形（A0h・A4h の F-Number、28h のキーオン）で書かれていて OPZ には使えないので、
 この道具で作る（mksccmirror.py と同じ扱い）。
 
-資料（ymfm、sr4 の解析、oykenkyu の記事、Undocumented Sound Chips）が食い違う所を、区間ごとに書き方を変えて鳴らす。
+資料（上流の ymfm、sr4 の解析、oykenkyu の記事、Undocumented Sound Chips）が食い違う所を、区間ごとに書き方を変えて鳴らす。
 区間の種類と群は、パッチの "_opzkey" に書く。見込みは、opzkey.py が区間の書き込みそのものを仮説ごとの模型に通して出す
 （区間ごとに見込みを手で書かない）。
 
@@ -31,7 +31,7 @@ FMEngineTest の opz.json は OPN のレジスタの形（A0h・A4h の F-Number
 
 どの区間も CH0 の C2（スロットの位置 18h）だけを、正弦波（波形 0）・ALG 7・MUL 1 で鳴らす。ほかの 3 つのオペレータは
 TL 7Fh・AR 0。区間の頭で、08h に CH を書いてから、20h の bit6 を 0 にして、オペレータを書き直す（前の区間の音を止め、
-ymfm の 08h の書き込みが戻す E0h〜FFh を書き直す）。D の B の区間だけは書き直さない。
+上流の ymfm の 08h の書き込みが戻す E0h〜FFh を書き直す）。D の B の区間だけは書き直さない。
 00h〜07h は旧 FITOM と同じ 10h を書く（意味は確かめていない）。テストレジスタは、K・D・MARK では TX81Z の初期化と
 同じ値（0Ah = 04h、15h = 01h。sr4 の解析）。
 """
@@ -217,7 +217,7 @@ def freq_predict(kind, a, b, c):
 
 
 def freq_section(kind, a, b, c, kc=MARK_KC, kf=0):
-    """CH0 の C2 を鳴らす区間の (init, key_on, key_off)。キーオンは 08h と 20h の bit6 の両方（ymfm でも鳴るように）"""
+    """CH0 の C2 を鳴らす区間の (init, key_on, key_off)。キーオンは 08h と 20h の bit6 の両方（上流の ymfm でも鳴るように）"""
     s = SOUND_OP
     init = [w(0x0A, TX81Z[0]), w(0x15, TX81Z[1]), w(0x08, CH), w(0x20 + CH, 0x87)]
     for off in OP_OFFSETS[:3]:

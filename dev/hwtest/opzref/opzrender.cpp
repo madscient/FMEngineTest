@@ -1,11 +1,14 @@
 // ymfm の ym2414 / ym2151 を、書き込みの時刻表から直接回してステレオの WAV を書く（YMEngine を通さない）。
 //   opzrender <OPZ|OPM> <timeline.txt> <out.wav> <total_ms>
 // timeline.txt は timeline.py が作る。1 行に「時刻(ms) レジスタ(16進) 値(16進)」で、時刻の順に並ぶ。
-// YMEngine を通さないのは、YMEngine が ymfm の OPZ の出力の片側しか出さない版があるため。
-// 組み方（vcvars64 の環境で、このディレクトリから。YMEngine をこのリポジトリの隣に置く）：
-//   cl /std:c++20 /EHsc /O2 /utf-8 /I ..\..\..\..\YMEngine\extern\ymfm\src opzrender.cpp
-//      ..\..\..\..\YMEngine\extern\ymfm\src\ymfm_opz.cpp ..\..\..\..\YMEngine\extern\ymfm\src\ymfm_opm.cpp
-//      /Fo<作業用のディレクトリ>\ /Fe<作業用のディレクトリ>\opzrender.exe
+// YMEngine を通さないのは、組み込む ymfm の版を選ぶため。opzkey.py の模型 ymfm は上流の 81aec25 の振る舞いで、YMEngine が
+// 組み込むフォーク（ymfm-fix）とは OPZ の振る舞いが違う。81aec25 は ymfm-fix の main の履歴にある。
+// 組み方（vcvars64 の環境のコマンドプロンプトで、このディレクトリから。YMEngine をこのリポジトリの隣に置く。<DIR> は作業用の
+// ディレクトリの絶対パス）：
+//   git -C ..\..\..\..\YMEngine\extern\ymfm archive --output=<DIR>\ymfm.tar 81aec25 src
+//   tar -xf <DIR>\ymfm.tar -C <DIR>
+//   cl /std:c++20 /EHsc /O2 /utf-8 /I <DIR>\src opzrender.cpp <DIR>\src\ymfm_opz.cpp <DIR>\src\ymfm_opm.cpp
+//      /Fo<DIR>\ /Fe<DIR>\opzrender.exe
 #include "ymfm_opz.h"
 #include "ymfm_opm.h"
 #include <cstdio>

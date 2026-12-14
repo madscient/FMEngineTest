@@ -30,8 +30,7 @@ TARGETS = {
     'OPL2CHVOL':   ('opl2chvol',   None, ['DSAemuEngine']),
     'OPL2EXCHVOL': ('opl2exchvol', None, ['DSAemuEngine']),
     # OPZ のキーオンの方式・左右の出力・打ち直しのダンプを見る（mkopz.py。判定は opzkey.py）。OPMKEY は同じ書き込みを
-    # 本物の YM2151 で鳴らす対照。判定は仮説ごとの模型と比べ、対照のエンジンとは比べない。YMFMEngine は OPZ の
-    # ymfm の出力のうち片側（data[0]）しか出さないので、OPZKEY の対照の R は ymfm の答えではない
+    # 本物の YM2151 で鳴らす対照。判定は仮説ごとの模型と比べ、対照のエンジンとは比べない
     'OPZKEY': ('opzkey', None, ['YMFMEngine']),
     'OPMKEY': ('opmkey', None, ['YMFMEngine']),
     # OPZ の倍率（MUL・FINE・DT2）と固定周波数（FXR・FXF・FINE）の周波数を見る（mkopz.py。判定は opzfreq.py）

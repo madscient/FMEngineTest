@@ -24,9 +24,9 @@ PATCH は patches/opzkey.json（OPZ）か patches/opmkey.json（OPM の対照）
 
 見込みは、区間の書き込み（パッチの init・key_on・key_off）を、仮説ごとの模型に順に通して出す。模型が持つのは、
 キーの状態、C2 の RR、20h・30h・08h・0Ah・15h の値だけ。
-  ymfm    ymfm の ym2414 のとおり。08h の書き込みは CH を選び、その CH の E0h〜FFh をプリセット（書かれていなければ 0）に
-          戻す。20h〜27h の bit6 は、08h で選んだ CH の書き込みのときだけキーオン・オフ。L は 30h の bit0、R は 20h の
-          bit7 か 30h の bit0
+  ymfm    上流の ymfm（81aec25）の ym2414 のとおり。08h の書き込みは CH を選び、その CH の E0h〜FFh をプリセット（書かれて
+          いなければ 0）に戻す。20h〜27h の bit6 は、08h で選んだ CH の書き込みのときだけキーオン・オフ。L は 30h の bit0、
+          R は 20h の bit7 か 30h の bit0
   oyk     キーは OPM と同じ 08h（C2 は bit6）。出力は oykenkyu の記事：0Ah の bit2 と 15h の bit0 が両方 1 のとき、
           30h の bit0 が 1 なら L と R、0 なら 20h の bit7 で 0 は L・1 は R。それ以外の値では見込みを出さない（?）
   lle     nukeykt/YM2414-LLE（ダイショットから起こしたゲート単位の模型）のコードの読解。キーは OPM と同じ 08h。

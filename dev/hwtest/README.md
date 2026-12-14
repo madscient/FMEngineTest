@@ -430,7 +430,7 @@ CAR CH1〜CH3 が `LOWER` になる。
 
 ## OPZ のキーオン・出力・打ち直しの試験
 
-OPZ（YM2414）のキーオンの方式、左右の出力、リリースの途中で打ち直したときの落ち込み（ダンプ）を見る。資料（ymfm、sr4、
+OPZ（YM2414）のキーオンの方式、左右の出力、リリースの途中で打ち直したときの落ち込み（ダンプ）を見る。資料（上流の ymfm、sr4、
 oykenkyu、Undocumented Sound Chips、YM2414-LLE）がここで食い違う。同じ書き込みを本物の YM2151 でも鳴らし（`OPMKEY`）、判定の
 道具と録音の経路の確かめにする。資料の食い違いと結果の記録は、`plan.md` の「過去の記録」から辿る。
 
@@ -457,19 +457,23 @@ py opzkey.py patches\opmkey.json <録音.wav> [<録音2.wav> ...]
 後に止まるか（`stop`・`cont`）、D の B では打ち直しの落ち込み（`DAMP`・`continuous`）を出し、仮説ごとの見込みと並べる。見込みは
 区間の書き込みを仮説ごとの模型に通して出す（模型の中身は `opzkey.py` の先頭の説明）。位置は、MARK1 と MARK2 の間隔から書き込み
 1 件の時間を求めて時刻表を直し、区間ごとにその音程が鳴り始める位置で追い直す（リアルタイム再生では、区間の頭の書き込みの時間
-だけ遅れが積もる）。`control/` に対照は無い（判定は対照と比べない。YMFMEngine は ymfm の OPZ の出力の片側しか出さない）。
+だけ遅れが積もる）。`control/` に対照は無い（判定は仮説ごとの模型と比べ、対照とは比べない）。
 
 確かめたこと（2026-11-29）：
-- 判別力：ymfm の OPZ の描画は模型 `ymfm` と、YM2414-LLE の描画は模型 `lle` と、ymfm の OPM の描画は模型 `opm` と、35 区間すべてで
-  合う。`ymfm` と `lle` は 32 区間で見込みが違う
+- 判別力：上流の ymfm（`81aec25`）の OPZ の描画は模型 `ymfm` と、YM2414-LLE の描画は模型 `lle` と、ymfm の OPM の描画は模型 `opm`
+  と、35 区間すべてで合う。`ymfm` と `lle` は 32 区間で見込みが違う
 - 実機の OPM（3 回）：模型 `opm`（データシート）と 35 区間すべてで合い、打ち直しは continuous
 - 実機の OPZ（3 回）：区間ごとの記号は 3 回とも同じ。キーオン（K）と打ち直し（D）は `lle` と合い、`ymfm` と違う。出力（P）は、
   L と R を入れ替えると `lle` と合う。左右が逆だったのはモジュールの側の事情で、2026-12-06 に利用者が直した（`plan.md` の経緯の
   2026-12-06「OPZ の 20h の bit7 の左右」）。直した後には測り直していない
 - 鳴らない録音（台の別の端子から録ったもの）は、「最初の目印（MARK1）の音が見つからない」と出して判定を使わない
+- ymfm-fix（`e994e1e`。2026-12-14）の OPZ の描画は、模型 `lle` と 35 区間すべてで合い、模型 `ymfm` とは 32 区間で違う。打ち直しは
+  2 組とも DAMP（−39.7dB、−40.0dB）。OPM の描画は上流の `81aec25` とバイトで同じ
 
 判定の道具や模型を変えたら、描画で確かめ直す。`opzref/` の道具を組み（各ファイルの頭。YMEngine と YM2414-LLE をこのリポジトリの
-隣に置く。YM2414-LLE は GPL-2.0 なので、このリポジトリには入れない）、作業用のディレクトリで：
+隣に置く。YM2414-LLE は GPL-2.0 なので、このリポジトリには入れない）、作業用のディレクトリで描く。模型 `ymfm` は上流の ymfm
+（`81aec25`）の振る舞いなので、`opzrender` に組み込むのも `81aec25` にする。YMEngine の `extern/ymfm` は OPZ を YM2414-LLE に合わせて
+直したフォーク（ymfm-fix）で、そのまま組み込むと模型 `ymfm` とは合わない：
 
 ```powershell
 py opzref\timeline.py patches\opzkey.json <DIR>\opz.txt      # 最後の区間の終わり（ms）を出す。描く長さはそれに 500ms 足す
@@ -479,7 +483,7 @@ py opzref\lle_decode.py <DIR>\lle_opz.bin <DIR>\lle_opz.wav
 py opzkey.py patches\opzkey.json <DIR>\ymfm_opz.wav <DIR>\lle_opz.wav --offline
 ```
 
-ymfm の描画は模型 `ymfm` と、LLE の描画は模型 `lle` と、35 区間すべてで合うこと（OPM は `opmkey.json` を `opzrender.exe OPM` で描き、
+上流の ymfm の描画は模型 `ymfm` と、LLE の描画は模型 `lle` と、35 区間すべてで合うこと（OPM は `opmkey.json` を `opzrender.exe OPM` で描き、
 模型 `opm` と合うこと）。2 つを一緒に渡すと、最後の「回をまとめて」に、記号が違う区間が 33 出る。
 
 ## OPZ の周波数の試験
@@ -500,7 +504,8 @@ py opzfreq.py patches\opzfreq.json <録音.wav> [<録音2.wav> ...]
 
 確かめたこと（2026-11-29）：
 - 判別力：YM2414-LLE の描画は、21 区間すべてで LLE の見込みに合う（16 区間は LLE だけ、5 区間は両方の見込みが同じ値）。
-  ymfm の描画は、MUL = 0・FINE = 8 と FXF = 0・FINE = 8 の 2 区間だけ `neither`
+  上流の ymfm（`81aec25`）の描画は、MUL = 0・FINE = 8 と FXF = 0・FINE = 8 の 2 区間だけ `neither`。ymfm-fix（`e994e1e`。2026-12-14）の
+  描画は、21 区間すべてで LLE の見込みに合う
 - 実機の OPZ（3 回）：21 区間すべてで LLE の見込みに合い、判定は 3 回とも同じ
 
 ## OPZ の FINE の項の回り込みの試験
@@ -523,7 +528,8 @@ py opzfreq.py patches\opzfine.json <録音.wav> [<録音2.wav> ...]
 確かめたこと（2026-12-06）：
 - 判別力：YM2414-LLE の描画は、回り込む 4 区間で `LLE`、対照の 3 区間で `both`。ymfm の描画は、回り込む 4 区間で `nowrap`、
   対照の 3 区間で `both`。ymfm は ymfm-fix の `main`（`99e68a6`）の `src/` で `opzrender.cpp` を組んだ。上流の ymfm（`81aec25`）で
-  組むと、MUL = 0 の FINE の扱いが違うので、W06・W07 が `neither` になる
+  組むと、MUL = 0 の FINE の扱いが違うので、W06・W07 が `neither` になる。ymfm-fix の `e994e1e`（2026-12-14）は FINE の項を回り込ませ、
+  回り込む 4 区間が `LLE` になるので、回り込まない側の見本には使えない
 - 見込みは、ymfm-fix の `doc/fork/tests/opz/pg_cmp.cpp` が YM2414-LLE の `pg_add` と ymfm の位相の増分から出した周波数と、
   全区間で 0.01Hz まで同じ
 - 実機の OPZ（3 回）：回り込む 4 区間すべてで LLE の見込みに合い（比 1.0000）、対照の 3 区間は `both`。判定は 3 回とも同じ。

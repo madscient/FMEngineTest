@@ -85,6 +85,14 @@
 - **録音の道具の置き場。** 録音は openMSX_Y8960 の `doc/fork/y8960/level/tones-mga.ps1` の `-RecordOnly` で録ってきた。
   → 決めた（2026-11-30）：openMSX_Y8960 に置いたまま、隣のリポジトリとして使う（決めたことの 6）
 
+- **`OPNASSGEG` の描画での確かめ直しに、どの版の ymfm を使うか。** README の手順は、隣に置いた ymfm-fix で組んだ `ssgeg_eg_cmp` の
+  描画を、ymfm の側（H は全部鳴る、W は向きが変わらない）の見本にする。ymfm-fix は `81740aa` で SSG-EG を Nuked-OPN2 の振る舞いに
+  合わせたので、今の版で組むと 2 つの描画が同じ側になるはず（ymfm-fix の README と差分を読んだ。組んで描いてはいない）。README に
+  書いてある判別力は `3d4cca6`（直す前）のもの。決めるには、今の版と `3d4cca6` で描いて `ssgeg.py` に通す
+- **`control/` の YMFMEngine の対照の描き直し。** 今の対照は YMEngine `3600db7`（上流の ymfm `81aec25`）の DLL のもの。YMEngine は
+  `f365f74` で ymfm-fix `e994e1e` に替わった。組み直した DLL で描き直すと、OPLL（EG）と、ADPCM-B を使う区間、SSG-EG を使う区間の
+  値が変わりうる（YMEngine の記録の読み。描いて比べてはいない）。DLL を組み直したときに全部描き直し、どの区間が変わったかを見る
+
 ### 元のパッチ（`src/patches/`）について見つけたこと
 
 試験用のパッチは、どれも `mkpatches.py` か専用の道具で避けてある。元のパッチは直していない。
@@ -194,3 +202,19 @@
   入る。RAS は 9 ビットで数え続け、CAS は RAS A0〜A7 が一周するたびに 1 進む。A8 の端子には RAS A8 がそのまま出る。台の 256Kbit
   DRAM では、32 バイトごとに物理の番地の bit5（RAS A8）と bit6 以上（CAS）が一緒に動く。64Kbit DRAM（A8 を繋がない）から見ると、
   番地は隙間なく並ぶ。CAS A8 と BANK への繰り上がり（8KB より先）は測っていない。照合は作業用の `a8_model.py`（ymfm-fix の記録）
+- 2026-12-14：YMEngine が `extern/ymfm` を上流の `81aec25` からフォークの ymfm-fix `e994e1e` に替えた（YMEngine `f365f74`。YMEngine の
+  セッションから知らせを受けた）のに合わせ、`opzref/opzrender.cpp` の組み方を、上流の `81aec25` を取り出して組み込む形に直した
+  （利用者の了承の後）。模型 `ymfm` と OPZ の README の「判別力」は `81aec25` の振る舞いなので、どの版の ymfm かを文に書いた。
+  「YMFMEngine は OPZ の出力の片側しか出さない」は YMEngine `ed8423d`（2026-11-29）から当てはまらないので消した。
+  前提：`81aec25` が ymfm-fix の main の履歴に残ること。確認済み（音は出さず、`opzrender.cpp` を 2 つの版で組んで描き、判定の道具に
+  `--offline` で通した）：
+  - `OPZKEY`（合った区間 / 違った区間）：`81aec25` は模型 `ymfm` と 35/0、`lle` と 3/32。`e994e1e` は `ymfm` と 3/32、`lle` と 35/0。
+    2 つを一緒に渡すと、記号が違う区間は 33。打ち直しは `81aec25` が D1 で continuous、`e994e1e` が D1・D2 で DAMP
+  - `OPMKEY`：2 つの版の WAV がバイトで同じで、模型 `opm` と 35/0
+  - `OPZFREQ`：`81aec25` は LLE 14、both 5、neither 2。`e994e1e` は LLE 16、both 5
+  - `OPZFINE`：回り込む 4 区間は、`81aec25` が nowrap 2（W04・W05）、neither 2（W06・W07）、`e994e1e` が LLE 4。対照の 3 区間は
+    どちらも both
+  - `opzrender.cpp` の頭に書いた組み方のとおりに組んだ exe で描いた `OPZKEY` の WAV が、上の `81aec25` のものとバイトで同じ
+  YM2414-LLE は描いていない（このリポジトリの隣に置いていなかった。`lle` は `opzkey.py` の模型のこと）。
+  見送った案：`opzrender` を ymfm-fix のまま組み、模型 `lle` と合うことだけを見る。理由：ymfm-fix の OPZ は YM2414-LLE に合わせて直した
+  もので、独立した見本にならない。模型 `ymfm` の側の見本も無くなり、判定の道具が 2 つを分けることを確かめられない
