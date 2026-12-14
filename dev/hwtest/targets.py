@@ -22,7 +22,7 @@ TARGETS = {
     'OPL4AWM': ('opl4awm', None, ['YMFMEngine']),
     'Y8950ADPCM': ('y8950adpcm', None, ['DSAemuEngine', 'YMFMEngine']),  # mkadpcm.py
     # SCC の 9890h-989Fh が 9880h-988Fh のミラーかを見る（mksccmirror.py。判定は sccmirror.py）。
-    # 対照の DSAemuEngine は、SCC（emu2212）がミラーを持たず、SCCEX が持つ
+    # 対照の DSAemuEngine は、SCC（emu2212 v1.18 から）も SCCEX もミラーを持つ
     'SCCMIRROR':   ('sccmirror',   None, ['DSAemuEngine']),
     'SCCEXMIRROR': ('sccexmirror', None, ['DSAemuEngine']),
     # OPL2 の 9 チャンネルの音量が揃っているかを見る（mkchvol.py。判定は chvol.py）。判定はチャンネルどうしで比べ、

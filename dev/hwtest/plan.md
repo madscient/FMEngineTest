@@ -79,6 +79,9 @@
   録音の高域を `bands.py` で並べること
 - **`control.py --out` は、エンジンの DLL がそのリポジトリの HEAD より古くても止まらない。** `binaries.txt` には HEAD が書かれる
   （`mkhw.py` の古さの検査に当たるものが無い）。対照を `control/` に足すときは、組み直してから描く
+- **`control.py` に、`control/` に在る対照だけを描き直す指定が無い。** `--only` を外すと、対照を置いていない試験（`OPZKEY` など）の
+  ものも `control/` に書き、`Y8950ADPCM` の像も要る。`--only` だけでは、実行物が替わっていると止まる（コードの読み）。2026-12-14 は、
+  `--only` に試験を並べて `--out` で描き、写した
 - **雑音の床を取る区間を、`SPON` の後の空白に限るか（`notes.py`）。** 今は最初の音の直前 3 秒で、電源の待ちが 0 だと床が `SPON`
   の前の値になって楽観的になる。直しても `control/` の CSV には影響しない（対照は録音ではない）が、`checkjudge.py` の模型
   （`SPON` の前後の違いを持たない）と README の説明に及ぶ
@@ -89,9 +92,11 @@
   描画を、ymfm の側（H は全部鳴る、W は向きが変わらない）の見本にする。ymfm-fix は `81740aa` で SSG-EG を Nuked-OPN2 の振る舞いに
   合わせたので、今の版で組むと 2 つの描画が同じ側になるはず（ymfm-fix の README と差分を読んだ。組んで描いてはいない）。README に
   書いてある判別力は `3d4cca6`（直す前）のもの。決めるには、今の版と `3d4cca6` で描いて `ssgeg.py` に通す
-- **`control/` の YMFMEngine の対照の描き直し。** 今の対照は YMEngine `3600db7`（上流の ymfm `81aec25`）の DLL のもの。YMEngine は
-  `f365f74` で ymfm-fix `e994e1e` に替わった。組み直した DLL で描き直すと、OPLL（EG）と、ADPCM-B を使う区間、SSG-EG を使う区間の
-  値が変わりうる（YMEngine の記録の読み。描いて比べてはいない）。DLL を組み直したときに全部描き直し、どの区間が変わったかを見る
+- **OPL2EX と OPLLEX の BD の区間に、前の旋律の余韻が混じる。** リズムに切り替わると、CH7〜CH9 のスロットの余韻が打楽器として
+  鳴る。OPL2EX は、注記の CH8（587Hz。0 から数える）のキャリアの余韻が CY として出る。OPLLEX は、注記の CH8（Organ。1 から
+  数える）のモジュレータが HH として出る（どちらも DSAemuEngine での確かめ。経緯の 2026-12-14「対照を全部描き直した」）。実機でも
+  同じように鳴るかは確かめていない。BD だけを比べるなら、OPL2EX は前の休みを延ばし、OPLLEX は CH8 の音色を SL = 0 のスロットの
+  無いものに替える（OPLLEX は、休みを延ばしても余韻が消えない）
 
 ### 元のパッチ（`src/patches/`）について見つけたこと
 
@@ -216,3 +221,20 @@
   YM2414-LLE は描いていない（このリポジトリの隣に置いていなかった。`lle` は `opzkey.py` の模型のこと）。
   見送った案：`opzrender` を ymfm-fix のまま組み、模型 `lle` と合うことだけを見る。理由：ymfm-fix の OPZ は YM2414-LLE に合わせて直した
   もので、独立した見本にならない。模型 `ymfm` の側の見本も無くなり、判定の道具が 2 つを分けることを確かめられない
+- 2026-12-14：対照を全部描き直した（利用者の決定）。YMFMEngine と DSAemuEngine の DLL が、前の対照（YMEngine `3600db7`、DSAemuEngine
+  `46c2fbe`）から替わったため。DSAemuEngine の DLL は、ソースより古かったので、DSAemuEngine のセッションが `f612489` から組み直した。
+  実行物は `control/binaries.txt`。YMFMEngine.dll のソースは `f365f74`（`a064abb` は文書だけの変更）。`control.py` に、`control/` に
+  在る 20 の試験だけを `--only` で渡して `--out` で描き、写した（対照を置いていない試験のものを増やさないため）。
+  変わったもの（確認済み：前の対照と CSV・包絡を比べた。37 本）：
+  - YMFMEngine は OPLL だけ（15 区間すべて。旋律の 9 音の rms は 0.2dB 以内、アタックは DSAemuEngine と全区間で同じになった。最大の差
+    18.2dB は、TT の −82 → −100dB）。残りの 12 本は CSV も包絡も前と同じ。ymfm の差し替えによる：前の `3600db7` を今のコンパイラ
+    （MSVC 19.52）で組んだ DLL では、13 本とも前と同じ
+  - DSAemuEngine は、SCC・SCCP・SCCEX の音程（−0.07%。注記の周波数に近づいた）、OPL2EX の CY（−3.0dB）と BD、OPLLEX の音色 1・5・7・8
+    と BD。OPL2・OPLL・SSGEX・Y8950 は前と同じ。DSAemuEngine のセッションが描く前に書いた見込みとの違いは、BD の 2 つと、OPL2EX の
+    HH（余韻の差が出る見込みだったが、全標本が同じ）
+  - BD の 2 つは、BD の音ではなく、前の旋律の余韻の変化：BD だけのパッチは、新旧の DLL で全標本が同じ。OPL2EX は CY の位相の修正
+    （DSAemuEngine `047946d`）、OPLLEX は SL = 0 の修正（`bfa8da9`）で、DSAemuEngine のセッションも別の方法で同じ結論を得た
+  - FmGenEngine の OPNA・OPNB・`OPN_4M`・`OPN_8M` は、同じ DLL でも描くたびに少し変わる（3 回描いて比べた。最大 0.8dB）
+  確認済み（対照を置いている 20 の試験を `--only` で一度に渡した。前の対照も、道具の写しに置いて同じ形で回した）：
+  - `checkjudge.py`：202 項目で NG 2（OPL2EX と OPL2 の「1 回だけ」）。前の対照でも同じ 2 つ
+  - `checkalign.py`：外れの合計 27。前の対照では 28
