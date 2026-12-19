@@ -14,7 +14,8 @@ FitomHwIF のプラグイン（`fitom_hw.dll`）で鳴らし、エミュレー�
 直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM と、SPFM FM の塔
 （3000000 bps の版）の OPNA（と `OPNASSGEG`）・OPM（OPM4M）・OPNB と、SPFM Light の台の
 `RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）と、SPFM Light の台の `RE1-YM2151` の
-YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` だけ（記録は `plan.md` の「過去の記録」と「経緯」から辿る）。ほかのカートリッジとチップは、対照の描画と、
+YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00 のマザー（RE1-EXT400 につないだもの）の
+`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）だけ（記録は `plan.md` の「過去の記録」と「経緯」から辿る）。ほかのカートリッジとチップは、対照の描画と、
 録音機の模型（`recsim.py`）で作った WAV での判定までしか確かめていない（**未検証**）。
 
 ## 何と何を比べるか
@@ -176,6 +177,10 @@ RE1-EXT400 の CN3 が 0、CN4 が 1）。プラグインは Windows では FTDI
 ドライバを付けたまま使う。ほかのプログラムが開いていると開けない。マザーは開いてもチップをリセットしない（SPFM Light の台と
 違う）。FMEngineTest は `HWPlugin_Reset` を呼ばないので、録音の前に毎回 `py plugreset.py <作業用のディレクトリ> hw_RE1_<チップ>.json`
 を走らせる（/IC はバスに共通なので、マザーにつないだどのモジュールのチップもリセットされる）。`mkhw.py` はこの行を最後に出す。
+実機で通したのは `RE1-YM3812_3526`（`OPL2`）と `RE1-Y8950`（`Y8950`。FM 部）だけ。`RE1-YM3812_3526` の録音は、全区間で R が L より
+約 3.6dB 大きく、`compare.py` の定位の印が全区間に出る（モノラルのチップなので、出力の側の差とみている。推測）。
+鳴らないときは、まずマザーの電源のスイッチと、ここの手順のパッチ（`patches/`）で鳴るかを見る。即席に書いた音色で判定しない
+（OPL 系は EG-TYP が 0 だと持続せず、SL が 0 ならキーオンの直後に消える）。
 
 ```
 py mkhw.py <作業用のディレクトリ> --interface RE1 --description "<デスクリプション>" --module RE1-YM3812_3526 --re1-slot 0 --test OPL2
