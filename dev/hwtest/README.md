@@ -15,7 +15,8 @@ FitomHwIF のプラグイン（`fitom_hw.dll`）で鳴らし、エミュレー�
 （3000000 bps の版）の OPNA（と `OPNASSGEG`）・OPM（OPM4M）・OPNB と、SPFM Light の台の
 `RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）と、SPFM Light の台の `RE1-YM2151` の
 YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00 のマザー（RE1-EXT400 につないだもの）の
-`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部と ADPCM）だけ（記録は `plan.md` の「過去の記録」と「経緯」から辿る）。ほかのカートリッジとチップは、対照の描画と、
+`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部と ADPCM）・`RE1-YM2413` に載せた YM2423（`OPLLX`）だけ（記録は `plan.md` の
+「過去の記録」と「経緯」から辿る）。ほかのカートリッジとチップは、対照の描画と、
 録音機の模型（`recsim.py`）で作った WAV での判定までしか確かめていない（**未検証**）。
 
 ## 何と何を比べるか
@@ -160,6 +161,8 @@ name）。録音は台の音声出力から取る（利用者の情報。端子�
 | `RE1-YM2612/3438` | OPN2（YM3438 は `--chip OPN2C`） | | `OPN2_8M` | YMFMEngine、NukedEngineApi |
 | `RE1-YMF288M+` | OPN3（YMF288） | | `OPNA` | YMFMEngine、FmGenEngine |
 | 同上 | `--chip OPN2L`（YMF276） | | `OPN2_8M` | YMFMEngine、NukedEngineApi |
+| `RE1-YM2413` | OPLL（YM2413） | | `OPLL` | DSAemuEngine、YMFMEngine、NukedEngineApi |
+| 同上（YM2423 に差し替えたもの） | OPLLX（`--chip OPLLX`） | | `OPLLX` | NukedEngineApi |
 | `RE1-YM3812_3526` | OPL2（`--test OPL2`） | | `OPL2` | DSAemuEngine、YMFMEngine、NukedEngineApi |
 | 同上 | OPL2（チャンネルの音量の試験。`--test OPL2CHVOL`） | | `OPL2CHVOL` | DSAemuEngine |
 | `RE1-Y8950` | Y8950（FM 部。`--test Y8950`） | | `Y8950` | DSAemuEngine、YMFMEngine |
@@ -177,7 +180,7 @@ RE1-EXT400 の CN3 が 0、CN4 が 1）。プラグインは Windows では FTDI
 ドライバを付けたまま使う。ほかのプログラムが開いていると開けない。マザーは開いてもチップをリセットしない（SPFM Light の台と
 違う）。FMEngineTest は `HWPlugin_Reset` を呼ばないので、録音の前に毎回 `py plugreset.py <作業用のディレクトリ> hw_RE1_<チップ>.json`
 を走らせる（/IC はバスに共通なので、マザーにつないだどのモジュールのチップもリセットされる）。`mkhw.py` はこの行を最後に出す。
-実機で通したのは `RE1-YM3812_3526`（`OPL2`）と `RE1-Y8950`（`Y8950` と `Y8950ADPCM`）だけ。`Y8950ADPCM` は、像の書き込みを
+実機で通したのは `RE1-YM3812_3526`（`OPL2`）と `RE1-Y8950`（`Y8950` と `Y8950ADPCM`）と、`RE1-YM2413` に載せた YM2423（`OPLLX`）だけ。`Y8950ADPCM` は、像の書き込みを
 含めて `HWPlugin_Init` が 4 秒弱かかる（8192 バイトの像。録音の長さに足す）。`RE1-YM3812_3526` の録音は、全区間で R が L より
 約 3.6dB 大きく、`compare.py` の定位の印が全区間に出る（モノラルのチップなので、出力の側の差とみている。推測）。
 鳴らないときは、まずマザーの電源のスイッチと、ここの手順のパッチ（`patches/`）で鳴るかを見る。即席に書いた音色で判定しない
@@ -211,6 +214,11 @@ py mkhw.py <作業用のディレクトリ> --interface RE1 --description "<デ�
   `compare.py OPL2EX <CSV> --all`）、打楽器の 5 音の `rel` を、Y8960 の録音（2026-11-09）の値と並べる（確認済み：エンジンの
   WAV でこの手順が通る）
 - SN76489 は鳴らせない（モジュールの定義と書き込みの手順が無い）
+- `OPLLX`（YM2423）のパッチ `opllx.json` は `opll.json` のチップ名を替えたもので、書き込みは同じ。YM2423 は制御が YM2413 と同じで、
+  内蔵の音色の ROM が違う（利用者の情報）。対照は Nuked-OPLL の YM2423 の ROM の表で描く。DSAemuEngine は OPLLX を YM2413 の ROM で
+  鳴らすので外した（描いた対照が `OPLL` と全区間で同じだった）。Nuked の表が実チップと合っているかは、この試験の範囲の外
+  （`compare.py` は音色を比べない）。`control/` に `OPLLX` の対照はまだ無い（`control.py --only OPLLX --out` で描いたものを
+  `compare.py --control` で使った。`control/` に足すには、`control/binaries.txt` と同じ実行物のマシンで `--only OPLLX` を回す）
 
 試験の名前は、`notes.py` に渡すパッチ、`compare.py`・`listen.py`・`recorder.py`・`bands.py` の引数、対照のファイル名
 （`control/<エンジン>_<試験の名前>.csv`）に使う。ふつうはチップ名と同じで、違うのは塔の OPM（`OPM4M`）、OPL4 の AWM

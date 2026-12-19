@@ -13,6 +13,10 @@ TARGETS = {
     'SCC':   ('scc',   'scc',   ['DSAemuEngine']),
     'SCCP':  ('sccp',  'sccp',  ['DSAemuEngine']),
     'OPLLEX': ('opllex', 'opll', ['DSAemuEngine', 'Y8960emuEngine']),
+    # YM2423 (FITOM の OPLLX)。制御は YM2413 と同じで、内蔵の音色の ROM が違う (利用者の情報)。対照は Nuked-OPLL の
+    # opll_type_ym2423 の ROM の表だけ。DSAemuEngine (16906c1) は OPLLX を YM2413 の ROM で鳴らし、描いた対照が OPLL と
+    # 全区間で同じだった。Nuked の表が実チップと合っているかは、この試験では決まらない
+    'OPLLX': ('opllx', 'opll', ['NukedEngineApi']),
     'OPL2EX': ('opl2ex', 'opl2', ['DSAemuEngine', 'Y8960emuEngine']),
     'SSGEX':  ('ssgex',  'ssg',  ['DSAemuEngine']),
     'SCCEX':  ('sccex',  'scc',  ['DSAemuEngine']),
@@ -83,9 +87,6 @@ HW_PATCH_CHIP = {
     'OPN2L': 'OPN2',
     'SSG':   'PSG',   # RE1-89XX に載せた YMZ294。対照は AY-3-8910 のもの
     'EPSG':  'PSG',   # 同じく AY-3-8930。互換モードの音だけを鳴らす
-    # RE1-YM2413 に載せた YM2423。制御は YM2413 と同じで、内蔵の音色の ROM が違う（利用者の情報）。対照は YM2413 のエンジンなので、
-    # opll.json の ROM の音色とリズムの区間は、音色と音量が対照と合わなくてよい
-    'OPLLX': 'OPLL',
 }
 
 # 対照を描くのに、チップのメモリの像が要るもの (試験の名前 -> PCM カタログのキー)。
@@ -122,6 +123,7 @@ def only_from_argv(argv):
 # リセットの値は、元のチップと同じ音色・中央の定位・最大の音量
 SOURCE_CHIP = {
     'OPLLEX': 'OPLL',
+    'OPLLX':  'OPLL',
     'OPL2EX': 'OPL2',
     'SSGEX':  'SSG',
     'SCCEX':  'SCC',
