@@ -5,6 +5,8 @@
     py mkhw.py RUN_DIR --port COMn --interface SPFM_TOWER --chip CHIP [--repos DIR]
     py mkhw.py RUN_DIR --port COMn --interface SPFM_LIGHT --module NAME [--chip CHIP] [--module-clock HZ]
                [--light-slot 0] [--test NAME] [--repos DIR]
+    py mkhw.py RUN_DIR --interface RE1 --description DESC --module NAME [--chip CHIP] [--module-clock HZ]
+               [--re1-slot 0] [--test NAME] [--repos DIR]
 
 fitom_hw.dll とカタログ（msxgca_cartridges.json・rebirth_modules.json・chip_waits.json）は FitomHwIF のリポジトリから取る。
 --plugin-repo で場所を書く（省くと --repos の下の FitomHwIF。--repos を省くと、このリポジトリの隣）。DLL は
@@ -16,6 +18,11 @@ slots[] に module・chip・module_clock を書く。装置のクロックは、
 対照のエンジンが持たないチップ（OPN3・OPN2L・OPN2C、RE1-89XX の SSG・EPSG）は、レジスタが互換のチップのパッチで鳴らす
 （targets.py の HW_PATCH_CHIP）。先頭の空きの延長は使わない。台は FMEngineTest が終わってもチップを止めないので、録音の前に
 台を開いてリセットするだけのスイート suite_reset_<NAME>.json（プロファイル hw_<NAME>_reset.json、パッチ patches/reset.json）も作る。
+
+RE1（RE1-MB00GS のマザー）は、モジュールの書き方が SPFM_LIGHT と同じで、スロットは --re1-slot（0〜15。RE1-EXT400 の
+CN3 が 0）。ポートの代わりに、FT245R の EEPROM のデスクリプションを --description で書く（プロファイルの description）。
+マザーは開いてもチップをリセットしないので、リセットするスイートは作らない。録音の前に毎回
+py plugreset.py RUN_DIR hw_<NAME>.json を走らせる（HWPlugin_Reset で /IC を下げる）。
 
 SPFM_TOWER（SPFM FM の塔）は、チップとクロックが基板で決まっている（TOWER_CHIPS）。--chip で OPNA・OPM・OPNB の
 どれか 1 つを選ぶ。カートリッジ定義と先頭の空きの延長は使わない。以下の MSXGCA の説明のうち、プロファイルと Open の
@@ -170,12 +177,14 @@ def main():
     sys.stderr.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser()
     ap.add_argument('run_dir')
-    ap.add_argument('--port', required=True)
-    ap.add_argument('--interface', default='MSXGCA', choices=['MSXGCA', 'SPFM_TOWER', 'SPFM_LIGHT'])
+    ap.add_argument('--port', help='MSXGCA・SPFM では必須')
+    ap.add_argument('--interface', default='MSXGCA', choices=['MSXGCA', 'SPFM_TOWER', 'SPFM_LIGHT', 'RE1'])
     ap.add_argument('--cartridge')
-    ap.add_argument('--module', help='SPFM_LIGHT のスロットに挿したモジュール（rebirth_modules.json の name）')
+    ap.add_argument('--module', help='SPFM_LIGHT・RE1 のスロットに挿したモジュール（rebirth_modules.json の name）')
     ap.add_argument('--module-clock', type=int, help='モジュールのオシレータ [Hz]。定義の clock と違うときに書く')
     ap.add_argument('--light-slot', type=int, default=0, choices=[0, 1], help='SPFM_LIGHT のスロット')
+    ap.add_argument('--re1-slot', type=int, default=0, choices=range(16), help='RE1 のスロット')
+    ap.add_argument('--description', help='RE1 の FT245R の EEPROM のデスクリプション（RE1 では必須）')
     ap.add_argument('--chip', action='append', default=[])
     ap.add_argument('--cartridge-slot', type=int, default=1)
     ap.add_argument('--test', help='チップに試験が 2 つ以上あるとき（OPL4 の FM と AWM）に選ぶ試験の名前（targets.py）')
@@ -195,13 +204,21 @@ def main():
     plugin_dir = Path(a.plugin_dir) if a.plugin_dir else hwif / 'build' / 'Release'
 
     cart = None
-    if a.interface != 'SPFM_LIGHT' and (a.module or a.module_clock):
-        sys.exit('--module と --module-clock は SPFM_LIGHT だけで使う')
+    rebirth = a.interface in ('SPFM_LIGHT', 'RE1')
+    if not rebirth and (a.module or a.module_clock):
+        sys.exit('--module と --module-clock は SPFM_LIGHT・RE1 だけで使う')
     if a.interface != 'MSXGCA' and a.no_slot_detect:
         sys.exit('--no-slot-detect は MSXGCA だけで使う')
-    if a.interface == 'SPFM_LIGHT':
+    if a.interface == 'RE1':
+        if a.port or not a.description:
+            sys.exit('RE1 では --description が要る（--port は使わない）')
+    elif not a.port:
+        sys.exit(f'{a.interface} では --port が要る')
+    elif a.description:
+        sys.exit('--description は RE1 だけで使う')
+    if rebirth:
         if a.cartridge or not a.module:
-            sys.exit('SPFM_LIGHT では --module が要る（--cartridge は使わない）')
+            sys.exit(f'{a.interface} では --module が要る（--cartridge は使わない）')
         defs = json.loads((plugin_dir / 'rebirth_modules.json').read_text(encoding='utf-8'))
         mod = next((m for m in defs['modules'] if m['name'] == a.module), None)
         if mod is None:
@@ -212,12 +229,12 @@ def main():
         hw_chip = a.chip[0] if a.chip else mc['chip']
         if hw_chip not in [mc['chip']] + mc.get('alternatives', []):
             sys.exit(f'{a.module} に {hw_chip} は載らない（{"・".join([mc["chip"]] + mc.get("alternatives", []))}）')
-        slot = {'slot': a.light_slot, 'module': a.module}
+        slot = {'slot': a.light_slot if a.interface == 'SPFM_LIGHT' else a.re1_slot, 'module': a.module}
         if hw_chip != mc['chip']:
             slot['chip'] = hw_chip
         if a.module_clock:
             slot['module_clock'] = a.module_clock
-        chips = [{'chip': HW_PATCH_CHIP.get(hw_chip, hw_chip), 'hw_chip': hw_chip, 'light_slot': slot,
+        chips = [{'chip': HW_PATCH_CHIP.get(hw_chip, hw_chip), 'hw_chip': hw_chip, 'module_slot': slot,
                   'clock': (a.module_clock or mod['clock']) // mc.get('clock_divider', 1)}]
     elif a.interface == 'SPFM_TOWER':
         if a.cartridge:
@@ -307,8 +324,8 @@ def main():
             slots.append({'slot': i, 'cartridge': a.cartridge, 'chip': chip_name(c),
                           'cartridge_slot': a.cartridge_slot})
             opens[chip] = {'type': 'MSXGCA', 'slot': i}
-        elif a.interface == 'SPFM_LIGHT':
-            opens[chip] = {'type': 'SPFM_LIGHT', 'slot': c['light_slot']['slot']}
+        elif rebirth:
+            opens[chip] = {'type': a.interface, 'slot': c['module_slot']['slot']}
         else:
             opens[chip] = {'type': 'SPFM_TOWER', 'slot': c['tower_slot']}
         patches.append(f'patches/{patch}.json')
@@ -346,7 +363,11 @@ def main():
         profile = {'interfaces': [{'type': 'MSXGCA', 'port': a.port, 'slots': slots}]}
     elif a.interface == 'SPFM_LIGHT':
         safe = f'SPFM_LIGHT_{chips[0]["hw_chip"]}'
-        profile = {'interfaces': [{'type': 'SPFM_LIGHT', 'port': a.port, 'slots': [chips[0]['light_slot']]}]}
+        profile = {'interfaces': [{'type': 'SPFM_LIGHT', 'port': a.port, 'slots': [chips[0]['module_slot']]}]}
+    elif a.interface == 'RE1':
+        safe = f'RE1_{chips[0]["hw_chip"]}'
+        profile = {'interfaces': [{'type': 'RE1', 'description': a.description,
+                                   'slots': [chips[0]['module_slot']]}]}
     else:
         safe = f'SPFM_TOWER_{chips[0]["chip"]}'
         profile = {'interfaces': [{'type': 'SPFM_TOWER', 'port': a.port}]}
@@ -372,6 +393,8 @@ def main():
                                        'patches': ['patches/reset.json']}]}
         (run / f'suite_reset_{safe}.json').write_text(json.dumps(reset_suite, indent=2), encoding='utf-8')
         print(f'録音を始める前に毎回（RUN_DIR で）：FMEngineTest.exe suite_reset_{safe}.json（台を開いてチップをリセットする）')
+    elif a.interface == 'RE1':
+        print(f'録音を始める前に毎回：py {HERE / "plugreset.py"} {run} hw_{safe}.json（/IC でチップをリセットする）')
     print(f'素性（{run / "binaries.txt"}）：')
     for r in record:
         print('  ' + r)

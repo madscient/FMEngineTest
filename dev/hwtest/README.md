@@ -70,6 +70,7 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` だけ（記�
 | `compare.py` | 実機の測定値（1 回以上）を対照の幅と比べ、外れに `*`、判定できないものに `?` を付ける。判定の手順は先頭の説明 |
 | `recorder.py` | 録音機の無音を録った WAV から、雑音の床・ハムの線・直流・L/R の相関を出す |
 | `mkhw.py` | 実機で鳴らすプロファイルとテストスイートを作る（走らせない）。写す実行物の素性を `binaries.txt` に書き、古い実行物があれば止まる |
+| `plugreset.py` | 作業用のディレクトリの `fitom_hw.dll` でプロファイルを開き、`HWPlugin_Reset` でチップをリセットするだけ（RE1 のマザーの録音の前に使う）。実機に送るので、走らせる前に利用者に一声かける |
 | `listen.py` | 録音と対照を耳で聞き比べる WAV を作る（`control_wav/` に書く。git 非追跡） |
 | `bands.py` | 録音と対照の、1/3 オクターブ帯域ごとの大きさの表を出す（高域を見る。判定ではない） |
 | `recsim.py` | 録音機の模型（直流、ハム、白色雑音、利得のふらつき、クロックのずれ、帯域、L/R の漏れ、ポップ） |
@@ -168,6 +169,17 @@ name）。録音は台の音声出力から取る（利用者の情報。端子�
 | 同上（YM2414 に差し替えたもの） | OPZ（`--chip OPZ --test OPZKEY`） | | `OPZKEY` | YMFMEngine |
 | 同上（YM2414 に差し替えたもの） | OPZ（周波数の試験。`--chip OPZ --test OPZFREQ`） | | `OPZFREQ` | YMFMEngine |
 | 同上（YM2414 に差し替えたもの） | OPZ（FINE の項の回り込みの試験。`--chip OPZ --test OPZFINE`） | | `OPZFINE` | YMFMEngine |
+
+RE1-MB00GS のマザー（`--interface RE1`）は、SPFM Light と同じモジュールの定義（上の表）で鳴らす。ポートの代わりに、マザーの
+FT245R の EEPROM のデスクリプションを `--description` で書く（プロファイルの `description`）。スロットは `--re1-slot`（0〜15。
+RE1-EXT400 の CN3 が 0、CN4 が 1）。プラグインは Windows では FTDI の D2XX でマザーを開くので、マザーには FTDI の標準の
+ドライバを付けたまま使う。ほかのプログラムが開いていると開けない。マザーは開いてもチップをリセットしない（SPFM Light の台と
+違う）。FMEngineTest は `HWPlugin_Reset` を呼ばないので、録音の前に毎回 `py plugreset.py <作業用のディレクトリ> hw_RE1_<チップ>.json`
+を走らせる（/IC はバスに共通なので、マザーにつないだどのモジュールのチップもリセットされる）。`mkhw.py` はこの行を最後に出す。
+
+```
+py mkhw.py <作業用のディレクトリ> --interface RE1 --description "<デスクリプション>" --module RE1-YM3812_3526 --re1-slot 0 --test OPL2
+```
 
 - `--module-clock` は、モジュールのオシレータが定義の `clock` と違うときに書く。そのクロックのパッチと対照が無ければ
   `mkhw.py` が止まる（3.579545MHz の OPN の試験は無い）
