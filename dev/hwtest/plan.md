@@ -396,3 +396,20 @@
     YMEngine（`e82b7ec` → `0e16efd`）、NukedEngine（`18540d7` → `09fe0bc`。OPL2・OPL3 のリサンプルと OPLL の DAC の読み方が変わる）、
     DSAemuEngine（`f612489` → `16906c1`。文書だけ）。そのため `OPL4AWM` のほかに、NukedEngine で描く対照の値も動く（**推測**：コミットの題名を
     読んだだけで、描いていない）。前提：`control/` の対照を 1 台の実行物で揃えること
+- 2026-12-22（同じマシン）：対照を全部描き直した（利用者の決定。上の項）。`YMFMEngine.dll` は YMEngine `0e16efd`（ymfm-fix `7c4ea3a`）から
+  組み直した。実行物は `control/binaries.txt`。前回と同じく、`control/` に在る 20 の試験だけを `--only` で渡して `--out` で描き、写した
+  （4 組に分けて同時に描いた）。FitomEmuIF と FMgenEngine の「作業ツリーに変更あり」は、git 非追跡のディレクトリだけ。
+  変わったもの（**確認済み**：前の対照と CSV・包絡を比べた。37 本）：
+  - YMFMEngine は `OPL4AWM` だけ。離した後が 10〜40ms 延び、大きさは最大 2.1dB 違う。EG の速さの直しによる（上の項）
+  - NukedEngineApi は 6 本とも。音程が、ほかのエンジンの中央値に対して +0.07〜+0.65% から ±0.10% 以内になった（`OPLL`・`OPN2_8M`・`OPL2`・
+    `OPL3` は 0.004% 以内。`OPM`・`OPM4M` の残りは FmGenEngine の側のずれ）。`OPLL` は大きさも変わる（TT の rms で最大 20.7dB。DAC の
+    読み方の直し）。NukedEngine の `a4ba09a`・`f39576a`・`c1e36a5`・`09fe0bc` による（題名と説明を読んだ。1 つずつは描き分けていない）
+  - FmGenEngine の `OPNA`・`OPNB`・`OPN_4M`・`OPN_8M` は、描くたびに変わる分（前回の項）
+  - DSAemuEngine・Y8960emuEngine・EPSGemuEngine は、CSV も包絡も前と同じ。もう一方のマシンの実行物とハッシュは違う
+  - ほかに 4 本（YMFMEngine の `OPL4`・`OPM`・`OPN2_8M`、FmGenEngine の `OPM`）で、包絡は同じまま、無音に対する S/N の末尾の桁か、0.0 の符号だけが
+    違う
+  - 響くもの：`OPM4M` の実機の音程の比は、対照の中央値が動くので、前の記録（約 0.998）と比べられない。注記どおりの音程なら約 1.000 と出る
+  確認済み（20 の試験を 4 組に分けて回した合計）：
+  - `checkjudge.py`：201 項目で NG 2（OPL2EX と OPL2 の「1 回だけ」。前回と同じ 2 つ）。前回の項の 202 は、同じコードと同じ 20 の試験なので、
+    最後の「NG の数」の行まで数えたものと見る（推測：出力の行数が 202 になる）
+  - `checkalign.py`：外れの合計 26。前回は 27
