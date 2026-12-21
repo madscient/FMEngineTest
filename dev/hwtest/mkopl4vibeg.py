@@ -13,7 +13,7 @@ YMFMEngine の値）を CH0 で鳴らす。レート補正なし（RC 15）、AR
   P・V  P は対照（ビブラート無し）、V は同じ音程で深さ 7・LFO の速さ 1（約 2.0Hz）。F-number 0 と 200h のそれぞれを、
         Octave +3・+1・-1 で鳴らす。振れが Octave と F-number でどう変わるかを見る
   VR    V3（F-number 0・Octave -1）と同じ設定で、68h の bit5（LFO のリセット）を立てたままキーオンする。立っている間 LFO が
-        止まるかを見る。Octave -1 は、今の ymfm の小さな振れでも、止まった場合と分かれるため
+        止まるかを見る。Octave -1 は、上流の ymfm の小さな振れでも、止まった場合と分かれるため
   E     DL 0・D1R 0 で、D2R 4（E4）と D2R 8（E8 の 3 回）の減衰。速さを見る
   DA・DB  DAMP を D1R の段（DL 15・D1R 0）で書く。A で鳴らし、B で 68h の bit6 を立てる
   SA・SB  DAMP を D2R の段（DL 0・D2R 0）で書く。DA・DB と交互に 4 回ずつ。−12dB までの速さを見る

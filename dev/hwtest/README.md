@@ -11,7 +11,7 @@ FitomHwIF のプラグイン（`fitom_hw.dll`）で鳴らし、エミュレー�
 - **推測** — 根拠を一行添える
 
 この手順を実機と本物の録音で通したのは、MSE 単体の OPLL、`MSE+FM-PAC` の OPLL、`MSE+FS-CA1` と `MSE+AudioWave` の Y8950 の FM 部、
-直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM（`OPL4AWM`・`OPL4VIBEG`）と、SPFM FM の塔
+直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM（`OPL4AWM`・`OPL4VIBEG`。`OPL4VIBSTEP` は 2 つに分けて）と、SPFM FM の塔
 （3000000 bps の版）の OPNA（と `OPNASSGEG`）・OPM（OPM4M）・OPNB と、SPFM Light の台の
 `RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）と、SPFM Light の台の `RE1-YM2151` の
 YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00 のマザー（RE1-EXT400 につないだもの）の
@@ -62,6 +62,9 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00
 | `mkopl4vibeg.py` | `patches/opl4vibeg.json`（OPL4 の AWM）を作る。ビブラートの振れと、D2R・DAMP の速さを見る試験 |
 | `opl4vibeg.py` | OPL4 の AWM のビブラートと EG の試験を、鳴らした WAV から測り、候補の見込みと比べる（`compare.py` の代わり。下の「OPL4 の AWM のビブラートと EG の試験」） |
 | `opl4vibegsim.py` | 上の判定を確かめる模型。答えを変えた録音を計算で作る |
+| `mkopl4vibstep.py` | `patches/opl4vibstep.json`（OPL4 の AWM）を作る。ビブラートの段ごとの値と、LFO のリセットの効き方を見る試験 |
+| `opl4vibstep.py` | OPL4 の AWM のビブラートの段の試験を、鳴らした WAV から測り、候補の式と比べる（`compare.py` の代わり。下の「OPL4 の AWM のビブラートの段の試験」） |
+| `opl4vibstepsim.py` | 上の判定を確かめる模型。`opl4vibegsim.py` の模型の LFO を差し替えたもの |
 | `opzref/` | OPZ の試験の判定を描画で確かめる道具。ymfm を直接回すもの（`opzrender.cpp`）と、YM2414-LLE を回して SO・SH1・SH2 を WAV に解くもの（`lle_render.c`・`lle_decode.py`）、パッチを書き込みの時刻表にするもの（`timeline.py`）。組み方は各ファイルの頭 |
 | `sccprobe.ps1` | MGA に 1 命令ずつ送り、Konami SCC のカートリッジの ROM の頭と SCC の窓（波形の RAM）を読み戻す。カートリッジに読み書きが届いているかを見る。実機に送るので、走らせる前に利用者に一声かける |
 | `mkadpcm.py` | `patches/y8950adpcm.json`（Y8950 の ADPCM）を作る。`--image DIR` で、ADPCM の RAM に書く像（正弦波）とカタログを DIR に書く（像はリポジトリに置かない） |
@@ -104,6 +107,7 @@ MSE には外部電源をつなぎ、クロックは自前を選ぶ。録音は 
 | `MSE+MoonSound` | OPL4（FM 部。`--test OPL4`） | `opl4.json` | YMFMEngine |
 | 同上 | OPL4（AWM。`--test OPL4AWM`） | `opl4awm.json` | YMFMEngine |
 | 同上 | OPL4（AWM のビブラートと EG。`--test OPL4VIBEG`） | `opl4vibeg.json` | YMFMEngine |
+| 同上 | OPL4（AWM のビブラートの段。`--test OPL4VIBSTEP`） | `opl4vibstep.json` | YMFMEngine |
 | `MSE+SCC` | SCC（`--test SCC`） | `scc.json` | DSAemuEngine |
 | 同上 | SCC（ミラーの試験。`--test SCCMIRROR`。下の「SCC のミラーの試験」） | `sccmirror.json` | DSAemuEngine |
 | `MSE+SCC+` | SCCP | `sccp.json` | DSAemuEngine |
@@ -631,30 +635,94 @@ py opl4vibeg.py patches\opl4vibeg.json <録音.wav> [<録音2.wav> ...]
 `opl4vibeg.py` の先頭の説明。どの候補にも合わなければ「?」になるので、そのときは区間ごとの測定値を読む。
 録音の山は -3.8〜-5.9dBFS で、飽和は無い（**確認済み**：3 回。MSXBlaster のライン出力から CUBILUX のライン）。
 
-答えの「prop」は、F-number 0 と 200h の 2 点では比例と分かれない、という意味で読む。実チップは F-number の bit9 だけを見て約 1.5 倍にする
-（**確認済み**：`plan.md` の経緯の 2026-12-21）。
+F-number 200h の答えの `bit9 60` は、段の大きさを F-number の bit9 で 1.5 倍して切り捨てる形（60 が 88 になる）。実チップの形
+（**確認済み**：段ごとの値は下の「OPL4 の AWM のビブラートの段の試験」で測った）。`prop 60` は 90 で、2% しか違わない。どちらかを
+F-number のほかの値で確かめるには `OPL4VIBSTEP` を使う。
 
 この試験のパッチは、次の 2 つを守る。破ると、ビブラートや EG の設定が効かないまま音だけは鳴る。
 - 波形番号（08h〜）を書いたら待つ。チップが音色のヘッダを読んで 80h・98h・B0h・C8h・E0h を上書きするため（約 300us 後。
   openMSX の `YMF278.cc` の注記）。波形番号だけを書く 20ms の区間を、音の区間の前に置いてある
-- VR のほかは、キーオンの書き込みで 68h の bit5（LFO のリセット）を 0 にする。openMSX は、1 の間は LFO を止める（同じファイル）。ymfm は
-  キーオンの瞬間にだけ見るので、ymfm の描画ではこの誤りに気づけない
+- VR のほかは、キーオンの書き込みで 68h の bit5（LFO のリセット）を 0 にする。1 の間は LFO が止まる（実チップ。VR で測った）。
+  ymfm-fix の `ed07aa9` より前の ymfm はキーオンの瞬間にだけ見るので、その描画ではこの誤りに気づけない
 
-判定の道具を変えたら、模型と描画の両方で確かめ直す。今の ymfm は小さな振れしか出さないので、±24・±48・±60 の判別は模型で見る。
+判定の道具を変えたら、模型と描画の両方で確かめ直す。ymfm-fix の `ed07aa9` より前の ymfm は小さな振れしか出さないので、±24・±48・±60 の判別は模型で見る。
 
 ```
-py opl4vibegsim.py --check <DIR>                    # 答えを変えた 10 組と、パッチを壊した 2 組。NG の数が 0 であること
+py opl4vibegsim.py --check <DIR>                    # 答えを変えた 11 組と、パッチを壊した 2 組。NG の数が 0 であること
 py control.py <DIR> --only OPL4VIBEG --pcm-catalog <PCM のカタログ> --out <DIR2>
 py opl4vibeg.py patches\opl4vibeg.json <DIR>\out\YMFMEngine_OPL4VIBEG.wav --offline
 ```
 
 確かめたこと（2026-12-21）：
-- 模型（`opl4vibegsim.py`）：振れ 3 通り × 足し算・比例、EG の 1 倍・2 倍、DAMP の選び方 2 通り、LFO のリセットの効き方 2 通り、書き込み 1 件 5ms、途中の 250ms の
+- 模型（`opl4vibegsim.py`）：振れ 3 通り × 足し算・比例、60 の bit9、EG の 1 倍・2 倍、DAMP の選び方 2 通り、LFO のリセットの効き方 2 通り、書き込み 1 件 5ms、途中の 250ms の
   引っかかりで、答えが模型に入れた値と合う。上の 2 つを破ったパッチでは、振れが `none` になる
 - 判別力：ymfm-fix の `8205be6`（EG の直しの前）の描画は `2x`、D が `slow2x`、S が `fast`。`3014b4b`（後）は `1x`、`slow`、`fast`。
-  ビブラートはどちらも、VR も含めて `oct`（今の ymfm の足し方。Octave -1 で ±3 セント）
-- 上の描画は、本物の YRW801 ではなく、同じ番号に同じ周期の矩形波を入れた代用の像で行った。本物の像での描画は**未検証**
-- 実機：3 回とも、全部の群で同じ答えになった（`60`、`prop 60`、`none`、`1x`、`slow`、`slow`。`plan.md` の経緯の 2026-12-21）
+  ビブラートはどちらも、VR も含めて `oct`（直す前の ymfm の足し方。Octave -1 で ±3 セント）。この 2 つの
+  描画は、同じ番号に同じ周期の矩形波を入れた代用の像で行った
+- 本物の YRW801 の像：YMEngine の `e82b7ec` の描画（`control.py`）は、`8205be6` と同じ答え。ymfm-fix の `70cca37` を直接回した描画は、
+  実機と同じ答え。P の区間の大きさの揺れは 0.13dB 以内
+- 実機：3 回とも、全部の群で同じ答えになった（`60`、`bit9 60`、`none`、`1x`、`slow`、`slow`。`plan.md` の経緯の 2026-12-21）
+
+## OPL4 の AWM のビブラートの段の試験
+
+AWM のビブラートは、1 周 64 段の階段で動く。その段ごとの値（F-number に足す量）と、LFO のリセット（68h の bit5）の効き方を
+測る（`patches/opl4vibstep.json`。音の作りは `mkopl4vibstep.py` の先頭の説明）。`OPL4VIBEG` は振れの両端だけを見る試験で、
+深さ 1〜6 と、F-number のどのビットが効くかは、この試験で見る。
+
+- steps（段の値）：LFO のいちばん遅い速さ（1 段が約 93ms）で鳴らし、段ごとの周波数を読む。深さ 7 は F-number 7 通り、深さ 1〜6 は
+  3 通り。深さ 7・4・3 は 1 周の全部も鳴らす
+- mid・rekey・early（LFO の位相）：鳴っている途中で bit5 を立てて下ろす、bit5 を触らずに鳴らし直す、bit5 を下ろしてから間を
+  空けてキーオンする
+- am（トレモロ）：bit5 を立てている間、トレモロも止まるか
+
+```powershell
+py mkopl4vibstep.py   # パッチを作り直すときだけ
+py mkhw.py <RUN_DIR> --port COMn --cartridge MSE+MoonSound --test OPL4VIBSTEP
+# いつもどおり鳴らして録る（約 76 秒。録音は MoonSound のライン出力から）。判定は opl4vibstep.py
+py opl4vibstep.py patches\opl4vibstep.json <録音.wav> [<録音2.wav> ...]
+```
+
+`opl4vibstep.py` は、音ごとの測定値と、式ごとに合わない段の数を出し、最後に 6 つの答えを出す。答えの名前と閾値は
+`opl4vibstep.py` の先頭の説明。音は無音で区切って拾うので、途中で音が欠けた録音では、答えを出さずに止まる。
+
+| 答え | 実チップ | openMSX の形 |
+|---|---|---|
+| 段の値の式 | `chip` | `openmsx` |
+| LFO の刻みの時計 | `free` | `reset` |
+| 鳴っている途中の LFO のリセット | `stop/zero` | `stop/zero` |
+| 鳴らし直した音の LFO | `run` | `run` |
+| リセットを下ろした後の LFO | `run` | `run` |
+| リセットの間のトレモロ | `stop` | `stop` |
+
+実チップの列は録音から測った値（**確認済み**。下の「確かめたこと」）。openMSX の列は、`YMF278.cc` の式と LFO の扱いを模型に入れたときの
+答えで、openMSX の音を録ったものではない（**未検証**）。
+
+時計の `free` は、bit5 が LFO の位置を 0 に戻すだけで、位置を進める時計（速さ 0 で 1023.75 サンプルに 1 回。4 回で 1 段）を止めも
+揃えもしない、という意味。そのため、音の頭の段 0 は、音ごとに 0〜23ms だけ短い（出力の「先行」）。段の値を読むときは、音の頭から
+数えた固定の窓を使わず、段の境目を録音から探す。固定の窓では次の段が混ざる。
+
+この試験のパッチも、`OPL4VIBEG` の節の 2 つ（波形番号の後に待つ、キーオンで bit5 を 0 にする）を守る。音は Octave 0 で鳴らす。
+Octave が高いと、矩形波の高次の倍音が 44.1kHz で折り返して基音のそばに来るため、段の値の読みが濁る。
+
+判定の道具を変えたら、模型と描画の両方で確かめ直す。
+
+```
+py opl4vibstepsim.py <DIR>      # 答えを変えた 17 組と、パッチを壊した 3 組。NG の数が 0 であること。--only 番号 で一部だけ
+py control.py <DIR> --only OPL4VIBSTEP --pcm-catalog <PCM のカタログ> --out <DIR2>
+py opl4vibstep.py patches\opl4vibstep.json <DIR>\out\YMFMEngine_OPL4VIBSTEP.wav
+```
+
+`control.py` は、描いた後の測定に数分かかる（区間が多く、位置合わせの候補が増えるため）。判定に使うのは `out` の WAV だけなので、
+測定の終わりは待たなくてよい。
+
+確かめたこと（2026-12-21）：
+- 模型（`opl4vibstepsim.py`）：段の値の式 4 通り、時計 2 通り、リセットの効き方 4 通り、鳴らし直しの 3 通りで、答えが模型に入れた値と合う。
+  624 段のうち、深さ 4 の段だけを 1 か所 1 ずらした録音では、式の答えが「?」になる。途中の 250ms の引っかかりでは、その音の答えだけが
+  「?」になる
+- 判別力：ymfm-fix の `21c1be3`（直しの前）を直接回した描画は、段の値も LFO も「?」で、トレモロは `run`。`70cca37`（後）は
+  `chip`、`reset`、`stop/zero`、`run`、`run`、`stop` で、時計のほかは実チップと同じ。像は本物の YRW801
+- 実機：このパッチを通しで鳴らした録音は、まだ無い（**未検証**）。同じ書き込みを 2 つの譜面に分けて録ったものを 2 回ずつつなぐと、
+  2 回とも表の実チップの列になり、段の値の整数からの外れは最大 0.05
 
 ## 耳で聞き比べる
 

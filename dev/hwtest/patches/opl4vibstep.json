@@ -1,0 +1,4538 @@
+{
+  "_comment": [
+    "実機の試験用。mkopl4vibstep.py で作る。OPL4 の AWM のビブラートの段の値と、LFO のリセット（68h の bit5）の効き方を見る",
+    "内蔵の波形 ROM（YRW801）の波形 207 を CH0 で鳴らす。音の並びは _opl4vibstep、判定は opl4vibstep.py"
+  ],
+  "_opl4vibstep": [
+    {
+      "name": "d7_f000",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d7_f044",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 68,
+      "hz": 419.9,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d7_f045",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 69,
+      "hz": 420.28,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d7_f155",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 341,
+      "hz": 524.87,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d7_f200",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 512,
+      "hz": 590.62,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d7_f2AB",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 683,
+      "hz": 656.38,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d7_f3FF",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d6_f000",
+      "kind": "steps",
+      "vib": 6,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d6_f200",
+      "kind": "steps",
+      "vib": 6,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 512,
+      "hz": 590.62,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d6_f3FF",
+      "kind": "steps",
+      "vib": 6,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d5_f000",
+      "kind": "steps",
+      "vib": 5,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d5_f200",
+      "kind": "steps",
+      "vib": 5,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 512,
+      "hz": 590.62,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d5_f3FF",
+      "kind": "steps",
+      "vib": 5,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d4_f000",
+      "kind": "steps",
+      "vib": 4,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d4_f200",
+      "kind": "steps",
+      "vib": 4,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 512,
+      "hz": 590.62,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d4_f3FF",
+      "kind": "steps",
+      "vib": 4,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d3_f000",
+      "kind": "steps",
+      "vib": 3,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d3_f200",
+      "kind": "steps",
+      "vib": 3,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 512,
+      "hz": 590.62,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d3_f3FF",
+      "kind": "steps",
+      "vib": 3,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d2_f000",
+      "kind": "steps",
+      "vib": 2,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d2_f200",
+      "kind": "steps",
+      "vib": 2,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 512,
+      "hz": 590.62,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d2_f3FF",
+      "kind": "steps",
+      "vib": 2,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d1_f000",
+      "kind": "steps",
+      "vib": 1,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d1_f200",
+      "kind": "steps",
+      "vib": 1,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 512,
+      "hz": 590.62,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d1_f3FF",
+      "kind": "steps",
+      "vib": 1,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d4_f155",
+      "kind": "steps",
+      "vib": 4,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 341,
+      "hz": 524.87,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "d5_f2AB",
+      "kind": "steps",
+      "vib": 5,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 683,
+      "hz": 656.38,
+      "seq": [
+        [
+          128,
+          1530
+        ]
+      ]
+    },
+    {
+      "name": "full_d7_f3FF",
+      "kind": "steps",
+      "vib": 7,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          5990
+        ]
+      ]
+    },
+    {
+      "name": "full_d4_f3FF",
+      "kind": "steps",
+      "vib": 4,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          5990
+        ]
+      ]
+    },
+    {
+      "name": "full_d3_f3FF",
+      "kind": "steps",
+      "vib": 3,
+      "lfo": 0,
+      "am": 0,
+      "fnum": 1023,
+      "hz": 787.12,
+      "seq": [
+        [
+          128,
+          5990
+        ]
+      ]
+    },
+    {
+      "name": "mid1",
+      "kind": "mid",
+      "vib": 7,
+      "lfo": 1,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          700
+        ],
+        [
+          160,
+          400
+        ],
+        [
+          128,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "rekey1",
+      "kind": "rekey",
+      "vib": 7,
+      "lfo": 1,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          700
+        ],
+        [
+          0,
+          150
+        ],
+        [
+          128,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "early1",
+      "kind": "early",
+      "vib": 7,
+      "lfo": 1,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          0,
+          313
+        ],
+        [
+          128,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "mid2",
+      "kind": "mid",
+      "vib": 7,
+      "lfo": 1,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          610
+        ],
+        [
+          160,
+          400
+        ],
+        [
+          128,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "rekey2",
+      "kind": "rekey",
+      "vib": 7,
+      "lfo": 1,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          610
+        ],
+        [
+          0,
+          150
+        ],
+        [
+          128,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "early2",
+      "kind": "early",
+      "vib": 7,
+      "lfo": 1,
+      "am": 0,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          0,
+          223
+        ],
+        [
+          128,
+          700
+        ]
+      ]
+    },
+    {
+      "name": "am_run",
+      "kind": "am",
+      "vib": 0,
+      "lfo": 7,
+      "am": 7,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          600
+        ]
+      ]
+    },
+    {
+      "name": "am_held",
+      "kind": "am",
+      "vib": 0,
+      "lfo": 7,
+      "am": 7,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          160,
+          600
+        ]
+      ]
+    },
+    {
+      "name": "am_cut",
+      "kind": "am",
+      "vib": 0,
+      "lfo": 7,
+      "am": 7,
+      "fnum": 0,
+      "hz": 393.75,
+      "seq": [
+        [
+          128,
+          390
+        ],
+        [
+          160,
+          300
+        ],
+        [
+          128,
+          400
+        ]
+      ]
+    }
+  ],
+  "sample_rate": 48000,
+  "global": {
+    "note_ms": 800,
+    "rest_ms": 200
+  },
+  "chips": {
+    "OPL4": {
+      "_comment": "初期化は opl4awm.json と同じ（NEW2 を立て、F8h・F9h を 0（最大）にする）",
+      "clock": 33868800,
+      "init": [
+        {
+          "reg": "0x05",
+          "val": "0x03",
+          "port": 1
+        },
+        {
+          "reg": "0xF8",
+          "val": "0x00",
+          "port": 2
+        },
+        {
+          "reg": "0xF9",
+          "val": "0x00",
+          "port": 2
+        }
+      ],
+      "channels": [
+        {
+          "ch": 99,
+          "_comment": "lead (silence)",
+          "init": [],
+          "key_on": [],
+          "key_off": [],
+          "note_ms": 200,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d7_f000",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz d7_f000 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d7_f044",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "419.9Hz d7_f044 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x88",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d7_f045",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "420.3Hz d7_f045 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x8A",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d7_f155",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "524.9Hz d7_f155 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xAA",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x02",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d7_f200",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "590.6Hz d7_f200 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d7_f2AB",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "656.4Hz d7_f2AB #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x56",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x05",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d7_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz d7_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d6_f000",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz d6_f000 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x06",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d6_f200",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "590.6Hz d6_f200 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x06",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d6_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz d6_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x06",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d5_f000",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz d5_f000 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x05",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d5_f200",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "590.6Hz d5_f200 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x05",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d5_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz d5_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x05",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d4_f000",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz d4_f000 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d4_f200",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "590.6Hz d4_f200 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d4_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz d4_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d3_f000",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz d3_f000 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x03",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d3_f200",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "590.6Hz d3_f200 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x03",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d3_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz d3_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x03",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d2_f000",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz d2_f000 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x02",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d2_f200",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "590.6Hz d2_f200 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x02",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d2_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz d2_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x02",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d1_f000",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz d1_f000 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d1_f200",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "590.6Hz d1_f200 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d1_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz d1_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d4_f155",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "524.9Hz d4_f155 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xAA",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x02",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for d5_f2AB",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "656.4Hz d5_f2AB #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x56",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x05",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x05",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 1530,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for full_d7_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz full_d7_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 5990,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for full_d4_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz full_d4_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 5990,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for full_d3_f3FF",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.1Hz full_d3_f3FF #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0xFE",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x07",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x03",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 5990,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for mid1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz mid1 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 700,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz mid1 #1 68h=A0",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xA0",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 400,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz mid1 #2 68h=80",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 700,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for rekey1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz rekey1 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 700,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz rekey1 #1 68h=00",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 150,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz rekey1 #2 68h=80",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 700,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for early1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz early1 #0 68h=00",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 313,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz early1 #1 68h=80",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 700,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for mid2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz mid2 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 610,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz mid2 #1 68h=A0",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xA0",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 400,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz mid2 #2 68h=80",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 700,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for rekey2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz rekey2 #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 610,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz rekey2 #1 68h=00",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 150,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz rekey2 #2 68h=80",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 700,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for early2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz early2 #0 68h=00",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 223,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz early2 #1 68h=80",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 700,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for am_run",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz am_run #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x38",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x07",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 600,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for am_held",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz am_held #0 68h=A0",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x38",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x07",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xA0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 600,
+          "rest_ms": 130
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for am_cut",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz am_cut #0 68h=80",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x38",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x07",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 390,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz am_cut #1 68h=A0",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xA0",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "393.8Hz am_cut #2 68h=80",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 400,
+          "rest_ms": 130
+        }
+      ]
+    }
+  }
+}

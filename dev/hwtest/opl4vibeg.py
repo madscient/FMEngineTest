@@ -12,10 +12,13 @@ V（ビブラート）：区間の音程の 1/1.6〜1.6 倍だけを通した解
     深さ = (1024 + F-number) × (2^(最大/1200) − 2^(最小/1200)) / 2
   を、候補の見込みと比べ、DEPTH_TOL 以内で最も近いものを答えにする。無ければ「?」。正弦の当てはめで説明できる割合が
   FIT_MIN に足りなければ、周期的な振れではないので「?」
-  候補：足し算（F-number によらず 24・48・60）、比例（その (1024 + F-number)/1024 倍）、oct（Octave で桁をずらした後の値に
-  足す今の ymfm。24 / 2^(Octave + 5)。小さいので ±OCT_TOL の単位で比べる）、none（振れが無い）
+  候補：足し算（F-number によらず 24・48・60）、比例（その (1024 + F-number)/1024 倍）、
+  bit9（段の大きさを F-number の bit9 で 1.5 倍してから切り捨てる。60 が 88 になる。実チップの形で、段ごとの値は opl4vibstep.py で
+  測る）、oct（Octave で桁をずらした後の値に
+  足す上流の ymfm。24 / 2^(Octave + 5)。小さいので ±OCT_TOL の単位で比べる）、none（振れが無い）
   見込みのセント（足し算、最小〜最大）：F-number 0 で、24 は -41〜+40、48 は -83〜+79、60 は -105〜+99。200h で、24 は
-  -27〜+27、48 は -55〜+53、60 は -69〜+66。F-number 0 だけでは足し算と比例は分かれず、200h で分かれる
+  -27〜+27、48 は -55〜+53、60 は -69〜+66。F-number 0 だけでは足し算と比例は分かれず、200h で分かれる。60 の比例（90）と
+  bit9（88）は 2% しか違わないが、測定値の回ごとの幅は 0.1% なので、近い方で決まる
 VR（LFO をリセットしたまま）：V と同じに測る。V3 と同じ設定で、68h の bit5 だけを立てたままにした区間。none なら、立っている間
   LFO が止まる（openMSX の形）。V3 と同じ答えなら、止まらない（ymfm の形）
 E（D2R の速さ）：同じ帯域の包絡（dB）の、立ち上がりから HEAD_MS の後、そこから FIT_DB 下か床から FLOOR_DB 上までの傾き。
@@ -115,6 +118,8 @@ def depth_verdict(depth, fit, octave, fnum):
     cand = [(f'add {d}', d) for d in DEPTHS]
     if fnum:
         cand += [(f'prop {d}', d * k) for d in DEPTHS]
+    if fnum >> 9:
+        cand += [('bit9 60', 88)]
     name, want = min(cand, key=lambda x: abs(depth / x[1] - 1))
     if abs(depth / want - 1) <= DEPTH_TOL:
         return name if fnum else name.split()[1]
