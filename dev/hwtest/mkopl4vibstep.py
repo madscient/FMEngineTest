@@ -5,9 +5,11 @@
 
 波形・レジスタの書き方は mkopl4vibeg.py と同じ（波形 207 を CH0 で鳴らす。波形番号だけを書く 20ms の区間を音の前に置く）。
 音はどれも Octave 0 で鳴らし、間を REST_MS の無音で区切る。Octave が高いと、矩形波の高次の倍音が 44.1kHz で折り返して
-基音のそばに来るため、段の値が濁る。音の並びはパッチの "_opl4vibstep" に書く。kind は次のとおり。
+基音のそばに来るため、段の値が濁る。LFO のリセット（68h の bit5）は、波形番号を書く区間の頭で立てておく。オフライン描画は、同じ時刻に
+並んだ書き込みの間に 1 サンプルも進めないので、音の頭で立ててすぐ下ろすと、リセットを見落とすエンジンがある（ymfm-fix の 6f5dd9f より前の
+ymfm）。音の並びはパッチの "_opl4vibstep" に書く。kind は次のとおり。
 
-  steps  LFO の速さ 0（1 段が 4096 サンプル、92.9ms。1 周は 64 段）で鳴らし、段ごとの周波数を読む。名前は d<深さ>_f<F-number>。
+  steps  LFO の速さ 0（1 段が約 93ms。1 周は 64 段）で鳴らし、段ごとの周波数を読む。名前は d<深さ>_f<F-number>。
          段 0〜15 が収まる長さで、深さ 7 は F-number 7 通り、深さ 1〜6 は 0・200h・3FFh、ほかに深さ 4 の 155h と深さ 5 の 2ABh。
          full_ が付くものは 1 周の全部
   mid    LFO の速さ 1 で鳴らし、途中で 68h の bit5（LFO のリセット）を立て、下ろす
@@ -56,7 +58,7 @@ def patch():
     expect = notes_list()
     for n in expect:
         channels.append({"ch": v.CH, "port": 2, "_comment": f"load wave {v.WAVE} for {n['name']}", "init": [],
-                         "key_on": v.LOAD, "key_off": [], "note_ms": v.LOAD_MS, "rest_ms": 0})
+                         "key_on": [v.w(0x68 + v.CH, 0x20)] + v.LOAD, "key_off": [], "note_ms": v.LOAD_MS, "rest_ms": 0})
         init = v.voice(OCTAVE, n['fnum'], vib=n['vib'], lfo=n['lfo']) + [v.w(0xE0 + v.CH, n['am'])]
         for i, (val, ms) in enumerate(n['seq']):
             last = i == len(n['seq']) - 1

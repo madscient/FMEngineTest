@@ -681,6 +681,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -774,6 +779,11 @@
           "_comment": "load wave 207 for d7_f044",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -869,6 +879,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -962,6 +977,11 @@
           "_comment": "load wave 207 for d7_f155",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -1057,6 +1077,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -1150,6 +1175,11 @@
           "_comment": "load wave 207 for d7_f2AB",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -1245,6 +1275,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -1338,6 +1373,11 @@
           "_comment": "load wave 207 for d6_f000",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -1433,6 +1473,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -1526,6 +1571,11 @@
           "_comment": "load wave 207 for d6_f3FF",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -1621,6 +1671,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -1714,6 +1769,11 @@
           "_comment": "load wave 207 for d5_f200",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -1809,6 +1869,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -1902,6 +1967,11 @@
           "_comment": "load wave 207 for d4_f000",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -1997,6 +2067,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -2090,6 +2165,11 @@
           "_comment": "load wave 207 for d4_f3FF",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -2185,6 +2265,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -2278,6 +2363,11 @@
           "_comment": "load wave 207 for d3_f200",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -2373,6 +2463,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -2466,6 +2561,11 @@
           "_comment": "load wave 207 for d2_f000",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -2561,6 +2661,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -2654,6 +2759,11 @@
           "_comment": "load wave 207 for d2_f3FF",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -2749,6 +2859,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -2842,6 +2957,11 @@
           "_comment": "load wave 207 for d1_f200",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -2937,6 +3057,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -3030,6 +3155,11 @@
           "_comment": "load wave 207 for d4_f155",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -3125,6 +3255,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -3218,6 +3353,11 @@
           "_comment": "load wave 207 for full_d7_f3FF",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -3313,6 +3453,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -3407,6 +3552,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -3500,6 +3650,11 @@
           "_comment": "load wave 207 for mid1",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -3627,6 +3782,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -3753,6 +3913,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -3862,6 +4027,11 @@
           "_comment": "load wave 207 for mid2",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
@@ -3989,6 +4159,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -4115,6 +4290,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -4225,6 +4405,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -4319,6 +4504,11 @@
           "init": [],
           "key_on": [
             {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
               "reg": "0x20",
               "val": "0x00",
               "port": 2
@@ -4412,6 +4602,11 @@
           "_comment": "load wave 207 for am_cut",
           "init": [],
           "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
             {
               "reg": "0x20",
               "val": "0x00",
