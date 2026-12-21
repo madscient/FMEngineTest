@@ -208,17 +208,17 @@
   入る。RAS は 9 ビットで数え続け、CAS は RAS A0〜A7 が一周するたびに 1 進む。A8 の端子には RAS A8 がそのまま出る。台の 256Kbit
   DRAM では、32 バイトごとに物理の番地の bit5（RAS A8）と bit6 以上（CAS）が一緒に動く。64Kbit DRAM（A8 を繋がない）から見ると、
   番地は隙間なく並ぶ。CAS A8 と BANK への繰り上がり（8KB より先）は測っていない。照合は作業用の `a8_model.py`（ymfm-fix の記録）
-- 2026-12-14：YMEngine が `extern/ymfm` を上流の `81aec25` からフォークの ymfm-fix `e994e1e` に替えた（YMEngine `f365f74`。YMEngine の
+- 2026-12-14：YMEngine が `extern/ymfm` を上流の `81aec25` からフォークの ymfm-fix `b0c1d2a` に替えた（YMEngine `e08120b`。YMEngine の
   セッションから知らせを受けた）のに合わせ、`opzref/opzrender.cpp` の組み方を、上流の `81aec25` を取り出して組み込む形に直した
   （利用者の了承の後）。模型 `ymfm` と OPZ の README の「判別力」は `81aec25` の振る舞いなので、どの版の ymfm かを文に書いた。
-  「YMFMEngine は OPZ の出力の片側しか出さない」は YMEngine `ed8423d`（2026-11-29）から当てはまらないので消した。
+  「YMFMEngine は OPZ の出力の片側しか出さない」は YMEngine `fa98768`（2026-11-29）から当てはまらないので消した。
   前提：`81aec25` が ymfm-fix の main の履歴に残ること。確認済み（音は出さず、`opzrender.cpp` を 2 つの版で組んで描き、判定の道具に
   `--offline` で通した）：
-  - `OPZKEY`（合った区間 / 違った区間）：`81aec25` は模型 `ymfm` と 35/0、`lle` と 3/32。`e994e1e` は `ymfm` と 3/32、`lle` と 35/0。
-    2 つを一緒に渡すと、記号が違う区間は 33。打ち直しは `81aec25` が D1 で continuous、`e994e1e` が D1・D2 で DAMP
+  - `OPZKEY`（合った区間 / 違った区間）：`81aec25` は模型 `ymfm` と 35/0、`lle` と 3/32。`b0c1d2a` は `ymfm` と 3/32、`lle` と 35/0。
+    2 つを一緒に渡すと、記号が違う区間は 33。打ち直しは `81aec25` が D1 で continuous、`b0c1d2a` が D1・D2 で DAMP
   - `OPMKEY`：2 つの版の WAV がバイトで同じで、模型 `opm` と 35/0
-  - `OPZFREQ`：`81aec25` は LLE 14、both 5、neither 2。`e994e1e` は LLE 16、both 5
-  - `OPZFINE`：回り込む 4 区間は、`81aec25` が nowrap 2（W04・W05）、neither 2（W06・W07）、`e994e1e` が LLE 4。対照の 3 区間は
+  - `OPZFREQ`：`81aec25` は LLE 14、both 5、neither 2。`b0c1d2a` は LLE 16、both 5
+  - `OPZFINE`：回り込む 4 区間は、`81aec25` が nowrap 2（W04・W05）、neither 2（W06・W07）、`b0c1d2a` が LLE 4。対照の 3 区間は
     どちらも both
   - `opzrender.cpp` の頭に書いた組み方のとおりに組んだ exe で描いた `OPZKEY` の WAV が、上の `81aec25` のものとバイトで同じ
   YM2414-LLE は描いていない（このリポジトリの隣に置いていなかった。`lle` は `opzkey.py` の模型のこと）。
@@ -226,7 +226,7 @@
   もので、独立した見本にならない。模型 `ymfm` の側の見本も無くなり、判定の道具が 2 つを分けることを確かめられない
 - 2026-12-14：対照を全部描き直した（利用者の決定）。YMFMEngine と DSAemuEngine の DLL が、前の対照（YMEngine `3600db7`、DSAemuEngine
   `46c2fbe`）から替わったため。DSAemuEngine の DLL は、ソースより古かったので、DSAemuEngine のセッションが `f612489` から組み直した。
-  実行物は `control/binaries.txt`。YMFMEngine.dll のソースは `f365f74`（`a064abb` は文書だけの変更）。`control.py` に、`control/` に
+  実行物は `control/binaries.txt`。YMFMEngine.dll のソースは `e08120b`（`e82b7ec` は文書だけの変更）。`control.py` に、`control/` に
   在る 20 の試験だけを `--only` で渡して `--out` で描き、写した（対照を置いていない試験のものを増やさないため）。
   変わったもの（確認済み：前の対照と CSV・包絡を比べた。37 本）：
   - YMFMEngine は OPLL だけ（15 区間すべて。旋律の 9 音の rms は 0.2dB 以内、アタックは DSAemuEngine と全区間で同じになった。最大の差
@@ -269,7 +269,7 @@
     大きい）。全体の音程の比 1.00000。ピーク -13〜-17dBFS、床 -68.5dBFS
   - `Y8950`（スロット 1 の `RE1-Y8950`）3 回：9/9、印 0。全体の音程の比 1.00001。ピーク約 -6dBFS
 - 2026-12-20：RE1-MB00 のマザーのスロット 1 の `RE1-Y8950` で `Y8950ADPCM` を録った（利用者の依頼）。像は `mkadpcm.py --image` の
-  8192 バイト（sha256 `313352c457a56e8f`）。対照は `control.py --only Y8950ADPCM --out` で描いた（YMFMEngine `a064abb`、DSAemuEngine
+  8192 バイト（sha256 `313352c457a56e8f`）。対照は `control.py --only Y8950ADPCM --out` で描いた（YMFMEngine `e82b7ec`、DSAemuEngine
   `16906c1`、FitomEmuIF `3d16a0f`（作業ツリーに変更あり））。素性：`fitom_hw.dll` FitomHwIF `d7885ba` sha256 `fa95e015079827d3`。
   - 3 回とも `notes.py` で 5/5、`compare.py` の印は 0。全体の音程の比 1.00001（15 点、幅 0.002%）。各音の f0 は対照と 0.01Hz まで
     同じ。A4 の `rel` は -6.0dB（パッチで 12h を半分にした分。対照 -6.1〜-6.0）。ピーク -17.6dBFS、床 -63.5〜-63.7dBFS

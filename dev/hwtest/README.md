@@ -493,7 +493,7 @@ py opzkey.py patches\opmkey.json <録音.wav> [<録音2.wav> ...]
   L と R を入れ替えると `lle` と合う。左右が逆だったのはモジュールの側の事情で、2026-12-06 に利用者が直した（`plan.md` の経緯の
   2026-12-06「OPZ の 20h の bit7 の左右」）。直した後には測り直していない
 - 鳴らない録音（台の別の端子から録ったもの）は、「最初の目印（MARK1）の音が見つからない」と出して判定を使わない
-- ymfm-fix（`e994e1e`。2026-12-14）の OPZ の描画は、模型 `lle` と 35 区間すべてで合い、模型 `ymfm` とは 32 区間で違う。打ち直しは
+- ymfm-fix（`b0c1d2a`。2026-12-14）の OPZ の描画は、模型 `lle` と 35 区間すべてで合い、模型 `ymfm` とは 32 区間で違う。打ち直しは
   2 組とも DAMP（−39.7dB、−40.0dB）。OPM の描画は上流の `81aec25` とバイトで同じ
 
 判定の道具や模型を変えたら、描画で確かめ直す。`opzref/` の道具を組み（各ファイルの頭。YMEngine と YM2414-LLE をこのリポジトリの
@@ -530,7 +530,7 @@ py opzfreq.py patches\opzfreq.json <録音.wav> [<録音2.wav> ...]
 
 確かめたこと（2026-11-29）：
 - 判別力：YM2414-LLE の描画は、21 区間すべてで LLE の見込みに合う（16 区間は LLE だけ、5 区間は両方の見込みが同じ値）。
-  上流の ymfm（`81aec25`）の描画は、MUL = 0・FINE = 8 と FXF = 0・FINE = 8 の 2 区間だけ `neither`。ymfm-fix（`e994e1e`。2026-12-14）の
+  上流の ymfm（`81aec25`）の描画は、MUL = 0・FINE = 8 と FXF = 0・FINE = 8 の 2 区間だけ `neither`。ymfm-fix（`b0c1d2a`。2026-12-14）の
   描画は、21 区間すべてで LLE の見込みに合う
 - 実機の OPZ（3 回）：21 区間すべてで LLE の見込みに合い、判定は 3 回とも同じ
 
@@ -554,7 +554,7 @@ py opzfreq.py patches\opzfine.json <録音.wav> [<録音2.wav> ...]
 確かめたこと（2026-12-06）：
 - 判別力：YM2414-LLE の描画は、回り込む 4 区間で `LLE`、対照の 3 区間で `both`。ymfm の描画は、回り込む 4 区間で `nowrap`、
   対照の 3 区間で `both`。ymfm は ymfm-fix の `main`（`99e68a6`）の `src/` で `opzrender.cpp` を組んだ。上流の ymfm（`81aec25`）で
-  組むと、MUL = 0 の FINE の扱いが違うので、W06・W07 が `neither` になる。ymfm-fix の `e994e1e`（2026-12-14）は FINE の項を回り込ませ、
+  組むと、MUL = 0 の FINE の扱いが違うので、W06・W07 が `neither` になる。ymfm-fix の `b0c1d2a`（2026-12-14）は FINE の項を回り込ませ、
   回り込む 4 区間が `LLE` になるので、回り込まない側の見本には使えない
 - 見込みは、ymfm-fix の `doc/fork/tests/opz/pg_cmp.cpp` が YM2414-LLE の `pg_add` と ymfm の位相の増分から出した周波数と、
   全区間で 0.01Hz まで同じ
