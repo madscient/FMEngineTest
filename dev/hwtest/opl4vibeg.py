@@ -2,8 +2,8 @@
 
     py opl4vibeg.py patches/opl4vibeg.json WAV [WAV ...] [--offline]
 
-位置：MARK1・MARK2 は opzkey.locate() で決める（その間隔から書き込み 1 件の時間も決める）。V と DB・SB は音程で追い直さず、
-  直前の P・DA・SA との差で進める。--offline はオフライン描画の WAV で、時刻表どおりに切る。P・V は、その位置の前後
+位置：MARK1・MARK2 は opzkey.locate() で決める（その間隔から書き込み 1 件の時間も決める）。V・VR と DB・SB は音程で追い直さず、
+  直前の P・DA・SA との差で進める。--offline はオフライン描画の WAV で、時刻表どおりに切る。P・V・VR は、その位置の前後
   RUN_MS で、区間の音程の大きさが最大から RUN_DB 以内に続く範囲を取り直して測る（無音の部分が混ざると、位相の雑音が
   大きな振れに化けるため）。範囲が長さの RUN_MIN に足りなければ「?」
 V（ビブラート）：区間の音程の 1/1.6〜1.6 倍だけを通した解析信号の位相の、SLOPE_MS の間の進みから、瞬間の周波数を出す。
@@ -16,6 +16,8 @@ V（ビブラート）：区間の音程の 1/1.6〜1.6 倍だけを通した解
   足す今の ymfm。24 / 2^(Octave + 5)。小さいので ±OCT_TOL の単位で比べる）、none（振れが無い）
   見込みのセント（足し算、最小〜最大）：F-number 0 で、24 は -41〜+40、48 は -83〜+79、60 は -105〜+99。200h で、24 は
   -27〜+27、48 は -55〜+53、60 は -69〜+66。F-number 0 だけでは足し算と比例は分かれず、200h で分かれる
+VR（LFO をリセットしたまま）：V と同じに測る。V3 と同じ設定で、68h の bit5 だけを立てたままにした区間。none なら、立っている間
+  LFO が止まる（openMSX の形）。V3 と同じ答えなら、止まらない（ymfm の形）
 E（D2R の速さ）：同じ帯域の包絡（dB）の、立ち上がりから HEAD_MS の後、そこから FIT_DB 下か床から FLOOR_DB 上までの傾き。
   見込み：D2R 4 は 8.1dB/s、D2R 8 は 129dB/s（EG を 2 サンプルに 1 回進める。「1x」）。2 倍なら 16.2 と 258（「2x」。直す前の
   ymfm）。RATE_TOL 以内で合うものを答えにする
@@ -198,16 +200,16 @@ def judge_wav(patch, wav, offline):
             continue
         if (on + note[n]) * rate / 1000 > len(m):
             rows.append(dict(name=n, group=g, value=None, text='録音が途中で終わっている', verdict='?'))
-        elif g in ('P', 'MARK', 'V') and (span := sounding(m, rate, e['hz'], on, note[n])) is None:
+        elif g in ('P', 'MARK', 'V', 'VR') and (span := sounding(m, rate, e['hz'], on, note[n])) is None:
             rows.append(dict(name=n, group=g, value=None, text='音が続いていない', verdict='?'))
         elif g in ('P', 'MARK'):
             f = mean_hz(m, rate, e['hz'], *span)
             plain[n] = f
             rows.append(dict(name=n, group=g, text=f"{f:8.2f}Hz（注記に対して {1200 * np.log2(f / e['hz']):+.2f} セント）",
                              verdict='-', value=f))
-        elif g == 'V' and e['plain'] not in plain:
+        elif g in ('V', 'VR') and e['plain'] not in plain:
             rows.append(dict(name=n, group=g, value=None, text=f"対照の {e['plain']} が鳴っていない", verdict='?'))
-        elif g == 'V':
+        elif g in ('V', 'VR'):
             f = plain[e['plain']]
             lo, hi, lf, fit = swing(m, rate, f, *span)
             depth = (1024 + e['fnum']) * (2 ** (hi / 1200) - 2 ** (lo / 1200)) / 2
@@ -238,6 +240,7 @@ def summary(rows):
     n0 = {f'V{i}' for i in (1, 2, 3)}
     return [('ビブラート F-number 0', one(lambda r: r['group'] == 'V' and r['name'] in n0)),
             ('ビブラート F-number 200h', one(lambda r: r['group'] == 'V' and r['name'] not in n0)),
+            ('LFO をリセットしたままの振れ', one(lambda r: r['group'] == 'VR')),
             ('D2R の速さ', one(lambda r: r['group'] == 'E')),
             ('DAMP（D1R の段。対照）', one(lambda r: r['group'] == 'DB')),
             ('DAMP（D2R の段）', one(lambda r: r['group'] == 'SB'))]
@@ -271,7 +274,7 @@ def main():
             vs = [t[i]['verdict'] for t in takes]
             if r['verdict'] != '-' and len(set(vs)) > 1:
                 print(f"  {r['name']:6s} 答えが回ごとに違う：" + ' / '.join(vs))
-        for g, what in (('V', '深さ'), ('E', 'dB/s'), ('DB', '-1〜-11dB の ms'), ('SB', '-1〜-11dB の ms')):
+        for g, what in (('V', '深さ'), ('VR', '深さ'), ('E', 'dB/s'), ('DB', '-1〜-11dB の ms'), ('SB', '-1〜-11dB の ms')):
             for i, r in enumerate(takes[0]):
                 if r['group'] == g:
                     vals = [t[i]['value'] for t in takes]

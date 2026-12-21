@@ -12,11 +12,13 @@ YMFMEngine の値）を CH0 で鳴らす。レート補正なし（RC 15）、AR
         レジスタを書くと消えるので、間を空けてから次の区間の init で書く
   P・V  P は対照（ビブラート無し）、V は同じ音程で深さ 7・LFO の速さ 1（約 2.0Hz）。F-number 0 と 200h のそれぞれを、
         Octave +3・+1・-1 で鳴らす。振れが Octave と F-number でどう変わるかを見る
+  VR    V3（F-number 0・Octave -1）と同じ設定で、68h の bit5（LFO のリセット）を立てたままキーオンする。立っている間 LFO が
+        止まるかを見る。Octave -1 は、今の ymfm の小さな振れでも、止まった場合と分かれるため
   E     DL 0・D1R 0 で、D2R 4（E4）と D2R 8（E8 の 3 回）の減衰。速さを見る
   DA・DB  DAMP を D1R の段（DL 15・D1R 0）で書く。A で鳴らし、B で 68h の bit6 を立てる
   SA・SB  DAMP を D2R の段（DL 0・D2R 0）で書く。DA・DB と交互に 4 回ずつ。−12dB までの速さを見る
 
-68h の bit5（LFO のリセット）は、init で立て、キーオンの書き込みで下ろす。openMSX は、立っている間は LFO を止める
+VR のほかの区間では、68h の bit5 を init で立て、キーオンの書き込みで下ろす。openMSX は、立っている間は LFO を止める
 （YMF278.cc）。opl4awm.json はキーオンでも立てたままなので、その書き方ではビブラートが掛からないことがある。
 見込みの値（どの答えなら何が出るか）は、opl4vibeg.py の先頭の説明。
 """
@@ -63,6 +65,7 @@ def voice(octave, fnum, vib=0, lfo=0, d1r=0, dl=0, d2r=0):
 
 LOAD = [w(0x20 + CH, WAVE >> 8), w(0x08 + CH, WAVE & 0xFF)]
 KEY_ON, KEY_OFF, DAMP = [w(0x68 + CH, 0x80)], [w(0x68 + CH, 0x00)], [w(0x68 + CH, 0xC0)]
+KEY_ON_LFORST = [w(0x68 + CH, 0xA0)]
 
 
 def patch():
@@ -78,11 +81,11 @@ def patch():
     def load(name, f):
         section('LOAD', 'L-' + name, f'load wave {WAVE} for {name}', f, [], LOAD, [], LOAD_MS, 0)
 
-    def tone(group, name, what, octave, fnum, note, rest, off=KEY_OFF, extra=None, **regs):
+    def tone(group, name, what, octave, fnum, note, rest, on=KEY_ON, off=KEY_OFF, extra=None, **regs):
         f = hz(octave, fnum)
         load(name, f)
         section(group, name, f'{f:.1f}Hz {name} oct={octave:+d} fnum=0x{fnum:03X} {what}', f,
-                voice(octave, fnum, **regs), KEY_ON, off, note, rest, octave=octave, fnum=fnum, **(extra or {}))
+                voice(octave, fnum, **regs), on, off, note, rest, octave=octave, fnum=fnum, **(extra or {}))
 
     tone('MARK', 'MARK1', 'plain tone', MARK_OCT, MARK_FNUM, 600, 200)
     n = 0
@@ -92,6 +95,9 @@ def patch():
             tone('P', f'P{n}', 'no vibrato', octave, fnum, 800, 200)
             tone('V', f'V{n}', f'vibrato {VIB}, LFO {LFO}', octave, fnum, 3200, 200, vib=VIB, lfo=LFO,
                  extra=dict(plain=f'P{n}'))
+            if (octave, fnum) == (-1, 0):
+                tone('VR', 'VR1', f'vibrato {VIB}, LFO {LFO}, LFO reset held', octave, fnum, 3200, 200, on=KEY_ON_LFORST,
+                     vib=VIB, lfo=LFO, extra=dict(plain=f'P{n}'))
     for d2r, note, count in E_CASES:
         for i in range(count):
             tone('E', f'E{d2r}-{i + 1}', f'D2R {d2r}', E_OCT, E_FNUM, note, 200, d2r=d2r, extra=dict(d2r=d2r))
@@ -103,7 +109,7 @@ def patch():
             section(g + 'B', b, f'{f:.1f}Hz {b} {what}', f, [], DAMP, KEY_OFF, DAMP_B_MS, 200, before=a)
     tone('MARK', 'MARK2', 'plain tone', MARK_OCT, MARK_FNUM, 600, 200)
     return {
-        "_comment": ["実機の試験用。mkopl4vibeg.py で作る。OPL4 の AWM のビブラートの振れ（P・V）、D2R の速さ（E）、DAMP の速さ（D・S）を見る",
+        "_comment": ["実機の試験用。mkopl4vibeg.py で作る。OPL4 の AWM のビブラートの振れ（P・V・VR）、D2R の速さ（E）、DAMP の速さ（D・S）を見る",
                      f"内蔵の波形 ROM（YRW801）の波形 {WAVE} を CH0 で鳴らす。区間の群は _opl4vibeg、判定は opl4vibeg.py"],
         "_opl4vibeg": expect,
         "sample_rate": 48000,

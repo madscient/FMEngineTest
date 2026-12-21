@@ -2,6 +2,7 @@
 
     py opl4vibegsim.py --check RUN_DIR                 答えを変えた組を全部作り、opl4vibeg.py の答えと突き合わせる
     py opl4vibegsim.py OUT.wav [--depth 24|48|60|now|0] [--law add|prop] [--eg 1|2] [--damp level|stage]
+                               [--lforst hold|keyon]
                                [--write-ms MS] [--sleep-ms MS] [--hitch-ms MS] [--load-ms MS] [--patch PATCH] [--clean]
 
 レジスタの書き込みはパッチのものをそのまま通すので、パッチの書き方の誤り（波形番号の後の待ちが足りない、LFO を
@@ -10,7 +11,8 @@
 模型が持つもの：
   波形    56 サンプルで 1 周する矩形波（対照の YMFMEngine の 393.75Hz に合わせた。YRW801 の中身は使わない）
   ヘッダ  08h を書いてから --load-ms（既定 0.3ms）後に、80h・98h・B0h・C8h・E0h を HEADER の値で上書きする
-  LFO     68h の bit5 が 1 の間は止まり、0 で最初から進む。速さ 1 は 12/2^18 周期/サンプル（ymfm の刻み）
+  LFO     速さ 1 は 12/2^18 周期/サンプル（ymfm の刻み）。68h の bit5 は、--lforst hold なら 1 の間 LFO を止め、0 で最初から
+          進む（openMSX の形）。keyon なら、キーオンの瞬間に最初に戻すだけ（ymfm の形）
   振れ    --depth の F-number の単位。24 と 48 は ymfm の 7bit の三角波、60 は openMSX の注記の 16 段の階段。now は、今の
           ymfm の足し方（Octave で桁をずらした後の値に足す）。--law prop は F-number に比例させる
   EG      速さは、マニュアルの DAMP の時間（−12dB まで 256 サンプル。openMSX の注記）を速さ 48 とし、4 段ごとに倍。最大の
@@ -54,9 +56,9 @@ class Voice:
         if reg == 0x08:
             self.pending = int(self.o['load_ms'] * FS / 1000)
         elif reg == 0x68:
-            if val & 0x20:
-                self.lfo = 0
             on = bool(val & 0x80)
+            if val & 0x20 and (self.o['lforst'] == 'hold' or on and not self.key):
+                self.lfo = 0
             if on and not self.key:
                 self.pos, self.att, self.stage = 0.0, 0.0, 'D1'
             elif self.key and not on:
@@ -87,7 +89,7 @@ class Voice:
         i = np.arange(n)
         step = np.full(n, (1024 + fnum) * 2.0 ** (octave - 11))      # Octave 0・F-number 0 で 0.5
         vib = g(0x80, 0) & 7
-        running = not g(0x68, 0) & 0x20
+        running = self.o['lforst'] == 'keyon' or not g(0x68, 0) & 0x20
         if running:
             c = self.lfo + i * LFO_STEPS[(g(0x80, 0) >> 3) & 7]
             self.lfo = int((self.lfo + n * LFO_STEPS[(g(0x80, 0) >> 3) & 7]) % (1 << 18))
@@ -179,21 +181,23 @@ def make(patch, o, path, clean=False, seed=1, rec=None):
     recsim.write_wav(path, y, rate)
 
 
-BASE = dict(depth=48, law='add', eg=1, damp='level', load_ms=0.3, write_ms=1.0, sleep_ms=5.0, hitch_ms=0.0)
+BASE = dict(depth=48, law='add', eg=1, damp='level', lforst='hold', load_ms=0.3, write_ms=1.0, sleep_ms=5.0, hitch_ms=0.0)
 # (名前, 模型の答え, パッチの壊し方, 見込みの答え〔summary() の順〕)
 CASES = [
-    ('24 足し算', dict(depth=24), None, ['24', 'add 24', '1x', 'slow', 'slow']),
-    ('48 足し算', dict(depth=48), None, ['48', 'add 48', '1x', 'slow', 'slow']),
-    ('60 足し算', dict(depth=60), None, ['60', 'add 60', '1x', 'slow', 'slow']),
-    ('24 比例', dict(depth=24, law='prop'), None, ['24', 'prop 24', '1x', 'slow', 'slow']),
-    ('48 比例、EG 2 倍', dict(depth=48, law='prop', eg=2), None, ['48', 'prop 48', '2x', 'slow2x', 'slow2x']),
-    ('60 比例、DAMP は段で選ぶ', dict(depth=60, law='prop', damp='stage'), None, ['60', 'prop 60', '1x', 'slow', 'fast']),
-    ('今の ymfm の足し方、EG 2 倍、DAMP は段で選ぶ', dict(depth='now', eg=2, damp='stage'), None,
-     ['oct', 'oct', '2x', 'slow2x', 'fast']),
-    ('振れない', dict(depth=0), None, ['none', 'none', '1x', 'slow', 'slow']),
+    ('24 足し算', dict(depth=24), None, ['24', 'add 24', 'none', '1x', 'slow', 'slow']),
+    ('48 足し算、リセットは止めない', dict(depth=48, lforst='keyon'), None, ['48', 'add 48', '48', '1x', 'slow', 'slow']),
+    ('60 足し算', dict(depth=60), None, ['60', 'add 60', 'none', '1x', 'slow', 'slow']),
+    ('24 比例', dict(depth=24, law='prop'), None, ['24', 'prop 24', 'none', '1x', 'slow', 'slow']),
+    ('48 比例、EG 2 倍', dict(depth=48, law='prop', eg=2), None, ['48', 'prop 48', 'none', '2x', 'slow2x', 'slow2x']),
+    ('60 比例、DAMP は段で選ぶ、リセットは止めない', dict(depth=60, law='prop', damp='stage', lforst='keyon'), None,
+     ['60', 'prop 60', '60', '1x', 'slow', 'fast']),
+    ('今の ymfm の足し方、EG 2 倍、DAMP は段で選ぶ', dict(depth='now', eg=2, damp='stage', lforst='keyon'), None,
+     ['oct', 'oct', 'oct', '2x', 'slow2x', 'fast']),
+    ('振れない', dict(depth=0), None, ['none', 'none', 'none', '1x', 'slow', 'slow']),
     ('書き込みが遅い（5ms）、眠りが 15ms まで伸びる', dict(depth=60, write_ms=5.0, sleep_ms=15.0), None,
-     ['60', 'add 60', '1x', 'slow', 'slow']),
-    ('途中で 250ms 引っかかる', dict(depth='now', hitch_ms=250.0, damp='stage'), None, ['oct', 'oct', '1x', 'slow', 'fast']),
+     ['60', 'add 60', 'none', '1x', 'slow', 'slow']),
+    ('途中で 250ms 引っかかる', dict(depth='now', hitch_ms=250.0, damp='stage'), None,
+     ['oct', 'oct', 'none', '1x', 'slow', 'fast']),
     ('壊す：波形番号の後を待たない', dict(load_ms=15.0), 'nowait', None),
     ('壊す：LFO をリセットしたまま', dict(), 'lforst', None),
 ]
@@ -233,7 +237,7 @@ def check(run):
             name, over, how, want = CASES[i]
             if want is None:
                 # 壊したパッチは、正しいパッチの答えと違わなければならない
-                good = ['48', 'add 48', '1x', 'slow', 'slow']
+                good = ['48', 'add 48', 'none', '1x', 'slow', 'slow']
                 ok = got != good
             else:
                 ok = got == want
@@ -252,6 +256,7 @@ def main():
     ap.add_argument('--law', default='add', choices=['add', 'prop'])
     ap.add_argument('--eg', type=int, default=1, choices=[1, 2])
     ap.add_argument('--damp', default='level', choices=['level', 'stage'])
+    ap.add_argument('--lforst', default='hold', choices=['hold', 'keyon'])
     ap.add_argument('--write-ms', type=float, default=1.0)
     ap.add_argument('--sleep-ms', type=float, default=5.0)
     ap.add_argument('--hitch-ms', type=float, default=0.0)
@@ -261,7 +266,7 @@ def main():
     a = ap.parse_args()
     if a.check:
         sys.exit(1 if check(a.out) else 0)
-    o = dict(depth=a.depth if a.depth == 'now' else int(a.depth), law=a.law, eg=a.eg, damp=a.damp,
+    o = dict(depth=a.depth if a.depth == 'now' else int(a.depth), law=a.law, eg=a.eg, damp=a.damp, lforst=a.lforst,
              write_ms=a.write_ms, load_ms=a.load_ms, sleep_ms=a.sleep_ms, hitch_ms=a.hitch_ms)
     make(a.patch, o, a.out, a.clean)
 

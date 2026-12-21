@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "実機の試験用。mkopl4vibeg.py で作る。OPL4 の AWM のビブラートの振れ（P・V）、D2R の速さ（E）、DAMP の速さ（D・S）を見る",
+    "実機の試験用。mkopl4vibeg.py で作る。OPL4 の AWM のビブラートの振れ（P・V・VR）、D2R の速さ（E）、DAMP の速さ（D・S）を見る",
     "内蔵の波形 ROM（YRW801）の波形 207 を CH0 で鳴らす。区間の群は _opl4vibeg、判定は opl4vibeg.py"
   ],
   "_opl4vibeg": [
@@ -100,6 +100,21 @@
       "label": "196.9Hz V3 oct=-1 fnum=0x000 vibrato 7, LFO 1",
       "group": "V",
       "name": "V3",
+      "hz": 196.88,
+      "octave": -1,
+      "fnum": 0,
+      "plain": "P3"
+    },
+    {
+      "label": "load wave 207 for VR1",
+      "group": "LOAD",
+      "name": "L-VR1",
+      "hz": 196.88
+    },
+    {
+      "label": "196.9Hz VR1 oct=-1 fnum=0x000 vibrato 7, LFO 1, LFO reset held",
+      "group": "VR",
+      "name": "VR1",
       "hz": 196.88,
       "octave": -1,
       "fnum": 0,
@@ -1081,6 +1096,95 @@
             {
               "reg": "0x68",
               "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3200,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for VR1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "196.9Hz VR1 oct=-1 fnum=0x000 vibrato 7, LFO 1, LFO reset held",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xA0",
               "port": 2
             }
           ],
