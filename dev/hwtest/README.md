@@ -11,7 +11,7 @@ FitomHwIF のプラグイン（`fitom_hw.dll`）で鳴らし、エミュレー�
 - **推測** — 根拠を一行添える
 
 この手順を実機と本物の録音で通したのは、MSE 単体の OPLL、`MSE+FM-PAC` の OPLL、`MSE+FS-CA1` と `MSE+AudioWave` の Y8950 の FM 部、
-直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM と、SPFM FM の塔
+直挿しの `Y8960` の 5 チップ（OPM はミキサーを下げて）、`MSE+MoonSound`（MSXBlaster）の OPL4 の FM 部と AWM（`OPL4AWM`・`OPL4VIBEG`）と、SPFM FM の塔
 （3000000 bps の版）の OPNA（と `OPNASSGEG`）・OPM（OPM4M）・OPNB と、SPFM Light の台の
 `RE1-YM2608`（OPNA）・`RE1-YM3812_3526`（YM3812）・`RE1-Y8950`（Y8950 の FM 部）と、SPFM Light の台の `RE1-YM2151` の
 YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00 のマザー（RE1-EXT400 につないだもの）の
@@ -629,8 +629,10 @@ py opl4vibeg.py patches\opl4vibeg.json <録音.wav> [<録音2.wav> ...]
 
 `opl4vibeg.py` は、区間ごとの測定値と、合った候補の名前を出し、最後に群ごとの答えを 6 行で出す。候補の名前と閾値は
 `opl4vibeg.py` の先頭の説明。どの候補にも合わなければ「?」になるので、そのときは区間ごとの測定値を読む。
-録音の大きさは `OPL4AWM` と同じ利得で足りる見込み（**推測**：`OPL4AWM` の対照の矩形波を TL 0 に直すと約 -16dBFS で、同じ対照の
-いちばん大きいリコーダーの -15dBFS に近い）。
+録音の山は -3.8〜-5.9dBFS で、飽和は無い（**確認済み**：3 回。MSXBlaster のライン出力から CUBILUX のライン）。
+
+答えの「prop」は、F-number 0 と 200h の 2 点では比例と分かれない、という意味で読む。実チップは F-number の bit9 だけを見て約 1.5 倍にする
+（**確認済み**：`plan.md` の経緯の 2026-12-21）。
 
 この試験のパッチは、次の 2 つを守る。破ると、ビブラートや EG の設定が効かないまま音だけは鳴る。
 - 波形番号（08h〜）を書いたら待つ。チップが音色のヘッダを読んで 80h・98h・B0h・C8h・E0h を上書きするため（約 300us 後。
@@ -651,7 +653,8 @@ py opl4vibeg.py patches\opl4vibeg.json <DIR>\out\YMFMEngine_OPL4VIBEG.wav --offl
   引っかかりで、答えが模型に入れた値と合う。上の 2 つを破ったパッチでは、振れが `none` になる
 - 判別力：ymfm-fix の `8205be6`（EG の直しの前）の描画は `2x`、D が `slow2x`、S が `fast`。`3014b4b`（後）は `1x`、`slow`、`fast`。
   ビブラートはどちらも、VR も含めて `oct`（今の ymfm の足し方。Octave -1 で ±3 セント）
-- 上の描画は、本物の YRW801 ではなく、同じ番号に同じ周期の矩形波を入れた代用の像で行った。本物の像での描画と、実機は**未検証**
+- 上の描画は、本物の YRW801 ではなく、同じ番号に同じ周期の矩形波を入れた代用の像で行った。本物の像での描画は**未検証**
+- 実機：3 回とも、全部の群で同じ答えになった（`60`、`prop 60`、`none`、`1x`、`slow`、`slow`。`plan.md` の経緯の 2026-12-21）
 
 ## 耳で聞き比べる
 
