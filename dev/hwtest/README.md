@@ -59,6 +59,9 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00
 | `opzfreq.py` | OPZ の周波数の試験を、鳴らした WAV から測り、2 つの見込みと比べる（`compare.py` の代わり。下の「OPZ の周波数の試験」と「OPZ の FINE の項の回り込みの試験」） |
 | `mkssgeg.py` | `patches/opnassgeg.json`（OPNA）を作る。SSG-EG の反転して保持するモードと、鳴っている途中の書き換えを見る試験 |
 | `ssgeg.py` | OPNA の SSG-EG の試験を、鳴らした WAV から測り、2 つの見込みと比べる（`compare.py` の代わり。下の「OPNA の SSG-EG の試験」） |
+| `mkopl4vibeg.py` | `patches/opl4vibeg.json`（OPL4 の AWM）を作る。ビブラートの振れと、D2R・DAMP の速さを見る試験 |
+| `opl4vibeg.py` | OPL4 の AWM のビブラートと EG の試験を、鳴らした WAV から測り、候補の見込みと比べる（`compare.py` の代わり。下の「OPL4 の AWM のビブラートと EG の試験」） |
+| `opl4vibegsim.py` | 上の判定を確かめる模型。答えを変えた録音を計算で作る |
 | `opzref/` | OPZ の試験の判定を描画で確かめる道具。ymfm を直接回すもの（`opzrender.cpp`）と、YM2414-LLE を回して SO・SH1・SH2 を WAV に解くもの（`lle_render.c`・`lle_decode.py`）、パッチを書き込みの時刻表にするもの（`timeline.py`）。組み方は各ファイルの頭 |
 | `sccprobe.ps1` | MGA に 1 命令ずつ送り、Konami SCC のカートリッジの ROM の頭と SCC の窓（波形の RAM）を読み戻す。カートリッジに読み書きが届いているかを見る。実機に送るので、走らせる前に利用者に一声かける |
 | `mkadpcm.py` | `patches/y8950adpcm.json`（Y8950 の ADPCM）を作る。`--image DIR` で、ADPCM の RAM に書く像（正弦波）とカタログを DIR に書く（像はリポジトリに置かない） |
@@ -100,6 +103,7 @@ MSE には外部電源をつなぎ、クロックは自前を選ぶ。録音は 
 | `MSE+Makoto` | OPNA | `opna.json`（8000000 Hz） | YMFMEngine、FmGenEngine |
 | `MSE+MoonSound` | OPL4（FM 部。`--test OPL4`） | `opl4.json` | YMFMEngine |
 | 同上 | OPL4（AWM。`--test OPL4AWM`） | `opl4awm.json` | YMFMEngine |
+| 同上 | OPL4（AWM のビブラートと EG。`--test OPL4VIBEG`） | `opl4vibeg.json` | YMFMEngine |
 | `MSE+SCC` | SCC（`--test SCC`） | `scc.json` | DSAemuEngine |
 | 同上 | SCC（ミラーの試験。`--test SCCMIRROR`。下の「SCC のミラーの試験」） | `sccmirror.json` | DSAemuEngine |
 | `MSE+SCC+` | SCCP | `sccp.json` | DSAemuEngine |
@@ -224,7 +228,7 @@ py mkhw.py <作業用のディレクトリ> --interface RE1 --description "<デ�
 （`control/<エンジン>_<試験の名前>.csv`）に使う。ふつうはチップ名と同じで、違うのは塔の OPM（`OPM4M`）、OPL4 の AWM
 （`OPL4AWM`）、RE:Birth のモジュールの OPN と OPN2（`OPN_8M`・`OPN_4M`・`OPN2_8M`。クロックを名前に持つ）。塔の OPM は SFG と Y8960 の OPM（3579545 Hz）とクロックが違うので、パッチと対照を分けている。
 `opm4m.json` は `opm.json` と書き込みが同じで、クロックと注記の周波数だけが違う（音程は 4000000 / 3579545 倍の 292〜585Hz）。
-OPL4 は FM 部と AWM の試験が同じチップとクロックなので、`mkhw.py` で `--test` を書いて選ぶ（書かないと止まる）。
+OPL4 は FM 部と AWM の 3 つの試験が同じチップとクロックなので、`mkhw.py` で `--test` を書いて選ぶ（書かないと止まる）。
 
 `opl4awm.json` は、内蔵の波形 ROM の 6 音色（オルガン、フルート、リコーダー、クラリネット、矩形波、クワイア）を 1 音ずつ
 鳴らす。波形番号と音程・音量の校正値は FITOM_X の音色表、レジスタの値の式と書き込みの並びは FITOM_X の AWM の運転手と同じ。
@@ -602,6 +606,50 @@ py ssgeg.py patches\opnassgeg.json <DIR>\r_ymfm.wav <DIR>\r_nuked.wav --offline
 - 実機の OPNA（SPFM FM の塔の YM2608、3 回）：H は 3 回とも 100 音符を拾い、消える音符が 32・22・23（どの音符かは回ごとに違う）。
   W は 3 回とも W1〜W3 が `nuked`、W4 が `both`（上りの割合は、下りで 0.00〜0.08、上りで 0.90〜0.94）。どちらも Nuked-OPN2 の側で、
   今の ymfm とは違う。塔の書き込みは 1 件 5.2〜5.6ms で、W の A の頭は MARK からの見込みより 150〜670ms 遅れた
+
+## OPL4 の AWM のビブラートと EG の試験
+
+AWM（YMF278B の PCM 部）の、ビブラートの振れの大きさと、減衰の速さを測る（`patches/opl4vibeg.json`。値と区間の作りは
+`mkopl4vibeg.py` の先頭の説明）。どの区間も、内蔵の波形 ROM の矩形波（波形 207）を CH0 で鳴らす。
+
+- P・V（ビブラート）：深さ 7・LFO の速さ 1 の振れを、同じ音程でビブラート無しの P に対するセントで測る。F-number 0 と 200h を、
+  Octave +3・+1・-1 で鳴らす。振れの大きさ（F-number の単位で ±24・±48・±60）と、F-number に足すのか比例するのかを見る
+- E（減衰）：D2R 4 と 8 の速さ。EG が 2 サンプルに 1 回進むなら 8.1 と 129dB/s、毎サンプルなら 16.2 と 258dB/s
+- D・S（DAMP）：D1R の段（D。対照）と D2R の段（S）で DAMP を書き、-12dB までの速さを見る。遅い段を通れば 5.8ms、通らなければ
+  0.7ms
+
+```powershell
+py mkopl4vibeg.py   # パッチを作り直すときだけ
+py mkhw.py <RUN_DIR> --port COMn --cartridge MSE+MoonSound --test OPL4VIBEG
+# いつもどおり鳴らして録る（約 40 秒。録音は MoonSound のライン出力から）。判定は opl4vibeg.py
+py opl4vibeg.py patches\opl4vibeg.json <録音.wav> [<録音2.wav> ...]
+```
+
+`opl4vibeg.py` は、区間ごとの測定値と、合った候補の名前を出し、最後に群ごとの答えを 5 行で出す。候補の名前と閾値は
+`opl4vibeg.py` の先頭の説明。どの候補にも合わなければ「?」になるので、そのときは区間ごとの測定値を読む。
+録音の大きさは `OPL4AWM` と同じ利得で足りる見込み（**推測**：`OPL4AWM` の対照の矩形波を TL 0 に直すと約 -16dBFS で、同じ対照の
+いちばん大きいリコーダーの -15dBFS に近い）。
+
+この試験のパッチは、次の 2 つを守る。破ると、ビブラートや EG の設定が効かないまま音だけは鳴る。
+- 波形番号（08h〜）を書いたら待つ。チップが音色のヘッダを読んで 80h・98h・B0h・C8h・E0h を上書きするため（約 300us 後。
+  openMSX の `YMF278.cc` の注記）。波形番号だけを書く 20ms の区間を、音の区間の前に置いてある
+- キーオンの書き込みで、68h の bit5（LFO のリセット）を 0 にする。openMSX は、1 の間は LFO を止める（同じファイル）。ymfm は
+  キーオンの瞬間にだけ見るので、ymfm の描画ではこの誤りに気づけない
+
+判定の道具を変えたら、模型と描画の両方で確かめ直す。今の ymfm は小さな振れしか出さないので、±24・±48・±60 の判別は模型で見る。
+
+```
+py opl4vibegsim.py --check <DIR>                    # 答えを変えた 10 組と、パッチを壊した 2 組。NG の数が 0 であること
+py control.py <DIR> --only OPL4VIBEG --pcm-catalog <PCM のカタログ> --out <DIR2>
+py opl4vibeg.py patches\opl4vibeg.json <DIR>\out\YMFMEngine_OPL4VIBEG.wav --offline
+```
+
+確かめたこと（2026-12-21）：
+- 模型（`opl4vibegsim.py`）：振れ 3 通り × 足し算・比例、EG の 1 倍・2 倍、DAMP の選び方 2 通り、書き込み 1 件 5ms、途中の 250ms の
+  引っかかりで、答えが模型に入れた値と合う。上の 2 つを破ったパッチでは、振れが `none` になる
+- 判別力：ymfm-fix の `8205be6`（EG の直しの前）の描画は `2x`、D が `slow2x`、S が `fast`。`3014b4b`（後）は `1x`、`slow`、`fast`。
+  ビブラートはどちらも `oct`（今の ymfm の足し方。Octave -1 で ±3 セント）
+- 上の描画は、本物の YRW801 ではなく、同じ番号に同じ周期の矩形波を入れた代用の像で行った。本物の像での描画と、実機は**未検証**
 
 ## 耳で聞き比べる
 

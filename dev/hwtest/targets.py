@@ -43,6 +43,8 @@ TARGETS = {
     'OPZFINE': ('opzfine', None, ['YMFMEngine']),
     # OPNA の SSG-EG の、反転して保持するモードと鳴っている途中の書き換えを見る（mkssgeg.py。判定は ssgeg.py）
     'OPNASSGEG': ('opnassgeg', None, ['YMFMEngine']),
+    # OPL4 の AWM のビブラートの振れと、D2R・DAMP の速さを見る（mkopl4vibeg.py。判定は opl4vibeg.py）
+    'OPL4VIBEG': ('opl4vibeg', None, ['YMFMEngine']),
     # RE:Birth のモジュール (RE1・RE4・SPFM Light)
     'OPN_8M':  ('opn_8m',  'opn',  ['YMFMEngine', 'FmGenEngine']),
     'OPN_4M':  ('opn_4m',  'opn',  ['YMFMEngine', 'FmGenEngine']),
@@ -69,6 +71,7 @@ PATCH_CHIP = {
     'OPZFREQ': 'OPZ',  # OPZ の周波数の試験
     'OPZFINE': 'OPZ',  # OPZ の FINE の項の回り込みの試験
     'OPNASSGEG': 'OPNA',  # OPNA の SSG-EG の試験
+    'OPL4VIBEG': 'OPL4',  # OPL4 の AWM のビブラートと EG の試験
     'OPN_8M': 'OPN',    # RE1-YM2203 のオシレータ (利用者の情報)
     'OPN_4M': 'OPN',    # 同じモジュールのオシレータを 4MHz に替えたとき (替えられる、という利用者の情報)
     'OPN2_8M': 'OPN2',  # RE1-YM2612/3438 と、RE1-YMF288M+ に載せた OPN2L (利用者の情報)
@@ -93,11 +96,12 @@ HW_PATCH_CHIP = {
 # 像はリポジトリに置かず、control.py・listen.py の --pcm-catalog で渡す
 MEMORY = {
     'OPL4AWM': ['OPL4AWM'],  # 内蔵の波形 ROM (YRW801)
+    'OPL4VIBEG': ['OPL4AWM'],
     'Y8950ADPCM': ['ADPCM-B'],  # mkadpcm.py --image で作る
 }
 
 # 実機でも、プラグインが HWPlugin_Init でチップの RAM に像を書くもの (試験の名前 -> PCM カタログのキー)。
-# mkhw.py の --pcm-catalog で渡す。内蔵の ROM (OPL4AWM) は書かないので入れない
+# mkhw.py の --pcm-catalog で渡す。内蔵の ROM (OPL4AWM・OPL4VIBEG) は書かないので入れない
 HW_MEMORY = {
     'Y8950ADPCM': ['ADPCM-B'],
 }

@@ -1,0 +1,2919 @@
+{
+  "_comment": [
+    "実機の試験用。mkopl4vibeg.py で作る。OPL4 の AWM のビブラートの振れ（P・V）、D2R の速さ（E）、DAMP の速さ（D・S）を見る",
+    "内蔵の波形 ROM（YRW801）の波形 207 を CH0 で鳴らす。区間の群は _opl4vibeg、判定は opl4vibeg.py"
+  ],
+  "_opl4vibeg": [
+    {
+      "label": "load wave 207 for MARK1",
+      "group": "LOAD",
+      "name": "L-MARK1",
+      "hz": 935.16
+    },
+    {
+      "label": "935.2Hz MARK1 oct=+1 fnum=0x0C0 plain tone",
+      "group": "MARK",
+      "name": "MARK1",
+      "hz": 935.16,
+      "octave": 1,
+      "fnum": 192
+    },
+    {
+      "label": "load wave 207 for P1",
+      "group": "LOAD",
+      "name": "L-P1",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz P1 oct=+3 fnum=0x000 no vibrato",
+      "group": "P",
+      "name": "P1",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "load wave 207 for V1",
+      "group": "LOAD",
+      "name": "L-V1",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz V1 oct=+3 fnum=0x000 vibrato 7, LFO 1",
+      "group": "V",
+      "name": "V1",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0,
+      "plain": "P1"
+    },
+    {
+      "label": "load wave 207 for P2",
+      "group": "LOAD",
+      "name": "L-P2",
+      "hz": 787.5
+    },
+    {
+      "label": "787.5Hz P2 oct=+1 fnum=0x000 no vibrato",
+      "group": "P",
+      "name": "P2",
+      "hz": 787.5,
+      "octave": 1,
+      "fnum": 0
+    },
+    {
+      "label": "load wave 207 for V2",
+      "group": "LOAD",
+      "name": "L-V2",
+      "hz": 787.5
+    },
+    {
+      "label": "787.5Hz V2 oct=+1 fnum=0x000 vibrato 7, LFO 1",
+      "group": "V",
+      "name": "V2",
+      "hz": 787.5,
+      "octave": 1,
+      "fnum": 0,
+      "plain": "P2"
+    },
+    {
+      "label": "load wave 207 for P3",
+      "group": "LOAD",
+      "name": "L-P3",
+      "hz": 196.88
+    },
+    {
+      "label": "196.9Hz P3 oct=-1 fnum=0x000 no vibrato",
+      "group": "P",
+      "name": "P3",
+      "hz": 196.88,
+      "octave": -1,
+      "fnum": 0
+    },
+    {
+      "label": "load wave 207 for V3",
+      "group": "LOAD",
+      "name": "L-V3",
+      "hz": 196.88
+    },
+    {
+      "label": "196.9Hz V3 oct=-1 fnum=0x000 vibrato 7, LFO 1",
+      "group": "V",
+      "name": "V3",
+      "hz": 196.88,
+      "octave": -1,
+      "fnum": 0,
+      "plain": "P3"
+    },
+    {
+      "label": "load wave 207 for P4",
+      "group": "LOAD",
+      "name": "L-P4",
+      "hz": 4725.0
+    },
+    {
+      "label": "4725.0Hz P4 oct=+3 fnum=0x200 no vibrato",
+      "group": "P",
+      "name": "P4",
+      "hz": 4725.0,
+      "octave": 3,
+      "fnum": 512
+    },
+    {
+      "label": "load wave 207 for V4",
+      "group": "LOAD",
+      "name": "L-V4",
+      "hz": 4725.0
+    },
+    {
+      "label": "4725.0Hz V4 oct=+3 fnum=0x200 vibrato 7, LFO 1",
+      "group": "V",
+      "name": "V4",
+      "hz": 4725.0,
+      "octave": 3,
+      "fnum": 512,
+      "plain": "P4"
+    },
+    {
+      "label": "load wave 207 for P5",
+      "group": "LOAD",
+      "name": "L-P5",
+      "hz": 1181.25
+    },
+    {
+      "label": "1181.2Hz P5 oct=+1 fnum=0x200 no vibrato",
+      "group": "P",
+      "name": "P5",
+      "hz": 1181.25,
+      "octave": 1,
+      "fnum": 512
+    },
+    {
+      "label": "load wave 207 for V5",
+      "group": "LOAD",
+      "name": "L-V5",
+      "hz": 1181.25
+    },
+    {
+      "label": "1181.2Hz V5 oct=+1 fnum=0x200 vibrato 7, LFO 1",
+      "group": "V",
+      "name": "V5",
+      "hz": 1181.25,
+      "octave": 1,
+      "fnum": 512,
+      "plain": "P5"
+    },
+    {
+      "label": "load wave 207 for P6",
+      "group": "LOAD",
+      "name": "L-P6",
+      "hz": 295.31
+    },
+    {
+      "label": "295.3Hz P6 oct=-1 fnum=0x200 no vibrato",
+      "group": "P",
+      "name": "P6",
+      "hz": 295.31,
+      "octave": -1,
+      "fnum": 512
+    },
+    {
+      "label": "load wave 207 for V6",
+      "group": "LOAD",
+      "name": "L-V6",
+      "hz": 295.31
+    },
+    {
+      "label": "295.3Hz V6 oct=-1 fnum=0x200 vibrato 7, LFO 1",
+      "group": "V",
+      "name": "V6",
+      "hz": 295.31,
+      "octave": -1,
+      "fnum": 512,
+      "plain": "P6"
+    },
+    {
+      "label": "load wave 207 for E4-1",
+      "group": "LOAD",
+      "name": "L-E4-1",
+      "hz": 836.72
+    },
+    {
+      "label": "836.7Hz E4-1 oct=+1 fnum=0x040 D2R 4",
+      "group": "E",
+      "name": "E4-1",
+      "hz": 836.72,
+      "octave": 1,
+      "fnum": 64,
+      "d2r": 4
+    },
+    {
+      "label": "load wave 207 for E8-1",
+      "group": "LOAD",
+      "name": "L-E8-1",
+      "hz": 836.72
+    },
+    {
+      "label": "836.7Hz E8-1 oct=+1 fnum=0x040 D2R 8",
+      "group": "E",
+      "name": "E8-1",
+      "hz": 836.72,
+      "octave": 1,
+      "fnum": 64,
+      "d2r": 8
+    },
+    {
+      "label": "load wave 207 for E8-2",
+      "group": "LOAD",
+      "name": "L-E8-2",
+      "hz": 836.72
+    },
+    {
+      "label": "836.7Hz E8-2 oct=+1 fnum=0x040 D2R 8",
+      "group": "E",
+      "name": "E8-2",
+      "hz": 836.72,
+      "octave": 1,
+      "fnum": 64,
+      "d2r": 8
+    },
+    {
+      "label": "load wave 207 for E8-3",
+      "group": "LOAD",
+      "name": "L-E8-3",
+      "hz": 836.72
+    },
+    {
+      "label": "836.7Hz E8-3 oct=+1 fnum=0x040 D2R 8",
+      "group": "E",
+      "name": "E8-3",
+      "hz": 836.72,
+      "octave": 1,
+      "fnum": 64,
+      "d2r": 8
+    },
+    {
+      "label": "load wave 207 for DA1",
+      "group": "LOAD",
+      "name": "L-DA1",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz DA1 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+      "group": "DA",
+      "name": "DA1",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz DB1 DAMP in the D1R stage",
+      "group": "DB",
+      "name": "DB1",
+      "hz": 3150.0,
+      "before": "DA1"
+    },
+    {
+      "label": "load wave 207 for SA1",
+      "group": "LOAD",
+      "name": "L-SA1",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz SA1 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+      "group": "SA",
+      "name": "SA1",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz SB1 DAMP in the D2R stage",
+      "group": "SB",
+      "name": "SB1",
+      "hz": 3150.0,
+      "before": "SA1"
+    },
+    {
+      "label": "load wave 207 for DA2",
+      "group": "LOAD",
+      "name": "L-DA2",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz DA2 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+      "group": "DA",
+      "name": "DA2",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz DB2 DAMP in the D1R stage",
+      "group": "DB",
+      "name": "DB2",
+      "hz": 3150.0,
+      "before": "DA2"
+    },
+    {
+      "label": "load wave 207 for SA2",
+      "group": "LOAD",
+      "name": "L-SA2",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz SA2 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+      "group": "SA",
+      "name": "SA2",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz SB2 DAMP in the D2R stage",
+      "group": "SB",
+      "name": "SB2",
+      "hz": 3150.0,
+      "before": "SA2"
+    },
+    {
+      "label": "load wave 207 for DA3",
+      "group": "LOAD",
+      "name": "L-DA3",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz DA3 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+      "group": "DA",
+      "name": "DA3",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz DB3 DAMP in the D1R stage",
+      "group": "DB",
+      "name": "DB3",
+      "hz": 3150.0,
+      "before": "DA3"
+    },
+    {
+      "label": "load wave 207 for SA3",
+      "group": "LOAD",
+      "name": "L-SA3",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz SA3 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+      "group": "SA",
+      "name": "SA3",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz SB3 DAMP in the D2R stage",
+      "group": "SB",
+      "name": "SB3",
+      "hz": 3150.0,
+      "before": "SA3"
+    },
+    {
+      "label": "load wave 207 for DA4",
+      "group": "LOAD",
+      "name": "L-DA4",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz DA4 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+      "group": "DA",
+      "name": "DA4",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz DB4 DAMP in the D1R stage",
+      "group": "DB",
+      "name": "DB4",
+      "hz": 3150.0,
+      "before": "DA4"
+    },
+    {
+      "label": "load wave 207 for SA4",
+      "group": "LOAD",
+      "name": "L-SA4",
+      "hz": 3150.0
+    },
+    {
+      "label": "3150.0Hz SA4 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+      "group": "SA",
+      "name": "SA4",
+      "hz": 3150.0,
+      "octave": 3,
+      "fnum": 0
+    },
+    {
+      "label": "3150.0Hz SB4 DAMP in the D2R stage",
+      "group": "SB",
+      "name": "SB4",
+      "hz": 3150.0,
+      "before": "SA4"
+    },
+    {
+      "label": "load wave 207 for MARK2",
+      "group": "LOAD",
+      "name": "L-MARK2",
+      "hz": 935.16
+    },
+    {
+      "label": "935.2Hz MARK2 oct=+1 fnum=0x0C0 plain tone",
+      "group": "MARK",
+      "name": "MARK2",
+      "hz": 935.16,
+      "octave": 1,
+      "fnum": 192
+    }
+  ],
+  "sample_rate": 48000,
+  "global": {
+    "note_ms": 800,
+    "rest_ms": 200
+  },
+  "chips": {
+    "OPL4": {
+      "_comment": "初期化は opl4awm.json と同じ（NEW2 を立て、F8h・F9h を 0（最大）にする）",
+      "clock": 33868800,
+      "init": [
+        {
+          "reg": "0x05",
+          "val": "0x03",
+          "port": 1
+        },
+        {
+          "reg": "0xF8",
+          "val": "0x00",
+          "port": 2
+        },
+        {
+          "reg": "0xF9",
+          "val": "0x00",
+          "port": 2
+        }
+      ],
+      "channels": [
+        {
+          "ch": 99,
+          "_comment": "lead (silence)",
+          "init": [],
+          "key_on": [],
+          "key_off": [],
+          "note_ms": 200,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for MARK1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "935.2Hz MARK1 oct=+1 fnum=0x0C0 plain tone",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x80",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x11",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 600,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for P1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz P1 oct=+3 fnum=0x000 no vibrato",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 800,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for V1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz V1 oct=+3 fnum=0x000 vibrato 7, LFO 1",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3200,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for P2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.5Hz P2 oct=+1 fnum=0x000 no vibrato",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x10",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 800,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for V2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "787.5Hz V2 oct=+1 fnum=0x000 vibrato 7, LFO 1",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x10",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3200,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for P3",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "196.9Hz P3 oct=-1 fnum=0x000 no vibrato",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 800,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for V3",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "196.9Hz V3 oct=-1 fnum=0x000 vibrato 7, LFO 1",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3200,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for P4",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "4725.0Hz P4 oct=+3 fnum=0x200 no vibrato",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x34",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 800,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for V4",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "4725.0Hz V4 oct=+3 fnum=0x200 vibrato 7, LFO 1",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x34",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3200,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for P5",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "1181.2Hz P5 oct=+1 fnum=0x200 no vibrato",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x14",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 800,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for V5",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "1181.2Hz V5 oct=+1 fnum=0x200 vibrato 7, LFO 1",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x14",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3200,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for P6",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "295.3Hz P6 oct=-1 fnum=0x200 no vibrato",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0xF4",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 800,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for V6",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "295.3Hz V6 oct=-1 fnum=0x200 vibrato 7, LFO 1",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0xF4",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x0F",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3200,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for E4-1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "836.7Hz E4-1 oct=+1 fnum=0x040 D2R 4",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x80",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x10",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x04",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 3500,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for E8-1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "836.7Hz E8-1 oct=+1 fnum=0x040 D2R 8",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x80",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x10",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x08",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 500,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for E8-2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "836.7Hz E8-2 oct=+1 fnum=0x040 D2R 8",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x80",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x10",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x08",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 500,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for E8-3",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "836.7Hz E8-3 oct=+1 fnum=0x040 D2R 8",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x80",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x10",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x08",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 500,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for DA1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DA1 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DB1 DAMP in the D1R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for SA1",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SA1 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SB1 DAMP in the D2R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for DA2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DA2 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DB2 DAMP in the D1R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for SA2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SA2 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SB2 DAMP in the D2R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for DA3",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DA3 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DB3 DAMP in the D1R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for SA3",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SA3 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SB3 DAMP in the D2R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for DA4",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DA4 oct=+3 fnum=0x000 before DAMP in the D1R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz DB4 DAMP in the D1R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for SA4",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SA4 oct=+3 fnum=0x000 before DAMP in the D2R stage",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x30",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 300,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "3150.0Hz SB4 DAMP in the D2R stage",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0xC0",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 100,
+          "rest_ms": 200
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "load wave 207 for MARK2",
+          "init": [],
+          "key_on": [
+            {
+              "reg": "0x20",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x08",
+              "val": "0xCF",
+              "port": 2
+            }
+          ],
+          "key_off": [],
+          "note_ms": 20,
+          "rest_ms": 0
+        },
+        {
+          "ch": 0,
+          "port": 2,
+          "_comment": "935.2Hz MARK2 oct=+1 fnum=0x0C0 plain tone",
+          "init": [
+            {
+              "reg": "0x68",
+              "val": "0x20",
+              "port": 2
+            },
+            {
+              "reg": "0x50",
+              "val": "0x01",
+              "port": 2
+            },
+            {
+              "reg": "0x20",
+              "val": "0x80",
+              "port": 2
+            },
+            {
+              "reg": "0x38",
+              "val": "0x11",
+              "port": 2
+            },
+            {
+              "reg": "0x80",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0x98",
+              "val": "0xF0",
+              "port": 2
+            },
+            {
+              "reg": "0xB0",
+              "val": "0x00",
+              "port": 2
+            },
+            {
+              "reg": "0xC8",
+              "val": "0xFF",
+              "port": 2
+            },
+            {
+              "reg": "0xE0",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "key_on": [
+            {
+              "reg": "0x68",
+              "val": "0x80",
+              "port": 2
+            }
+          ],
+          "key_off": [
+            {
+              "reg": "0x68",
+              "val": "0x00",
+              "port": 2
+            }
+          ],
+          "note_ms": 600,
+          "rest_ms": 200
+        }
+      ]
+    }
+  }
+}
