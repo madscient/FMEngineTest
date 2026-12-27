@@ -684,6 +684,16 @@ def show_range(d):
     total('塗られた範囲（スロットかチャンネル × 回）', score, takes)
 
 
+def between_ms(e):
+    """1ms ごとの音量の列が、大きい音（−3 dB まで）と小さい音（+6 dB まで）の間を通る時間。小さい音は録音の雑音に近く、落ち着いた
+    後にも数 dB 外れる点が出るので、着いた後の点は見ない"""
+    a, b = e[:5].mean(), e[-40:].mean()
+    loud, quiet = e > max(a, b) - 3, e < min(a, b) + 6
+    before, after = (loud, quiet) if a > b else (quiet, loud)
+    i = int(np.flatnonzero(after & (np.arange(len(e)) >= 5))[0])
+    return i - int(np.flatnonzero(before[:i])[-1]) - 1
+
+
 def show_ramp(d):
     print('[速さ] 1/8 段あたりの標本数。見込みは (00h の値 + 1)')
     for n in SPEEDS:
@@ -699,15 +709,12 @@ def show_ramp(d):
                 row.append(f'{c.name} {EIGHTH_DB * FS_CHIP / abs(p[0]):.2f}（外れ {off:.1f} dB）')
             print(f'    {n:02X}h {seg}  見込み {n + 1}：' + '、'.join(row))
     core, takes = load(d, 'direct')
-    print('[b7=0] 変わる前と後の音量と、変わり始めてから 3 dB 以内に収まるまで')
+    print('[b7=0] 変わる前と後の音量と、その間を通る時間（1ms の窓の数）')
     for seg in [n for n in build('direct').seg if n != MARKED]:
         row = []
         for c in (*core.values(), *takes):
-            e, t = band(c.cut(seg, -.01, -.02), c.fs, 3520, .001)
-            a, b = e[:5].mean(), e[-40:].mean()
-            i, j = np.flatnonzero(abs(e - b) > 3), np.flatnonzero(abs(e - a) > 3)
-            took = max(t[min(i.max() + 1, len(t) - 1)] - t[j.min()], 0) * 1000
-            row.append(f'{c.name} {a - c.ref:.1f}→{b - c.ref:.1f} dB {took:.0f} ms')
+            e = band(c.cut(seg, -.01, -.02), c.fs, 3520, .001)[0] - c.ref
+            row.append(f'{c.name} {e[:5].mean():.1f}→{e[-40:].mean():.1f} dB {between_ms(e)} ms')
         print(f'    {seg}：' + '、'.join(row))
     core, takes = load(d, 'stop')
     print('[止まる位置] 直に 16 と書いた音量との差（dB。6 回の平均 ± 標準偏差）')
