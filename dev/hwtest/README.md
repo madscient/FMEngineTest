@@ -66,6 +66,8 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00
 | `opl4vibstep.py` | OPL4 の AWM のビブラートの段の試験を、鳴らした WAV から測り、候補の式と比べる（`compare.py` の代わり。下の「OPL4 の AWM のビブラートの段の試験」） |
 | `opl4vibstepsim.py` | 上の判定を確かめる模型。`opl4vibegsim.py` の模型の LFO を差し替えたもの |
 | `opzref/` | OPZ の試験の判定を描画で確かめる道具。ymfm を直接回すもの（`opzrender.cpp`）と、YM2414-LLE を回して SO・SH1・SH2 を WAV に解くもの（`lle_render.c`・`lle_decode.py`）、パッチを書き込みの時刻表にするもの（`timeline.py`）。組み方は各ファイルの頭 |
+| `opptest.py` | OPP のテストレジスタと TL の動きの試験。見込みの描画、実機で鳴らして録ること、判定までを 1 本で行う（下の「OPP のテストレジスタと TL の動きの試験」）。`take` は実機に送るので、走らせる前に利用者に一声かける |
+| `oppref/` | 上の試験の見込みを描く道具。Nuked-OPM と YM2151-LLE に書き込みの列を通すもの（`oppsim.c`）。組み方はファイルの頭 |
 | `sccprobe.ps1` | MGA に 1 命令ずつ送り、Konami SCC のカートリッジの ROM の頭と SCC の窓（波形の RAM）を読み戻す。カートリッジに読み書きが届いているかを見る。実機に送るので、走らせる前に利用者に一声かける |
 | `mkadpcm.py` | `patches/y8950adpcm.json`（Y8950 の ADPCM）を作る。`--image DIR` で、ADPCM の RAM に書く像（正弦波）とカタログを DIR に書く（像はリポジトリに置かない） |
 | `adpcmrb.ps1` | MGA に 1 命令ずつ送り、Y8950 の ADPCM の RAM に像の頭を書いて読み戻す（`-Mode` で書き方を選ぶ。`MSE+FS-CA1`・`MSE+AudioWave` の構成で、スロットは `-Slot`）。`-Ramp` で像の代わりに 00 01 02 … を書く。`-ReadReg08` で、`$08` をその値にしてもう一度読み戻し、`$08` = 00 の読み戻しと頭の 128 バイトを並べる（02 で 64Kbit DRAM の番地の数え方を見る）。実機に送るので、走らせる前に利用者に一声かける |
@@ -181,6 +183,7 @@ name）。録音は台の音声出力から取る（利用者の情報。端子�
 | 同上（YM2414 に差し替えたもの） | OPZ（`--chip OPZ --test OPZKEY`） | | `OPZKEY` | YMFMEngine |
 | 同上（YM2414 に差し替えたもの） | OPZ（周波数の試験。`--chip OPZ --test OPZFREQ`） | | `OPZFREQ` | YMFMEngine |
 | 同上（YM2414 に差し替えたもの） | OPZ（FINE の項の回り込みの試験。`--chip OPZ --test OPZFINE`） | | `OPZFINE` | YMFMEngine |
+| 同上（YM2164 に差し替えたもの） | OPP（`mkhw.py` は使わない。下の「OPP のテストレジスタと TL の動きの試験」） | | | |
 
 RE1-MB00GS のマザー（`--interface RE1`）は、SPFM Light と同じモジュールの定義（上の表）で鳴らす。ポートの代わりに、マザーの
 FT245R の EEPROM のデスクリプションを `--description` で書く（プロファイルの `description`）。スロットは `--re1-slot`（0〜15。
@@ -568,6 +571,43 @@ py opzfreq.py patches\opzfine.json <録音.wav> [<録音2.wav> ...]
   全区間で 0.01Hz まで同じ
 - 実機の OPZ（3 回）：回り込む 4 区間すべてで LLE の見込みに合い（比 1.0000）、対照の 3 区間は `both`。判定は 3 回とも同じ。
   実チップも FINE の項を 20 ビットで回り込ませる
+
+## OPP のテストレジスタと TL の動きの試験
+
+YM2164（OPP）だけにある 2 つの働きを測り、Nuked-OPM と YM2151-LLE の見込みと比べる。
+
+- テストレジスタ（09h）の b4 で塗られる値と範囲。2 つのコアで値が違う（Nuked-OPM `f209e6e` は 00h、YM2151-LLE `76f3f10` は FFh）
+- TL の動き。TL（60h〜7Fh）を b7=1 で書くと、00h〜07h の速さで少しずつ動く
+
+`mkhw.py`・`FMEngineTest.exe`・`compare.py` は使わない。キーオンや書き込みからの時刻ごとの音量で判定するが、FMEngineTest は書き込みを
+送った時刻を残さず、遅れも積もるため、`opptest.py` が `fitom_hw.dll` を直に呼び、時刻表どおりに書いて、送った時刻を残す。録音の道具はほかの試験と同じ（`tones-mga.ps1` の `-RecordOnly`）で、`opptest.py` が走らせる。
+曲の部分と、それぞれで見るものは `opptest.py` の先頭の説明にある。
+
+```powershell
+# 1 回だけ：コアを組み（oppref/oppsim.c の頭。YM2151-LLE をこのリポジトリの隣に置く）、見込みを描く（約 1 分半）
+py opptest.py model <DIR>\oppsim.exe <DIR>\run
+# 実機に送る。走らせる前に利用者に一声かける。--device は録音の取り込み口の名前の一部（tones-mga.ps1 -ListDevices で出る）
+py opptest.py take <DIR>\run --port COMn --device <名前> --light-slot 0
+py opptest.py show <DIR>\run
+```
+
+先に `id` を読む。`YM2164` と出なければ、載っているチップか、書き込みの届き方が違うので、ほかの結果を使わない。「塗らない音（対照）」に
+「合わない」が出た回も使わない。塗った音は、`YM2151-LLE` と合えば FFh、`Nuked-OPM` と合えば 00h、`塗らない` と合えば塗られていない。
+Nuked-OPM の塗る値が直った版で組むと、2 つの見込みは同じになる（nukeykt/Nuked-OPM の issue 19）。
+
+- FFh と合っても、全ビットが 1 とは限らない。`py opptest.py fine <DIR>\oppsim.exe` が、1 つ小さい値を見分けられるレジスタと、見分けられない
+  レジスタ（00h〜07h・TL・AR・D1R・D2R・D1L・RR）を出す
+- 台を開くときのリセットのコマンド（FEh）はスロットを指定しない。もう 1 つのスロットを使っている人がいないことを確かめてから走らせる
+- 混んだ PC では書き込みが遅れる。遅れた回は自動で捨てて録り直すが、5 回続けて遅れると止まる。ほかの重い処理が終わってから走らせる
+
+確かめたこと（2026-12-27）：
+- 判別力：コアの描画に雑音を足した WAV を録音として渡すと、Nuked-OPM の描画は `Nuked-OPM` と、YM2151-LLE の描画は `YM2151-LLE` と、
+  塗らない描画は `塗らない` と、全区間で合う（CON・FB など、00h と塗らないが同じ音になる 5 区間は両方と合う）。YM2151 として描いたものは、
+  `id` で `YM2151` になる
+- 実機の YM2164（3 回）：塗った音は 19 区間とも `YM2151-LLE` とだけ合い、対照は 2 つのコアと合う。範囲は、KC の 8 チャンネルと MUL の
+  32 スロットの全部。TL の動きは 2 つのコアと同じ。この録音は、`opptest.py` にまとめる前の道具で録った（書き込みの列は同じで、曲の終わりか
+  頭の、鳴っていない鍵を離す 1 件だけが違う）
+- **未検証**：`take` で実機を鳴らすこと。書き込みを記録する偽のプラグインでは、中身が曲と同じで、時刻のずれは 1.1ms 以内
 
 ## OPNA の SSG-EG の試験
 
