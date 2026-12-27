@@ -1,4 +1,4 @@
-// ymfm に、時刻表どおりの書き込みを流して、48kHz モノラルの float を書く。pgstop.py と dt2key.py の model が呼ぶ。
+// ymfm に、時刻表どおりの書き込みを流して、48kHz モノラルの float を書く。pgstop.py・dt2key.py・csmkey.py の model が呼ぶ。
 //
 //   ymfmsim CHIP PLAN.txt OUT.f32      PLAN は「秒 番地(16 進) 値(16 進)」の行
 //
@@ -17,10 +17,30 @@
 
 struct ev { double t; unsigned a, d; };
 
+// タイマーを標本の刻みで進める。CSM は、あふれで鳴る
+struct host : ymfm::ymfm_interface
+{
+	double left[2] = { -1, -1 };
+	void ymfm_set_timer(uint32_t n, int32_t clocks) override { left[n] = clocks; }
+	void run(double clocks)
+	{
+		for (uint32_t n = 0; n < 2; n++)
+		{
+			if (left[n] < 0 || (left[n] -= clocks) > 0)
+				continue;
+			double const over = left[n];
+			left[n] = -1;
+			m_engine->engine_timer_expired(n);
+			if (left[n] >= 0)
+				left[n] += over;
+		}
+	}
+};
+
 template<class Chip>
 static int play(std::vector<ev> const &e, uint32_t clock, double gain, char const *out)
 {
-	ymfm::ymfm_interface intf;
+	host intf;
 	Chip chip(intf);
 	chip.reset();
 	double const fs = chip.sample_rate(clock);
@@ -38,6 +58,7 @@ static int play(std::vector<ev> const &e, uint32_t clock, double gain, char cons
 			chip.write(hi, uint8_t(e[k].a));
 			chip.write(hi + 1, uint8_t(e[k].d));
 		}
+		intf.run(clock / fs);
 		chip.generate(&o, 1);
 		cur = 0;
 		for (int i = 0; i < int(Chip::OUTPUTS) && i <= (right ? 5 : 0); i++)
