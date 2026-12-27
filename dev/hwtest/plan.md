@@ -445,4 +445,6 @@
   - 確認済み：OPM・OPP・OPZ の書き込みの列は、録音に使ったときの道具と同じ（最後に 1 区間を足した）。同じ録音 6 本を通した集計の数字も同じ
     （録音は `fitom_hw.dll` が FitomHwIF `ef6a924`（sha256 d4c1c7d6868a4d1d）、`tones-mga.ps1` が sha256 4be6b328920a1b36）。
     `pgref/ymfmsim.cpp` の描画は、`pgstop.py` の 9 種と `dt2key.py` の 3 種で、タイマーを足す前と 1 バイトも違わない
-  - OPN・OPL の曲は、ymfm の描画でだけ通した（**未検証**）
+  - 同じ日に、SPFM Light の台の `RE1-YM2608` で 6 回、`RE1-YM3812_3526`（YM3812）で 3 回録った（`fitom_hw.dll` と `tones-mga.ps1` は上と同じ）。
+    混んだ PC で書き込みが最大 1.3 秒遅れたので、遅れた区間を外して録り足した。YM3526・Y8950・YM2164 の曲は、ymfm の描画でだけ通した
+    （**未検証**）
