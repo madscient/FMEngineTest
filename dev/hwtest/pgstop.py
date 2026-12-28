@@ -3,6 +3,7 @@
     py pgstop.py plan CHIP                         書き込みの列を出す
     py pgstop.py synth CHIP DIR                    見込みの 3 通り（reset・freeze・none）を計算で描き、判定に通す
     py pgstop.py model CHIP YMFMSIM DIR            ymfm に同じ書き込みを流し、判定に通す（YMFMSIM は pgref/ymfmsim.cpp を組んだ exe）
+                                                   --takes N で、書き込みの時刻を揺らした N 本を、録音と同じ名前で DIR に置く
     py pgstop.py take CHIP DIR --port COMn --device NAME [--slot 0] [--takes 3]
                                                    実機で鳴らし、録音を DIR に置く。走らせる前に利用者に一声かける
     py pgstop.py show CHIP WAV ...                 録音 1 本ずつの、区間ごとの測定値
@@ -89,15 +90,20 @@ class Y8950:
 class OPLL:
     # ユーザー音色は 1 つしか無く、倍率はチャンネルごとに変えられない。3 倍は F ナンバーで作る（145 と 435）
     clock, test, stop, other = 3579545, 0x0F, 0x04, 0x08
-    module, mga, fnum, block = None, ('MSE', 'MSE/OPLL'), 145, 5
+    module, mga, re1, fnum, block = None, ('MSE', 'MSE/OPLL'), 'RE1-YM2413', 145, 5
     f1 = fnum * 2 ** (block - 1) * (clock / 72) / 2 ** 18
     CH = (0, 8)                              # CH1 と CH9
+
+    @staticmethod
+    def pitch(c, block, fnum, flags=0):
+        """音程と、2xh の上位（b4 がキー、b5 がサスティン）。2xh を後に書く"""
+        return [(0x10 + c, fnum & 255), (0x20 + c, flags | block << 1 | fnum >> 8)]
 
     @classmethod
     def init(cls):
         ev = [(cls.test, 0), (0x0E, 0), (0x00, 0x21), (0x01, 0x21), (0x02, 0x3F), (0x03, 0), (0x04, 0), (0x05, 0xF0), (0x06, 0x0F), (0x07, 0x0F)]
         for c, mul in zip(cls.CH, (1, 3)):
-            ev += [(0x30 + c, 0), (0x10 + c, cls.fnum * mul & 255), (0x20 + c, cls.block << 1 | cls.fnum * mul >> 8)]
+            ev += [(0x30 + c, 0)] + cls.pitch(c, cls.block, cls.fnum * mul)
         return ev
 
     @classmethod
@@ -106,7 +112,15 @@ class OPLL:
 
     @classmethod
     def key(cls, i, on):
-        return [(0x20 + cls.CH[i], (0x10 if on else 0) | cls.block << 1 | cls.fnum * (1, 3)[i] >> 8)]
+        return cls.pitch(cls.CH[i], cls.block, cls.fnum * (1, 3)[i], 0x10 if on else 0)[1:]
+
+
+class OPLL2(OPLL):
+    module, alt = 'RE1-YM2413', 'OPLL2'      # YM2420。モジュールの石を替えて測る
+
+    @staticmethod
+    def pitch(c, block, fnum, flags=0):
+        return [(0x10 + c, block << 5 | fnum >> 4), (0x20 + c, flags | fnum & 15)]
 
 
 class OPL2(Y8950):
@@ -179,7 +193,7 @@ class OPZ(OPM):
         return [(0x40 + r, 0x80), (0xC0 + r, 0x20)]
 
 
-CHIPS = {'opna': OPNA, 'y8950': Y8950, 'opll': OPLL, 'opl2': OPL2, 'opl': OPL, 'opl4': OPL4, 'opm': OPM, 'opp': OPP, 'opz': OPZ}
+CHIPS = {'opna': OPNA, 'y8950': Y8950, 'opll': OPLL, 'opll2': OPLL2, 'opl2': OPL2, 'opl': OPL, 'opl4': OPL4, 'opm': OPM, 'opp': OPP, 'opz': OPZ}
 
 
 def build(C):
@@ -387,8 +401,9 @@ def cmd_one(song, a):
     k32.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint]
     late = []
     with tempfile.TemporaryDirectory() as tmp:
-        if C.module:
-            pl = opptest.Plugin(Path(a.plugin_dir), a.port, {'slot': a.slot, 'module': C.module, **({'chip': C.alt} if hasattr(C, 'alt') else {})})
+        module = C.re1 if a.re1 else C.module
+        if module:
+            pl = opptest.Plugin(Path(a.plugin_dir), a.port, {'slot': a.slot, 'module': module, **({'chip': C.alt} if hasattr(C, 'alt') else {})})
         else:
             pl = Mga(Path(a.plugin_dir), a.port, *C.mga)
         try:
@@ -432,6 +447,8 @@ def cmd_one(song, a):
 
 def cmd_take(song, a):
     out, repos = Path(a.dir), Path(a.repos)
+    if a.re1 and not hasattr(CHIPS[a.chip], 're1'):
+        sys.exit(f'--re1 は {a.chip} には無い')
     out.mkdir(parents=True, exist_ok=True)
     hwif = Path(a.plugin_repo) if a.plugin_repo else repos / 'FitomHwIF'
     plugin_dir = Path(a.plugin_dir) if a.plugin_dir else hwif / 'build' / 'Release'
@@ -453,7 +470,7 @@ def cmd_take(song, a):
         while (out / f'{song.name}_{a.chip}_{n}.wav').exists():
             n += 1
         r = subprocess.run([sys.executable, song.file, 'one', a.chip, str(out), '--take', str(n), '--port', a.port, '--device', a.device,
-                            '--slot', str(a.slot), '--plugin-dir', str(plugin_dir), '--recorder', str(rec)]).returncode
+                            '--slot', str(a.slot), '--plugin-dir', str(plugin_dir), '--recorder', str(rec)] + ['--re1'] * a.re1).returncode
         if r != 0:
             sys.exit(f'{n} 回目が録れない（{r}）')
 
@@ -468,14 +485,23 @@ def cmd_plan(song, a):
 def cmd_model(song, a):
     C, out = CHIPS[a.chip], Path(a.dir)
     out.mkdir(parents=True, exist_ok=True)
-    plan, raw = out / f'{song.name}_{a.chip}.txt', out / f'{song.name}_{a.chip}.f32'
-    plan.write_text(''.join(f'{t:.6f} {r:x} {v:x}\n' for t, r, v in song.build(C)[0]))
-    subprocess.run([str(Path(a.ymfmsim).resolve()), a.chip, str(plan), str(raw)], check=True)
-    x = np.fromfile(raw, '<f4').astype(float) * song.model_gain
-    raw.unlink()
-    path = out / f'{song.name}_{a.chip}_model.wav'
-    save(path, np.clip(x + np.random.default_rng(1).normal(0, 1e-3, len(x)), -1, 1))
-    song.judge(C, path)
+    ev = song.build(C)[0]
+    for n in range(1, a.takes + 1) if a.takes else ('model',):
+        plan, raw = out / f'{song.name}_{a.chip}_{n}.txt', out / f'{song.name}_{a.chip}_{n}.f32'
+        rng = np.random.default_rng([n, list(CHIPS).index(a.chip)] if a.takes else 1)
+        back, last, rows = rng.uniform(0, .4) if a.takes else 0, 0, []
+        for t, r, v in ev:
+            # 実機では、LFO とノイズは曲の頭と揃わず、書き込みは 1 ms ほど揺れる
+            last = max(last, t + back + (rng.exponential(4e-4) if a.takes else 0))
+            rows.append(f'{last:.6f} {r:x} {v:x}\n')
+        plan.write_text(''.join(rows))
+        subprocess.run([str(Path(a.ymfmsim).resolve()), a.chip, str(plan), str(raw)], check=True)
+        x = np.fromfile(raw, '<f4').astype(float) * song.model_gain
+        raw.unlink(), plan.unlink()
+        path = out / f'{song.name}_{a.chip}_{n}.wav'
+        save(path, np.clip(x + rng.normal(0, 1e-3, len(x)), -1, 1))
+        if not a.takes:
+            song.judge(C, path)
 
 
 def cmd_synth(song, a):
@@ -490,6 +516,10 @@ def cmd_synth(song, a):
 def cmd_show(song, a):
     for p in a.wav:
         song.judge(CHIPS[a.chip], p)
+
+
+def cmd_compare(song, a):
+    song.compare(Path(a.dir))
 
 
 def cmd_tally(song, a):
@@ -507,6 +537,7 @@ def main(song, chips):
         p.add_argument('chip', choices=chips)
         if name == 'model':
             p.add_argument('ymfmsim')
+            p.add_argument('--takes', type=int, default=0)
         if name == 'show':
             p.add_argument('wav', nargs='+')
         elif name != 'plan':
@@ -516,6 +547,7 @@ def main(song, chips):
             p.add_argument('--device', required=True, help='録音の取り込み口（番号か、名前の一部）')
             p.add_argument('--slot', type=int, default=0, choices=[0, 1], help='SPFM Light の台のスロット')
             p.add_argument('--plugin-dir')
+            p.add_argument('--re1', action='store_true', help='opll を、MGA の MSE ではなく SPFM Light の台の RE1-YM2413 で鳴らす')
         if name == 'take':
             p.add_argument('--takes', type=int, default=3)
             p.add_argument('--repos', default=str(HERE.parents[2]))
@@ -524,6 +556,8 @@ def main(song, chips):
         if name == 'one':
             p.add_argument('--take', type=int)
             p.add_argument('--recorder')
+    if hasattr(song, 'compare'):
+        sub.add_parser('compare').add_argument('dir')
     a = ap.parse_args()
     globals()['cmd_' + a.cmd](song, a)
 

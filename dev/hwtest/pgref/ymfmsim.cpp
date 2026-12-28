@@ -6,6 +6,7 @@
 // ツール プロンプトから（Y は ymfm の src）：
 //   set Y=..\..\..\ymfm-fix\src
 //   cl /utf-8 /O2 /DNDEBUG /EHsc /std:c++14 /Fo<DIR>\ /Fe<DIR>\ymfmsim.exe /I%Y% pgref\ymfmsim.cpp %Y%\ymfm_opn.cpp %Y%\ymfm_opl.cpp %Y%\ymfm_opm.cpp %Y%\ymfm_opz.cpp %Y%\ymfm_adpcm.cpp %Y%\ymfm_pcm.cpp %Y%\ymfm_ssg.cpp
+// YM2420 は ymfm-fix にだけある。上流の ymfm で組むときは /DNO_YM2420 を足す（opll2 が使えなくなる）
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -100,6 +101,10 @@ int main(int argc, char **argv)
 		return play<ymfm::ym2164>(e, 3579545, 1.0 / 131072, argv[3]);
 	if (!strcmp(argv[1], "opz"))
 		return play<ymfm::ym2414>(e, 3579545, 1.0 / 131072, argv[3]);
+#ifndef NO_YM2420
+	if (!strcmp(argv[1], "opll2"))
+		return play<ymfm::ym2420>(e, 3579545, 1.0 / 65536, argv[3]);
+#endif
 	if (strcmp(argv[1], "opll"))
 		return 2;
 	return play<ymfm::ym2413>(e, 3579545, 1.0 / 65536, argv[3]);
