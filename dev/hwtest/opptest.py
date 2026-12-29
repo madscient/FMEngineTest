@@ -319,7 +319,7 @@ def cmd_model(a):
 
 
 class Plugin:
-    """fitom_hw.dll で、SPFM Light の台の 1 スロットを開く"""
+    """fitom_hw.dll で、SPFM Light の台の 1 スロットを開く。port が「RE1:デスクリプション」なら、RE1 のマザーのスロット（CN3 が 0）を開く"""
 
     def __init__(self, plugin_dir, port, slot):
         self.dll = ctypes.CDLL(str(plugin_dir / 'fitom_hw.dll'))
@@ -328,20 +328,28 @@ class Plugin:
                                 ('Open', [ctypes.c_char_p, ctypes.POINTER(H)], ctypes.c_int),
                                 ('GetClock', [H], ctypes.c_int),
                                 ('Write', [H, ctypes.c_uint16, ctypes.c_uint8], ctypes.c_int),
+                                ('Reset', [H, ctypes.c_uint], ctypes.c_int),
                                 ('Close', [H], None), ('Shutdown', [], None)):
             f = getattr(self.dll, 'HWPlugin_' + name)
             f.argtypes, f.restype = args, res
         self.h = H()
+        kind, where = ('RE1', {'description': port[4:]}) if port.startswith('RE1:') else ('SPFM_LIGHT', {'port': port})
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / 'opp.json'
-            prof = {'interfaces': [{'type': 'SPFM_LIGHT', 'port': port, 'slots': [slot]}]}
+            prof = {'interfaces': [{'type': kind, **where, 'slots': [slot]}]}
             p.write_text(json.dumps(prof), encoding='utf-8')
             self.check('Init', self.dll.HWPlugin_Init(str(p).encode('utf-8')))
-        o = json.dumps({'type': 'SPFM_LIGHT', 'slot': slot['slot']})
+        o = json.dumps({'type': kind, 'slot': slot['slot']})
         r = self.dll.HWPlugin_Open(o.encode('utf-8'), ctypes.byref(self.h))
         if r != 0:
             self.dll.HWPlugin_Shutdown()
         self.check('Open', r)
+        if kind == 'RE1':
+            # RE1 は、開いてもチップがリセットされず、前に鳴らした音が残る。/IC は、ほかのスロットのチップにも効く
+            r = self.dll.HWPlugin_Reset(self.h, 1000)
+            if r != 0:
+                self.close()
+            self.check('Reset', r)
 
     @staticmethod
     def check(name, r):

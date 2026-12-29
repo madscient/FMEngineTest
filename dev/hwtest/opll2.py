@@ -3,7 +3,8 @@
     py opll2.py plan CHIP                          書き込みの列を出す（CHIP は opll か opll2）
     py opll2.py model CHIP SIM DIR [--takes 3]     模型に同じ書き込みを流す（SIM は pgref/ymfmsim.cpp か pgref/opllsim.c を組んだ exe）
     py opll2.py take CHIP DIR --port COMn --device NAME [--slot 0] [--takes 5] [--re1]
-                                                   実機で鳴らし、録音を DIR に置く。走らせる前に利用者に一声かける
+                                                   実機で鳴らし、録音を DIR に置く。走らせる前に利用者に一声かける。
+                                                   RE1 のマザーは --port "RE1:デスクリプション"
     py opll2.py show CHIP WAV ...                  録音 1 本ずつの、区間ごとの測定値
     py opll2.py tally CHIP DIR                     DIR の録音をまとめ、書き込みの遅れなかった区間だけで数える
     py opll2.py compare DIR                        DIR にある opll と opll2 の録音を比べ、違う所を出す
@@ -36,6 +37,7 @@ CHORD = [150, 185, 220, 290, 325, 360, 395, 430, 465]      # 19h〜1Fh に FFh �
 DRUM = [('BD', 0x10), ('SD', 0x08), ('TOM', 0x04), ('CY', 0x02), ('HH', 0x01)]
 BANDS = [62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
 FLOOR = -38                              # これより小さい成分は、雑音として比べない
+TOP = -40                                # テストの区間で、周波数を比べる成分の大きさ
 
 
 def hz(block, fnum):
@@ -322,14 +324,19 @@ def measure(C, chip, x, fs, t0, mark, s):
     if kind == '番地':
         on, a, b = d
         f = hz(4, 460)
-        W = [window(x, fs, t0, mark, p, q, f)[0] for p, q in ((on + .04, a - .01), (a + .015, b - .01), (b + .015, b + .14))]
-        lv, rest = [w[0] for w in W], [w[4] for w in W]
+        spans = (on + .04, a - .01), (a + .015, b - .01), (b + .015, b + .14)
+        # AM の周期より短い区間なので、window の大きさ（AM の式の中央の値）は使わない
+        lv = [amps(x, fs, t0 + p, t0 + q, [f])[0] - mark for p, q in spans]
+        rest = [window(x, fs, t0, mark, p, q, f)[0][4] for p, q in spans]
         same = max(lv) - min(lv) < .5 and max(rest) < max(rest[0], FLOOR) + 6
         return [M(kind, name, '何も起きない' if same else '音が変わる'), M(kind, name + ' 前・間・後の大きさと、ほかの成分', lv + rest, None, 'dB')]
     on, a, b = d
     f = hz(4, 460)
     W = [window(x, fs, t0, mark, p, q, f) for p, q in ((on + .03, a - .01), (a + .02, b - .01), (b + .02, b + .34))]
     out = [M(kind, f'{name} の{n}', w[0], [1.2, 5, 1.2, 6, 4], '（大きさ dB、傾き dB/秒、AM dB、ビブラート セント、ほかの成分 dB）') for n, w in zip(('前', '間', '後'), W)]
+    top, level = W[1][3]
+    # 雑音の中のいちばん大きいものは録音ごとに変わるので、はっきり出ている成分だけを比べる
+    out.append(M(kind, f'{name} の間の、ほかの成分（{TOP} dB より上）でいちばん大きいものの周波数。無ければ 0', top if level > TOP else 0, 20, 'Hz'))
     out.append(M(kind, f'{name} の間の、ほかの成分でいちばん大きいもの', W[1][3], None, 'Hz、dB'))
     if W[0][1] is not None and W[2][1] is not None:
         # 当てた位相は録音の時刻に対するもの。前と後が同じなら、LFO は数え続けている

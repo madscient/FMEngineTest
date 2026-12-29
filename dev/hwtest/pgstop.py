@@ -5,7 +5,8 @@
     py pgstop.py model CHIP YMFMSIM DIR            ymfm に同じ書き込みを流し、判定に通す（YMFMSIM は pgref/ymfmsim.cpp を組んだ exe）
                                                    --takes N で、書き込みの時刻を揺らした N 本を、録音と同じ名前で DIR に置く
     py pgstop.py take CHIP DIR --port COMn --device NAME [--slot 0] [--takes 3]
-                                                   実機で鳴らし、録音を DIR に置く。走らせる前に利用者に一声かける
+                                                   実機で鳴らし、録音を DIR に置く。走らせる前に利用者に一声かける。
+                                                   RE1 のマザーは --port "RE1:デスクリプション"
     py pgstop.py show CHIP WAV ...                 録音 1 本ずつの、区間ごとの測定値
     py pgstop.py tally CHIP DIR                    DIR の録音をまとめ、書き込みの遅れなかった区間だけで数える
 
@@ -401,7 +402,7 @@ def cmd_one(song, a):
     k32.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint]
     late = []
     with tempfile.TemporaryDirectory() as tmp:
-        module = C.re1 if a.re1 else C.module
+        module = C.re1 if (a.re1 or a.port.startswith('RE1:')) and hasattr(C, 're1') else C.module
         if module:
             pl = opptest.Plugin(Path(a.plugin_dir), a.port, {'slot': a.slot, 'module': module, **({'chip': C.alt} if hasattr(C, 'alt') else {})})
         else:
@@ -543,9 +544,9 @@ def main(song, chips):
         elif name != 'plan':
             p.add_argument('dir')
         if name in ('take', 'one'):
-            p.add_argument('--port', required=True)
+            p.add_argument('--port', required=True, help='COMn か、「RE1:デスクリプション」（RE1 のマザー）')
             p.add_argument('--device', required=True, help='録音の取り込み口（番号か、名前の一部）')
-            p.add_argument('--slot', type=int, default=0, choices=[0, 1], help='SPFM Light の台のスロット')
+            p.add_argument('--slot', type=int, default=0, choices=range(16), metavar='N', help='SPFM Light の台は 0 か 1、RE1 のマザーは 0〜15（CN3 が 0）')
             p.add_argument('--plugin-dir')
             p.add_argument('--re1', action='store_true', help='opll を、MGA の MSE ではなく SPFM Light の台の RE1-YM2413 で鳴らす')
         if name == 'take':
