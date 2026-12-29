@@ -132,6 +132,16 @@ class OPL(OPL2):
     alt = 'OPL'                              # YM3526。モジュールの石を替えて測る
 
 
+class OPL3(Y8950):
+    clock, module = 14318180, 'RE1-YMF262-M'
+    f1 = Y8950.fnum * 2 ** Y8950.block * (clock / 288) / 2 ** 20
+
+    @classmethod
+    def init(cls):
+        # 105h の b0 が 1 なら、C0h の b4・b5 を立てないと左右に出ない
+        return [(0x105, 1)] + [(r, v | 0x30 if r in (0xC0, 0xC8) else v) for r, v in super().init()]
+
+
 class OPL4(Y8950):
     clock, module, mga = 33868800, None, ('MSE+MoonSound', 'MoonSound/OPL4')
     f1 = Y8950.fnum * 2 ** Y8950.block * (clock / 684) / 2 ** 20
@@ -194,7 +204,7 @@ class OPZ(OPM):
         return [(0x40 + r, 0x80), (0xC0 + r, 0x20)]
 
 
-CHIPS = {'opna': OPNA, 'y8950': Y8950, 'opll': OPLL, 'opll2': OPLL2, 'opl2': OPL2, 'opl': OPL, 'opl4': OPL4, 'opm': OPM, 'opp': OPP, 'opz': OPZ}
+CHIPS = {'opna': OPNA, 'y8950': Y8950, 'opll': OPLL, 'opll2': OPLL2, 'opl2': OPL2, 'opl': OPL, 'opl3': OPL3, 'opl4': OPL4, 'opm': OPM, 'opp': OPP, 'opz': OPZ}
 
 
 def build(C):

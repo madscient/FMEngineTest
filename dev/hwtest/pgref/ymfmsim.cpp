@@ -93,6 +93,8 @@ int main(int argc, char **argv)
 		return play<ymfm::ym3812>(e, 3579545, 1.0 / 65536, argv[3]);
 	if (!strcmp(argv[1], "opl"))
 		return play<ymfm::ym3526>(e, 3579545, 1.0 / 65536, argv[3]);
+	if (!strcmp(argv[1], "opl3"))
+		return play<ymfm::ymf262>(e, 14318180, 1.0 / 65536, argv[3]);
 	if (!strcmp(argv[1], "opl4"))
 		return play<ymfm::ymf278b>(e, 33868800, 1.0 / 65536, argv[3]);
 	if (!strcmp(argv[1], "opm"))

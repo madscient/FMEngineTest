@@ -483,3 +483,12 @@
     周波数が、実チップと 2 つの模型で違うのを `compare` が数えていなかった）。確認済み：直した後も 2 つのチップの違いは配置だけで、実チップの
     YM2413 と模型の描画を比べると、b3 の周波数の違いを数える
   - 確認済み：`pgstop.py`・`opll2.py` の曲の書き込みの列は、直す前と同じ
+- 2026-12-29（続き）：OPLL と OPL 系の、テストレジスタ・ビブラート・いちばん低いオクターブの試験を 6 本足した（`oplltest.py`・`opllbus.py`・`opllvib.py`・
+  `oplvib.py`・`opllow.py`・`opltest.py`）。測定は ymfm-fix の作業で、結果は ymfm-fix の `doc/fork/plan.md` §1.10・§1.11 にある。答えの表だけを `README.md` に写した
+  - `pgstop.py` と `pgref/ymfmsim.cpp` に YMF262（`opl3`）を足した
+  - 録音は RE1 のマザーで、Y8950・YM3812・YMF262 が 3 本ずつ × 3 曲、YM2413 が 7 本・3 本・3 本。遅れで外した区間は 0。`fitom_hw.dll` は FitomHwIF `ef6a924`
+    （sha256 d4c1c7d6868a4d1d）、`tones-mga.ps1` は openMSX_Y8960 `12da70883`（sha256 4be6b328920a1b36）
+  - 確認済み：`oplltest.py` ののこぎり波の向き（31・4・14 回）と `opllbus.py` の止まる・動くの分かれ方は、別のセッションが同じ録音から別の測り方で数えて一致した
+  - `oplltest.py` の「データ線」は、鳴っている間に値を書き替える。DR 12 では書き替える前に減衰が終わるので、速さごとの値は `opllbus.py` で取る
+  - `pgref/opllsim.c` は書き込みを標本の頭に揃える。1 標本より細かい時刻で結果が変わる所（b3 を下ろした後の EG の段、b1 を下ろした後のノイズの列）は、
+    この模型では実チップの散りが出ない
