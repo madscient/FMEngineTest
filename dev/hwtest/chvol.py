@@ -24,7 +24,7 @@ import notes
 import sccmirror
 
 SNR_DB = 30.0    # 近くの床に対して、これに届かない区間は判定しない
-EQUAL_DB = 0.5   # 揃っているとみなす幅。録音機の模型（既定値。利得が 1 回の中で約 1dB 揺れる）の揃った録音 3 回で、|dev| は最大 0.06dB
+EQUAL_DB = 0.5   # 揃っているとみなす幅。録音機の模型（既定値。利得が 1 回の中で約 1dB 揺れる）の揃った録音 3 回で、|dev| は最大 0.05dB
 STEP_DB = 1.0    # 違うとみなす差。jtopl の master（PR #16 の jtopl_acc.v）の段は -2dB と -3dB
 HEAD_MS, TAIL_MS = 100, 50
 

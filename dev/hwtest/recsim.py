@@ -20,6 +20,10 @@ import math
 from dataclasses import dataclass
 import numpy as np
 
+UP = 8            # 標本の間を読む前に、帯域を保って増やす倍率
+BLOCK = 1 << 16   # 一度に増やす標本の数
+EDGE = 1024       # ブロックの端を滑らかに 0 にする標本の数
+
 
 @dataclass
 class Recorder:
@@ -36,6 +40,27 @@ class Recorder:
     dc: float = 0.003
     white_db: float = -80.0
     hum_db: float = -62.0
+
+
+def read_at(v, pos, cut):
+    """v を、標本の番号 pos（昇順、端数あり）で読む。cut（1 標本あたりの周期の数、0.5 まで）より高い成分は落とす。
+
+    標本の間を直線で結ぶと、読む位置の端数によって高域が数 dB 削れ、ハイハットのような音が小さく録れたことになる。
+    """
+    fade = 0.5 - 0.5 * np.cos(np.pi * (np.arange(EDGE) + 0.5) / EDGE)
+    win = np.ones(BLOCK)
+    win[:EDGE], win[-EDGE:] = fade, fade[::-1]
+    keep = np.fft.rfftfreq(BLOCK) <= cut
+    grid = np.arange(BLOCK * UP)
+    pad = 2 * EDGE
+    step = BLOCK - 2 * pad
+    p = np.concatenate([np.zeros(pad), v, np.zeros(BLOCK)])
+    out = np.empty(len(pos))
+    for a in range(0, len(v), step):
+        i, j = np.searchsorted(pos, (a, a + step))
+        up = np.fft.irfft(np.fft.rfft(p[a:a + BLOCK] * win) * keep, BLOCK * UP) * UP
+        out[i:j] = np.interp((pos[i:j] - a + pad) * UP, grid, up)
+    return out
 
 
 def record(x, rate, sched, rec, seed):
@@ -68,7 +93,7 @@ def record(x, rate, sched, rec, seed):
     # 録音機のクロックが ppm だけ速いと、実時間の 1 秒に out_rate × (1 + ppm) 個のサンプルを取る
     step = rate / (rec.out_rate * (1 + rec.ppm * 1e-6))
     ti = np.arange(int((len(y) - 1) / step)) * step
-    y = np.stack([np.interp(ti, np.arange(len(y)), y[:, c]) for c in (0, 1)], axis=1)
+    y = np.stack([read_at(y[:, c], ti, min(1.0, 1 / step) / 2) for c in (0, 1)], axis=1)
     truth = [v * (1 + rec.ppm * 1e-6) for v in truth]
     r = rec.out_rate
     tt = np.arange(len(y)) / r

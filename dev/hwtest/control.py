@@ -9,8 +9,8 @@ RUN_DIR は作業用のディレクトリ（描画した WAV もここに残る�
 MEMORY）の描画に渡す。像はリポジトリに置かないので、control/binaries.txt には像の sha256 だけを書く。
 
 --only は、描く試験の名前（targets.py）。書くと、その試験の対照だけを描いて control/ に足す。ほかの対照は
-描き直さない（FmGenEngine の OPNA・OPNB は描くたびに値が少し変わる）。control/binaries.txt の実行物が今のものと
-違えば止まる（対照ごとに実行物の版が食い違うため）。メモリの像が要る試験を描かなければ --pcm-catalog は要らない。
+描き直さない（FmGenEngine の OPNA・OPNB は描くたびに値が少し変わる）。control/binaries.txt の実行物と、今のものの
+ハッシュが違えば止まる（対照ごとに実行物の版が食い違うため）。メモリの像が要る試験を描かなければ --pcm-catalog は要らない。
 
 --out は、対照を control/ ではなく DIR（リポジトリの外）に書く。control/binaries.txt とは比べず、DIR/binaries.txt に
 今の実行物を書く。control/binaries.txt と違う実行物しかないマシンで、足した試験の対照を仮に描いて実機の録音と
@@ -112,7 +112,10 @@ def main():
     if a.only and not a.out:
         old = (out / 'binaries.txt').read_text(encoding='utf-8').splitlines()
         names = {r.split('\t')[0] for r in old}
-        differ = [r for r in record if r.split('\t')[0] in names and r not in old]
+        # コミットは比べない。control/ をコミットしただけでも進むが、実行物は同じ
+        key = lambda r: (r.split('\t')[0], r.split('\t')[-1])
+        same = {key(r) for r in old}
+        differ = [r for r in record if r.split('\t')[0] in names and key(r) not in same]
         if differ:
             sys.exit('control/binaries.txt と違う実行物がある。--only を外して全部を描き直す：\n' + '\n'.join(differ))
         record = old + [r for r in record if r.split('\t')[0] not in names]
