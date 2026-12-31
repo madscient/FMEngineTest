@@ -522,3 +522,11 @@
   - `checkjudge.py`（20 の試験）：201 項目で NG 2（`OPL2EX` と `OPL2` の「1 回だけ」。前と同じ 2 つ）
   - `checkalign.py`：外れの合計 25。前回は 26
   - 模型を使うほかの点検：`opl4vibegsim.py --check` と `opl4vibstepsim.py` は NG 0。`OPL2CHVOL`・`OPL2EXCHVOL` の判別力も、前と同じ答え
+- 2027-01-01：打ち直しの試験（`rekey.py`）と、08h のビットの割り当ての試験（`konmap.py`）を足した。利用者の決定（道具をここに残す）。測定は ymfm-fix の作業で、
+  結果は ymfm-fix の `doc/fork/plan.md` §1.2（E8）と §1.8 にある
+  - 録音は SPFM Light の台の `RE1-YM2151` に載せた YM2164（スロット 0）と YM2414（スロット 1。刻印は YM2414B）。`rekey.py` が YM2164 を 3 本・YM2414 を 6 本、
+    `konmap.py` が YM2164 を 2 本・YM2414 を 4 本。`fitom_hw.dll` は FitomHwIF `ef6a924`（sha256 d4c1c7d6868a4d1d）、`tones-mga.ps1` は openMSX_Y8960 `0ce56b3bc`
+    （sha256 4be6b328920a1b36）
+  - `rekey.py` の YM2414 の前の 3 本は、M2 と C1 のビットを YM2151 と同じにしていて、その 2 区間が鳴っていない。判定が、鳴っていない区間に「ダンプ」と出していたので、
+    大きさが目印の音より 10 dB 以上小さい区間は「鳴っていない」と出す形に直した。目印の音が小さい録音を `tally` が外すのも、録った後に足した。`konmap.py` は、これを切り分けるために作った。前の 2 本は、ALG 4 と CH8 の行が無い版
+  - 確認済み：ここに置いた後の道具の曲は、録音に使ったときの道具と書き込みの列が同じで、同じ録音の集計も同じ
