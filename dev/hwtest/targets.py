@@ -50,9 +50,7 @@ TARGETS = {
     # RE:Birth のモジュール (RE1・RE4・SPFM Light)
     'OPN_8M':  ('opn_8m',  'opn',  ['YMFMEngine', 'FmGenEngine']),
     'OPN_4M':  ('opn_4m',  'opn',  ['YMFMEngine', 'FmGenEngine']),
-    # FmGenEngine の OPN2 は定位を出さない (L・R の区間も中央)。対照に入れると、定位と音量の幅が 6dB 広がり、
-    # 6dB 下げた区間に印が出なくなるので外す
-    'OPN2_8M': ('opn2_8m', 'opn2', ['YMFMEngine', 'NukedEngineApi']),
+    'OPN2_8M': ('opn2_8m', 'opn2', ['YMFMEngine', 'NukedEngineApi', 'FmGenEngine']),
     'OPL2':    ('opl2',    'opl2', ['DSAemuEngine', 'YMFMEngine', 'NukedEngineApi']),
     'OPL3':    ('opl3',    'opl3', ['YMFMEngine', 'NukedEngineApi']),
     'PSG':     ('psg',     'ssg',  ['EPSGemuEngine']),

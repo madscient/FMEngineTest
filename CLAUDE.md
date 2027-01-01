@@ -22,8 +22,7 @@ AI 向けの作業メモ。人間向けの文書は `README.md`、`docs/FmEngine
 ## FmEngineApi の経路を変えたときの非回帰
 
 変更前の exe を退避し、同じスイートで `output_wav` を書き出してバイト単位で
-比べる。音を出さずに済む。`FmGenEngineApi.dll` の出力は同じ exe でも実行ごとに
-違うので、比べる対象から外す。
+比べる。音を出さずに済む。
 
 ## API を変えるとき
 

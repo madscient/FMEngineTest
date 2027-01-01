@@ -9,7 +9,7 @@ RUN_DIR は作業用のディレクトリ（描画した WAV もここに残る�
 MEMORY）の描画に渡す。像はリポジトリに置かないので、control/binaries.txt には像の sha256 だけを書く。
 
 --only は、描く試験の名前（targets.py）。書くと、その試験の対照だけを描いて control/ に足す。ほかの対照は
-描き直さない（FmGenEngine の OPNA・OPNB は描くたびに値が少し変わる）。control/binaries.txt の実行物と、今のものの
+描き直さない。control/binaries.txt の実行物と、今のものの
 ハッシュが違えば止まる（対照ごとに実行物の版が食い違うため）。メモリの像が要る試験を描かなければ --pcm-catalog は要らない。
 
 --out は、対照を control/ ではなく DIR（リポジトリの外）に書く。control/binaries.txt とは比べず、DIR/binaries.txt に
