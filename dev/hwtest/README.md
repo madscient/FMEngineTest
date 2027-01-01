@@ -76,6 +76,8 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00
 | `tlramp.py` | YM2164・YM2414 の、TL を少しずつ動かす機能の試験（下の「OPP と OPZ の TL の動きの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
 | `rekey.py` | キーを打ち直したときのエンベロープの始まりと、YM2414 だけの機能のビットの試験（下の「打ち直しと、キーオンのビットの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
 | `konmap.py` | 08h のどのビットがどのオペレータを鳴らすかの試験（下の「打ち直しと、キーオンのビットの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
+| `opmq.py`・`opmq2.py`・`opmq3.py`・`opmq4.py` | OPM・OPP・OPZ の、エミュレータどうしで答えが分かれる所をまとめた試験（下の「OPM 系のまとめの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
+| `opnq.py` | 同じものの OPN 系（YM2203・YM2608・YM2612・YM3438）（下の「OPN 系のまとめの試験」）。測り方は `opmq.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
 | `opll2.py` | YM2420（OPLL2）が YM2413 と違う所の試験（下の「OPLL2 と OPLL の比べ」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
 | `oplltest.py` | OPLL のテストレジスタ（0Fh）の b0・b1・b3 の細かい働きの試験（下の「OPLL のテストレジスタとビブラートの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
 | `opllbus.py` | OPLL の 0Fh の b3 の間の、EG の速さの試験（下の「OPLL のテストレジスタとビブラートの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
@@ -84,7 +86,7 @@ YM2151 と YM2414 の `OPMKEY`・`OPZKEY`・`OPZFREQ`・`OPZFINE` と、RE1-MB00
 | `opllow.py` | OPL 系のいちばん低いオクターブの高さの試験（下の「OPL 系のビブラートとテストレジスタの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
 | `opltest.py` | OPL 系のテストレジスタ（01h）の試験（下の「OPL 系のビブラートとテストレジスタの試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
 | `rhyphase.py` | OPL 系と OPLL のリズムの、ハイハットとシンバルの位相の試験（下の「ハイハットとシンバルの位相の試験」）。鳴らす部分は `pgstop.py` と共通。`take` は実機に送るので、走らせる前に利用者に一声かける |
-| `pgref/` | 上の 14 の試験の曲を模型で鳴らす道具。ymfm（`ymfmsim.cpp`）と、OPLL の 2 種だけを Nuked-OPLL か emu2413 で鳴らすもの（`opllsim.c`）。組み方は各ファイルの頭 |
+| `pgref/` | 上の 14 の試験の曲を模型で鳴らす道具。ymfm（`ymfmsim.cpp`）と、OPLL の 2 種だけを Nuked-OPLL か emu2413 で鳴らすもの（`opllsim.c`）。組み方は各ファイルの頭。`opmq.py` と `opnq.py` の曲は、`opmsim.cpp` と `opnsim.cpp` で、ymfm のほかに fmgen・Nuked・YM2414-LLE でも鳴らす。この 2 つは `CMakeLists.txt` で組む |
 | `sccprobe.ps1` | MGA に 1 命令ずつ送り、Konami SCC のカートリッジの ROM の頭と SCC の窓（波形の RAM）を読み戻す。カートリッジに読み書きが届いているかを見る。実機に送るので、走らせる前に利用者に一声かける |
 | `mkadpcm.py` | `patches/y8950adpcm.json`（Y8950 の ADPCM）を作る。`--image DIR` で、ADPCM の RAM に書く像（正弦波）とカタログを DIR に書く（像はリポジトリに置かない） |
 | `adpcmrb.ps1` | MGA に 1 命令ずつ送り、Y8950 の ADPCM の RAM に像の頭を書いて読み戻す（`-Mode` で書き方を選ぶ。`MSE+FS-CA1`・`MSE+AudioWave` の構成で、スロットは `-Slot`）。`-Ramp` で像の代わりに 00 01 02 … を書く。`-ReadReg08` で、`$08` をその値にしてもう一度読み戻し、`$08` = 00 の読み戻しと頭の 128 バイトを並べる（02 で 64Kbit DRAM の番地の数え方を見る）。実機に送るので、走らせる前に利用者に一声かける |
@@ -185,9 +187,9 @@ name）。録音は台の音声出力から取る（利用者の情報。端子�
 | `RE1-YM2203` | OPN | | `OPN_8M` | YMFMEngine、FmGenEngine |
 | 同上（オシレータを 4MHz に替えたとき） | OPN | 4000000 | `OPN_4M` | 同上 |
 | `RE1-YM2608` | OPNA | | `OPNA` | YMFMEngine、FmGenEngine |
-| `RE1-YM2612/3438` | OPN2（YM3438 は `--chip OPN2C`） | | `OPN2_8M` | YMFMEngine、NukedEngineApi |
+| `RE1-YM2612/3438` | OPN2（YM3438 は `--chip OPN2C`） | | `OPN2_8M` | YMFMEngine、NukedEngineApi、FmGenEngine |
 | `RE1-YMF288M+` | OPN3（YMF288） | | `OPNA` | YMFMEngine、FmGenEngine |
-| 同上 | `--chip OPN2L`（YMF276） | | `OPN2_8M` | YMFMEngine、NukedEngineApi |
+| 同上 | `--chip OPN2L`（YMF276） | | `OPN2_8M` | YMFMEngine、NukedEngineApi、FmGenEngine |
 | `RE1-YM2413` | OPLL（YM2413） | | `OPLL` | DSAemuEngine、YMFMEngine、NukedEngineApi |
 | 同上（YM2423 に差し替えたもの） | OPLLX（`--chip OPLLX`） | | `OPLLX` | NukedEngineApi |
 | `RE1-YM3812_3526` | OPL2（`--test OPL2`） | | `OPL2` | DSAemuEngine、YMFMEngine、NukedEngineApi |
@@ -291,8 +293,7 @@ py checkjudge.py <同じディレクトリ>        # 判定。最後の「NG の
 `OPL4AWM` の像（内蔵の波形 ROM、YRW801）で描く。像はリポジトリに置かず、`control/binaries.txt` に sha256 の頭 16 桁だけを書く。
 同じ ROM か確かめるときは、その値と比べる。
 
-描き直すと、FmGenEngine の OPNA・OPNB・`OPN_4M`・`OPN_8M` は、SSG の区間の値が描くたびに少し変わる（原因は未確認）。ほかの対照は、
-同じ版の実行物なら 1 バイトも変わらない。
+同じ版の実行物なら、描き直しても 1 バイトも変わらない（**確認済み**。2027-01-01、20 の試験を 2 回ずつ）。
 
 ## 実機で鳴らす
 
@@ -383,8 +384,7 @@ MGA とカートリッジのあるマシンで行う。**走らせる前に利�
   ずれは、通常 ±0.02% 以下（推測：一般的な水晶の精度から）
 - 比は、対照のエンジンの音程の中央値に対する値。OPLLEX・OPL2EX は、2 つのエンジンの音程が 0.004% 以内で揃っている（確認済み：
   対照の `fnear`）ので、レジスタからの計算値どおりの音程の実機は、比が約 1.000 と出る
-- OPM4M は、対照の音程がエンジンで違う（注記の周波数に対して、YMFMEngine と NukedEngineApi は ±0.02%、FmGenEngine は
-  +0.14〜+0.20%）。中央値は前の 2 つに寄るので、注記どおりの音程の実機は、比が約 1.000 と出る
+- OPM4M の対照の音程は、3 つのエンジンとも注記の周波数に対して ±0.02%。注記どおりの音程の実機は、比が約 1.000 と出る
 - OPL4AWM の注記の音程は、FITOM_X の音色表の校正値（ALSA が実機で測った値の写し）が合っていれば鳴る音程。対照の YMFMEngine は、
   注記に対して 0〜+0.5%（確認済み：対照の fnear）。対照のエンジンが 1 つなので、エンジンの間の幅は無い
 - OPL2 も、1 回だけ録って比べると CY の音量に印が出ることがある（次の項の OPL2EX と同じ）
@@ -824,6 +824,80 @@ py konmap.py tally opz <DIR>
   ymfm（ymfm-fix の `0c9a187`）と、直した ymfm（同 `9f91943`）の描画で、OPZ の表が違う
 - 実機：YM2164 は続きから、YM2414 はダンプ（4 つのオペレータとも）。YM2164 に YM2414 だけの機能のビットは効かない。08h の b4 と b5 は、YM2164 が C1・M2、
   YM2414 が M2・C1。値は ymfm-fix の `doc/fork/plan.md` §1.2（E8）と §1.8
+
+## OPM 系のまとめの試験
+
+YM2151・YM2164・YM2414 の、エミュレータどうしで答えが分かれる所を、1 本の曲（約 35〜60 秒）にまとめて鳴らす。減衰とアタックの
+速さ、LFO で揺らした音の音程とキーコード、D1L の書き換え、変調した音の倍音、左右の区切り、ノイズ、CSM、32 個の重ね。OPZ は、
+2 つの LFO、`1Ch`・`1Eh`、LFO の同期、`15h` = 0、EG シフトも入る。
+
+| 曲 | チップ | 見ること |
+|---|---|---|
+| `opmq.py` | opm・opp・opz | 上のとおり |
+| `opmq2.py` | opm・opp・opz | 4 つのオペレータの鳴り始めの標本の差、TL の直線性（録音の側の点検）、OPZ の `1Eh` の感度と、2 つ目の LFO の同期 |
+| `opmq3.py` | opm・opp | 鳴り始めの差が、CSM の鍵と別のチャンネルでも同じか |
+| `opmq4.py` | opz | 左右の和が 16 ビットを越えたとき、頭打ちになるか回り込むか |
+
+```
+cmake -S pgref -B <組む場所> -A x64          # 模型の道具。1 回だけ。要るリポジトリは pgref/CMakeLists.txt の頭
+cmake --build <組む場所> --config Release
+# 実機に送る。走らせる前に利用者に一声かける
+py opmq.py take opm <DIR> --port "RE1:<デスクリプション>" --device <録音の取り込み口> --slot 0
+py opmq.py sim opm <DIR> <組む場所>\Release\opmsim.exe   # 模型。OPZ は LLE が遅く、4 分ほど
+py opmq.py tally opm <DIR>                               # 録音と模型を、区間ごとに並べる
+```
+
+- 区間の名前の頭の番号（M6・Z9 など）は、fmgen-fix の `doc/plan.md` の項目。答えもそこにある
+- 倍音の差は、録音の側の高域の落ち方（滑らかな成分）を除いた値。同じ石の録音どうしの揺れは 0.01 dB
+- 左だけを読む。手元の YM2414 の台は、右の出力だけ DAC の段がそろわない
+- 「M24 ノイズ波形の AM と PM の相関」の `lle` の欄（−1.00）は使わない。この道具を通したときだけの値で、模型の中の値を直に読むと
+  −0.50（ymfm-fix のセッションからの知らせ）。理由は見ていない
+- 大きい区間は 0 dBFS に近い。`opmq4.py` は特に大きいので、録音の利得を下げて録る
+
+確認済み（2027-01-01、YM2151・YM2164・YM2414 を 1 個ずつ、RE1 のマザーで 26 本）：録音に使ったときの道具と、書き込みの列が同じ。
+同じ録音を今の模型と並べると、変調した音の倍音は、fmgen-fix `c99f0f9` が 3 つの石とも 0.05〜0.07 dB、YM2414-LLE が 0.06〜0.07 dB で合う。
+Nuked-OPM は M1 の鍵が 1 標本早く、ALG 0〜3 で 3〜4 dB 違う。
+
+## OPN 系のまとめの試験
+
+同じ形の、YM2203（`opn`）・YM2608（`opna`）・YM2612（`opn2`）・YM3438（`opn2c`）の曲（43〜52 秒）。**実機では鳴らしていない（未検証）。**
+
+| 区間 | チップ | 決まること |
+|---|---|---|
+| N4 | 全部 | S1 の鍵だけが 1 標本遅いか。CSM の鍵では 4 つ同時か |
+| N3・N13 | 全部 | CSM の間、CH3 の TL が外れるか。F-Number の上位を全チャンネルで使い回すか |
+| M12 | 全部 | 変調した音の倍音。オペレータの間の遅れ |
+| M6・M7・M27 | 全部 | 速い減衰と遅い減衰（速さ 2〜7）。通り過ぎた SL に書き換えたとき、減衰が続くか |
+| N2 | 全部 | SSG-EG の 8 つの形と、鳴っている途中の書き換え |
+| N8 DAC | opn・opn2・opn2c | YM2203 の DAC の丸め、YM2612 の DAC の段差 |
+| N8 片方 | opn2・opn2c | 出さない側に、段差の分が漏れるか |
+| N6・N7 | opna・opn2・opn2c | LFO の速さと形。切っている間も AM が掛かり続けるか |
+| N8 24 個・左右の位相 | opna | 和の頭打ちと、左右の区切り |
+| 頭打ち | opna | FM とリズムの和が、同じ所で頭打ちになるか（リズムを鳴らす模型は無いので、FM だけの区間と比べる） |
+| S4・S7・S8 | opn・opna | SSG の音量の 16 段と 32 段、エンベロープの周期 0 |
+
+```
+# 実機に送る。走らせる前に利用者に一声かける。1 本 約 55 秒
+py opnq.py take opna <DIR> --port "RE1:<デスクリプション>" --device <録音の取り込み口> --slot 0
+py opnq.py sim opna <DIR> <組む場所>\Release\opnsim.exe   # 模型。数秒
+py opnq.py tally opna <DIR>
+```
+
+- モジュールは `RE1-YM2203`・`RE1-YM2608`・`RE1-YM2612/3438`。オシレータはどれも 8 MHz のもの。YM2203 は、ほかのチップの 2 倍の速さで
+  動くので、オクターブを 1 つ下げてある
+- いちばん大きいのは、opna の「24 個を重ねる TL 00」と、opn・opn2 の「DAC 4 個 TL 00」。ここが −3 dBFS を越えないように利得を決める
+- 模型の `nuked` は、opn2 が YM2612 の DAC（段差あり）、opn2c が YM3438 の DAC（段差なし）。`opn` の `nuked` は DAC の丸めを持たず、
+  `fmgen` と `ymfm` は持つ。どちらに合うかで、丸めがあるかが決まる
+- SSG と FM の大きさの比は測らない。モジュールの回路で決まる
+
+判別力（**確認済み**。2027-01-01、模型の描画を録音に見立てて、48 kHz に落とし、−80 dBFS の雑音と 80 ppm の時計のずれを足した）：
+
+- 元の模型とは、倍音 0.00〜0.17 dB（YM2203 の DAC の区間は 0.3〜1.5 dB）、SSG-EG の形 0.01〜0.12 dB（C〜F の AR 31 は 0.4 dB まで）、
+  LFO の速さ 0.001 Hz で合う
+- YM2612 の段差：ある模型の描画に対して、無い模型は 1.4〜9.3 dB ずれる。YM2203 の丸めは、無い描画に対して、ある模型が 3.6〜5.8 dB ずれる
+  （TL 10h より大きい音で見る。小さい音では差が雑音に埋もれる）
+- 鳴り始めの差は 0.1 標本まで読める。YM2612 だけは、段差のために、同時に鳴る 2 つでも 0.7 標本と出るので、模型の値と比べる
+- `take` は、偽のプラグインと偽の録音機で最後まで通した
 
 ## OPLL2 と OPLL の比べ
 
