@@ -1,10 +1,12 @@
 // 書き込みの時刻表を OPN 系の模型に流し、WAV（チップ本来のレート、16 ビット、左右）にする。opnq.py の sim が呼ぶ。
 //
-//   opnsim <nuked|ymfm|fmgen>:<opn|opna|opn2|opn2c> PLAN.txt OUT.wav SECONDS
+//   opnsim <nuked|ymfm|fmgen|opnb>:<opn|opna|opn2|opn2c|opn2l> PLAN.txt OUT.wav SECONDS
 //
 // PLAN は「秒 番地(16 進) 値(16 進)」の行。PLAN の 0 秒は、WAV の 0.5 秒。クロックはどれも 8 MHz。
 // nuked は、opn2 と opn2c が Nuked-OPN2（YM2612 と YM3438 の DAC）、opn と opna が Nuked-OPNB（YM2610B）。YM2203 の DAC の丸めは
 // 持たないので、opn では、丸めの無い見本になる。YM2608 のリズムは、どの模型も鳴らさない（nuked と fmgen は持たず、ymfm は ROM が要る）。
+// opn2l（YMF276）の模型は手元に無い。nuked と fmgen は YM3438 の 9 ビットの出力、ymfm はチャンネルごとに 14 ビットで頭打ちにする形、
+// opnb（Nuked-OPNB）はチャンネルで区切らずに 16 ビットで頭打ちにする形の、見本として並べる。
 // FM と SSG の大きさの比は、そろえていない。組み方は CMakeLists.txt。
 #include <cstdio>
 #include <deque>
@@ -193,6 +195,10 @@ int main(int argc, char **argv)
 	else if (name == "ymfm:opna") m = ymfm_model<ymfm::ym2608, true>(rate);
 	else if (name == "ymfm:opn2") m = ymfm_model<ymfm::ym2612, false>(rate);
 	else if (name == "ymfm:opn2c") m = ymfm_model<ymfm::ym3438, false>(rate);
+	else if (name == "nuked:opn2l") m = nuked_opn2(true), gain = 7;      // 6 チャンネルを重ねる区間がある
+	else if (name == "opnb:opn2l") m = nuked_opnb(false);
+	else if (name == "ymfm:opn2l") m = ymfm_model<ymfm::ymf276, false>(rate);
+	else if (name == "fmgen:opn2l") m = fmgen_model<FM::OPN2>(rate);
 	else if (name == "fmgen:opn") m = fmgen_model<FM::OPN>(rate);
 	else if (name == "fmgen:opna") m = fmgen_model<FM::OPNA>(rate), gain = .25;
 	else if (name == "fmgen:opn2" || name == "fmgen:opn2c") m = fmgen_model<FM::OPN2>(rate);

@@ -1,4 +1,4 @@
-"""OPN 系（YM2203・YM2608・YM2612・YM3438）の、エミュレータどうしで答えが分かれる所を、1 本の曲にまとめて実機で測る。
+"""OPN 系（YM2203・YM2608・YM2612・YM3438・YMF276）の、エミュレータどうしで答えが分かれる所を、1 本の曲にまとめて実機で測る。
 
     py opnq.py plan CHIP                         書き込みの列
     py opnq.py take CHIP DIR --port COMn --device NAME [--slot 0] [--takes 3]
@@ -8,7 +8,7 @@
     py opnq.py tally CHIP DIR                    DIR の録音と模型の、区間ごとの値を並べる
     py opnq.py show CHIP WAV ...                 録音 1 本ずつの、区間ごとの値
 
-CHIP は opn（YM2203）、opna（YM2608）、opn2（YM2612）、opn2c（YM3438）。N と S の番号は、fmgen-fix の doc/plan.md の項目。
+CHIP は opn（YM2203）、opna（YM2608）、opn2（YM2612）、opn2c（YM3438）、opn2l（YMF276）。N と S の番号は、fmgen-fix の doc/plan.md の項目。
 
 音程は F-Number 1024 を基にする。1 周がちょうど 128 標本（YM2203 は 256 標本）なので、DAC の丸めの誤差も同じ周期で繰り返し、
 倍音として測れる。YM2203 は 8 MHz のオシレータで、ほかのチップの 2 倍の速さで動く。オクターブを 1 つ下げて高さを揃えてある。
@@ -31,7 +31,7 @@ F0 = 8192 * (8000000 / 144) / 2 ** 20       # FN、BLOCK、MUL 1 の高さ
 class OPNA:
     clock, test, module = 8000000, 0x21, 'RE1-YM2608'
     fs, block, channels = clock / 144, 4, 6
-    stereo = lfo = ssg = True
+    stereo = lfo = ssg = mixed = True        # mixed は、チャンネルをデジタルで足して出す
 
     @staticmethod
     def key(i, on):
@@ -41,20 +41,25 @@ class OPNA:
 class OPN(OPNA):
     module = 'RE1-YM2203'
     fs, block, channels = OPNA.clock / 72, 3, 3
-    stereo = lfo = False
+    stereo = lfo = mixed = False
 
 
 class OPN2(OPNA):
-    module, ssg = 'RE1-YM2612/3438', False
+    module, ssg, mixed = 'RE1-YM2612/3438', False, False
 
 
 class OPN2C(OPN2):
     alt = 'OPN2C'
 
 
-CHIPS = {'opn': OPN, 'opna': OPNA, 'opn2': OPN2, 'opn2c': OPN2C}
+class OPN2L(OPN2):
+    module, alt, mixed = 'RE1-YMF288M+', 'OPN2L', True      # 変換基板で載せる
+
+
+CHIPS = {'opn': OPN, 'opna': OPNA, 'opn2': OPN2, 'opn2c': OPN2C, 'opn2l': OPN2L}
 P.CHIPS = CHIPS
 O.MODELS.update({k: ('nuked', 'ymfm', 'fmgen') for k in CHIPS})
+O.MODELS['opn2l'] += ('opnb',)
 
 
 class Song(O.Song):
@@ -221,9 +226,9 @@ def build(C):
         lfo(s)
     if C.ssg:
         ssg(s)
-    if C is OPNA:
-        opna(s)
-    else:
+    if C.mixed:
+        mixed(s)
+    if C is not OPNA:
         dac(s)
     s.w((C.test, 0))
     s.ev.sort(key=lambda e: e[0])
@@ -275,7 +280,7 @@ def release(s, chans):
     s.wait(.03)
 
 
-def opna(s):
+def mixed(s):
     # ---- N8 24 個の和の頭打ち
     chans = range(6)
     for c in chans:
@@ -285,8 +290,9 @@ def opna(s):
         stack(s, chans, tl, f'N8 24 個を重ねる TL {tl:02X}')
         release(s, chans)
     # ---- リズムとの和。FM だけでは頭打ちにならない大きさに、リズムを全部足す。奇数倍音が増えれば、同じ所で頭打ちになる
-    s.w((0x11, 0x3F), *[(0x18 + i, 0xDF) for i in range(6)])
-    for name, hit in (('FM だけ', 0), ('FM とリズム', 0x3F)):
+    if s.C is OPNA:
+        s.w((0x11, 0x3F), *[(0x18 + i, 0xDF) for i in range(6)])
+    for name, hit in (('FM だけ', 0), ('FM とリズム', 0x3F)) if s.C is OPNA else ():
         for c in chans:
             s.pitch(c, -1)
             for o in ALL:
