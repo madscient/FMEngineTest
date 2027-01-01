@@ -161,16 +161,13 @@ def judge(C, path):
 
 def tally(C, paths):
     got, dropped = {}, 0
-    takes = [(path, *look(C, path)[:3]) for path in paths]
-    # 目印の音が小さく、変調が乗っている録音が出ることがある（README）
-    weak = [path for path, out, floor, mark in takes if mark < max(m for *_, m in takes) - 3]
-    for path, out, floor, mark in takes:
-        for i, (s, val, ok) in enumerate(out if path not in weak else []):
+    for path in paths:
+        for i, (s, val, ok) in enumerate(look(C, path)[0]):
             if ok:
                 got.setdefault(i, []).append(val)
             else:
                 dropped += 1
-    print(f'録音 {len(paths)} 本、遅れで外した区間 {dropped}' + ''.join(f'、{path.name} は目印の音が小さいので外した' for path in weak))
+    print(f'録音 {len(paths)} 本、遅れで外した区間 {dropped}')
     span = lambda a, d=1: f'{min(a):.{d}f}〜{max(a):.{d}f}'
     for i, s in enumerate(build(C)[1]):
         g = got.get(i, [])

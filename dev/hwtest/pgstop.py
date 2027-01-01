@@ -278,14 +278,23 @@ def save(path, x):
 
 
 def read(path):
-    """録音の (大きい方のチャンネル, 標本化周波数, 曲の 0 秒が録音の何秒か, 書き込みの遅れの列)"""
+    """録音の (読むチャンネル, 標本化周波数, 曲の 0 秒が録音の何秒か, 書き込みの遅れの列)
+
+    左を読む。目印の音が左より 0.3 dB 以上大きいチャンネルがあれば、それを読む。録音全体の最大値では選ばない。片方の出力だけ
+    段がそろわない基板があり（YM2414 の右）、最大値はそちらの方が大きいことがある。左右のそろった基板の差は 0.12 dB まで。
+    """
     with wave.open(str(path), 'rb') as w:
         X, fs = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, w.getnchannels()) / 32768, w.getframerate()
-    x = X[:, np.argmax(np.abs(X).max(axis=0))].copy()
-    e = np.sqrt(np.convolve(x ** 2, np.ones(48) / 48, 'same'))
-    e[:int(.1 * fs)] = 0                     # 録音の頭に、口を開いたときの雑音が入ることがある
-    lo = e[int(.1 * fs):int(.3 * fs)].max()
-    k = int(np.argmax(e > max(4 * lo, .25 * e[:int(3 * fs)].max())))
+    got = []
+    for x in X.T:
+        e = np.sqrt(np.convolve(x ** 2, np.ones(48) / 48, 'same'))
+        e[:int(.1 * fs)] = 0                     # 録音の頭に、口を開いたときの雑音が入ることがある
+        lo = e[int(.1 * fs):int(.3 * fs)].max()
+        k = int(np.argmax(e > max(4 * lo, .25 * e[:int(3 * fs)].max())))
+        tone = x[k + int(.02 * fs):k + int(.09 * fs)]
+        got.append((tone.std() if len(tone) else 0, x.copy(), k))
+    best = max(got, key=lambda g: g[0])
+    _, x, k = best if best[0] > got[0][0] * 10 ** (.3 / 20) else got[0]
     js = Path(path).with_suffix('.json')
     late = [(t, d) for t, d in json.loads(js.read_text())['late']] if js.exists() else []
     return x, fs, k / fs - MARK, late
